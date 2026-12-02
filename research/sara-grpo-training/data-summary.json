@@ -1,0 +1,15 @@
+{
+  "total_eligible": 3317,
+  "excluded_prior_prompts": 108,
+  "train_prompts": 500,
+  "eval_prompts": 100,
+  "train_level3": 145,
+  "train_level4": 140,
+  "train_level5": 215,
+  "eval_level3": 35,
+  "eval_level4": 28,
+  "eval_level5": 37,
+  "overlap_with_prior": 0,
+  "manifest_sha256": "6d1cb8dc435ef021628d84cb85f8d466e3927e9d96a071a4d7b8ccb56c8a2dc2",
+  "table_id": "C-6a5a146ae07a"
+}
