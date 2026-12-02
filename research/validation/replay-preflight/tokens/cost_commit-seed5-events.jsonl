@@ -1,0 +1,4 @@
+{"prompt_id": "01e4141071864ebdc64f9625bca20b66ce48b77c9e73e346b13ac6f0e090fd2d", "sample_index": 0, "reward": 0, "answer_parsed": true, "generated_tokens": 77, "truncated": false}
+{"prompt_id": "01e4141071864ebdc64f9625bca20b66ce48b77c9e73e346b13ac6f0e090fd2d", "sample_index": 1, "reward": 0, "answer_parsed": true, "generated_tokens": 95, "truncated": false}
+{"prompt_id": "01373d30bd3bc51671d45b7a82de6f6d5ab04543866f6cee6cad9047140aae55", "sample_index": 0, "reward": 0, "answer_parsed": false, "generated_tokens": 512, "truncated": true}
+{"prompt_id": "01373d30bd3bc51671d45b7a82de6f6d5ab04543866f6cee6cad9047140aae55", "sample_index": 1, "reward": 0, "answer_parsed": false, "generated_tokens": 512, "truncated": true}

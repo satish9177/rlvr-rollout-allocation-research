@@ -1,0 +1,61 @@
+{
+  "fixed": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "bfloat16",
+    "split": "smoke",
+    "prompt_ids": [
+      "000f29978b18378a11c977f8907cfa35a23661714cef08f0aaf957324941890f"
+    ],
+    "manifest_sha256": "930c74253eb192bf1b911581c0eb1303651c66285720d7e8f7e4736e42038d5e",
+    "selection_policy_sha256": "b82c9db01def2eea26d52acce1382b2b811841079cfc29de32551737f0471b29",
+    "verifier_sha256": "75eb9d4716a2fd5af1d2f6ee591d5be52d826a443e5e78f2777209b4a853e994",
+    "prompt_prefix": "Solve the following problem. End with a separate line in the exact format #### followed by the numerical answer.\n\n",
+    "enable_thinking": false,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "do_sample": true,
+    "max_new_tokens": 8,
+    "samples_per_prompt": 2,
+    "seed_rule": "first 4 bytes big-endian SHA256 of prompt_id:sample_index:2026"
+  },
+  "collection_completed": true,
+  "process_elapsed_seconds": 14.495412477999707,
+  "generation_seconds": 4.35758346700095,
+  "attempts": [
+    {
+      "start_utc": "2026-12-02T13:42:50.127541+00:00",
+      "finish_utc": "2026-12-02T13:42:57.818620+00:00",
+      "starting_samples": 0,
+      "ending_samples": 1
+    },
+    {
+      "start_utc": "2026-12-02T13:43:21.584902+00:00",
+      "finish_utc": "2026-12-02T13:43:28.422398+00:00",
+      "starting_samples": 1,
+      "ending_samples": 2
+    }
+  ],
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6",
+  "python": "3.12.15",
+  "cuda": "12.8",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "eos_token_ids": [
+    151643,
+    151645
+  ],
+  "status": "complete",
+  "completed_samples": 2,
+  "gpu_offer_usd_per_hour": 2.87,
+  "billing_note": "Process elapsed estimate only; provider usage and actual billed charges unavailable.",
+  "peak_allocated_vram_gib": 3.2326812744140625,
+  "peak_reserved_vram_gib": 3.25390625,
+  "process_elapsed_cost_estimate_usd": 0.011556064947738654,
+  "bank_sha256": "bf9dec318da01c222f67af4559ae7647973511573501094498bb43c3c01c2d24",
+  "num_truncated": 2,
+  "num_parsed": 0,
+  "num_correct": 0
+}

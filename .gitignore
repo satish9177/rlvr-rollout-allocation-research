@@ -1,0 +1,8 @@
+.bg-logs/
+research/models/
+research/reproduction/
+**/__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.tmp
+.DS_Store

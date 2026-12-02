@@ -1,0 +1,18 @@
+{
+  "split": "validation",
+  "num_prompts": 100,
+  "num_samples": 400,
+  "num_parsed": 388,
+  "num_correct": 340,
+  "num_truncated": 5,
+  "generated_tokens": 68040,
+  "num_hard_prompts": 12,
+  "generation_seconds": 3044.340512628998,
+  "process_elapsed_seconds": 3113.8865976509996,
+  "process_elapsed_cost_estimate_usd": 2.482459593127325,
+  "peak_allocated_vram_gib": 3.305293560028076,
+  "gpu_utilization_mean_percent": 23.75409836065574,
+  "gpu_utilization_max_percent": 27,
+  "gpu_utilization_samples": 610,
+  "bank_sha256": "95c22ea9bb3aa677332c2ed5b3a1350de99522616e86927f382db7de95fe01a6"
+}

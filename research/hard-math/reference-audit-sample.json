@@ -1,0 +1,74 @@
+[
+  {
+    "id": "000f29978b18378a11c977f8907cfa35a23661714cef08f0aaf957324941890f",
+    "question": "Evaluate $\\lfloor -4 -.5 \\rfloor \\cdot \\lceil 4 +.5 \\rceil \\cdot \\lfloor -3 -.5 \\rfloor \\cdot \\lceil 3 +.5 \\rceil \\cdot \\dots \\cdot \\lfloor -.5 \\rfloor \\cdot \\lceil .5 \\rceil$.",
+    "answer": "#### -14400",
+    "solution": "Observe that for a natural number $n$ we have $\\lfloor -n -.5 \\rfloor \\cdot \\lceil n +.5 \\rceil = -(n+1)^2$. Hence, the expression in question reduces to $(-5^2)(-4^2) (-3^2) (-2^2) (-1^2) = - (5!)^2 = \\boxed{-14400}$."
+  },
+  {
+    "id": "0046d4d3fdc2410c16dcd0597f06136b2ff9bb9facf2b4d2befaf5fb0a0cc802",
+    "question": "For all positive integers $n$, the $n$th triangular number $T_n$ is defined as $T_n = 1+2+3+ \\cdots + n$. What is the greatest possible value of the greatest common divisor of $4T_n$ and $n-1$?",
+    "answer": "#### 4",
+    "solution": "By the arithmetic series formula, $T_n = \\frac{n(n+1)}{2}$, so $4T_n = 2n(n+1) = 2n^2 + 2n$. By the Euclidean algorithm, \\begin{align*}\\text{gcd}\\,(2n^2 + 2n, n-1) &= \\text{gcd}\\,(2n^2 + 2n - (n-1) \\times 2n, n-1) \\\\ &= \\text{gcd}\\,(4n, n - 1) \\\\ &= \\text{gcd}\\,(4n - 4(n-1) , n-1) \\\\ &= \\text{gcd}\\,(4, n -1) \\le \\boxed{4}.\\end{align*} For example, this is true for $n = 5$."
+  },
+  {
+    "id": "004fd6f7624da4be27211911e5739357c810440f6785d0f2da3fb62f6e09c952",
+    "question": "Determine the sum of all real numbers $x$ satisfying\n\\[(x^2-4x+2)^{x^2-5x+2} = 1.\\]",
+    "answer": "#### 13",
+    "solution": "We consider cases. Either the exponent is $0$, or the base must be either $1$ or $-1$. (These are the only ways that $a^b=1$ is possible if $a$ and $b$ are real numbers.  Also, if the base is $-1$, then the exponent must be an even integer.)\n\nNote: The first two cases use Vieta's Formula for the sum of the roots of a quadratic. A short derivation follows in case you are not familiar with them.\n\nVieta's Formulas\n\nIf $p$ and $q$ are roots of the quadratic $x^2 + bx + c$ then $(x-p)(x-q)=0$. But $(x-p)(x-q) = x^2 - (p+q)x +(pq)$. Therefore, the sum of roots, $p+q$, equals $-b$ and the product of roots, $pq$, equals $c$.\n\nIf you have a quadratic where the leading coefficient is not $1$ (and not $0$), then it can be written in the form $ax^2 + bx + c$. Since to find the roots we set it equal to $0$, we can divide the entire thing by $a$ to get $x^2 + \\frac ba x + \\frac ca = 0$. Similar to the case where the leading coefficient is $1$, the sum of roots, $p+q$ will now be $- \\frac ba$ and the product of roots, $pq$, will now be $\\frac ca$.\n\nCases\n\nFirst case: The exponent is $0$ when $0=x^2-5x+2$. Note that the discriminant of this quadratic equation is $5^2-4(1)(2)=17$, which is positive; thus there are two distinct real roots. By Vieta's formulas, they add up to $5$. Furthermore, note that neither of these roots is also a root of $x^2-4x+2=0$, so we don't have to worry about getting $0^0$ in our original equation. Thus we have our first two solutions, and they add up to $5$.\n\nSecond case: The base is $1$ when $0=x^2-4x+1$. Again, this equation has a positive discriminant and thus two real roots. By Vieta's formulas, these roots add up to $4$. Both are automatically solutions to our original equation, since $1^b=1$ for all real $b$.\n\nThird case: The base is $-1$ when $0=x^2-4x+3=(x-1)(x-3)$ (finally, a quadratic we can factor nicely!). This gives us potential solutions of $x=1$ and $x=3$, but we'd better check them! As it turns out $x=1$ gives $(-1)^{-2}=1$ and $x=3$ gives $(-1)^{-4}=1$, so both are solutions to our original equation.\n\nThus we have six solutions in all. The first two added up to $5$, the next two added up to $4$, and the last two added up to $4$, so the sum of the six solutions is $\\boxed{13}$."
+  },
+  {
+    "id": "006fa8668936c15495731ffb25fb59b5b2355a0502a2537fded0a3fde1bd358b",
+    "question": "Ed has five identical green marbles, and a large supply of identical red marbles. He arranges the green marbles and some of the red ones in a row and finds that the number of marbles whose right hand neighbor is the same color as themselves is equal to the number of marbles whose right hand neighbor is the other color. An example of such an arrangement is GGRRRGGRG. Let $m$ be the maximum number of red marbles for which such an arrangement is possible, and let $N$ be the number of ways he can arrange the $m+5$ marbles to satisfy the requirement. Find the remainder when $N$ is divided by $1000$.",
+    "answer": "#### 3",
+    "solution": "We are limited by the number of marbles whose right hand neighbor is not the same color as the marble. By surrounding every green marble with red marbles - RGRGRGRGRGR. That's 10 \"not the same colors\" and 0 \"same colors.\" Now, for every red marble we add, we will add one \"same color\" pair and keep all 10 \"not the same color\" pairs. It follows that we can add 10 more red marbles for a total of $m = 16$. We can place those ten marbles in any of 6 \"boxes\": To the left of the first green marble, to the right of the first but left of the second, etc. up until to the right of the last. This is a stars-and-bars problem, the solution of which can be found as $\\binom{n+k}{k}$ where n is the number of stars and k is the number of bars. There are 10 stars (The unassigned Rs, since each \"box\" must contain at least one, are not counted here) and 5 \"bars,\" the green marbles. So the answer is $\\binom{15}{5} = 3003$, take the remainder when divided by 1000 to get the answer: $\\boxed{3}$."
+  },
+  {
+    "id": "00ccd207370a54d9ae811358387284a5da6edc946ce455e0910fb10d330a0477",
+    "question": "A whole block of modeling clay is a right rectangular prism six inches by two inches by one inch. How many whole blocks need to be unwrapped to mold a cylindrical sculpture seven inches high and four inches in diameter?",
+    "answer": "#### 8",
+    "solution": "The cylindrical sculpture has radius two inches and uses $\\pi(2^2)(7)=28\\pi \\approx 87.96$ cubic inches of modeling clay.  Each block contains $(6)(2)(1)=12$ cubic inches of modeling clay.  If we have 7 blocks, then we have 84 cubic inches of clay which is not enough, so we need $\\boxed{8}$ blocks of clay, and we see 96 cubic inches are indeed enough."
+  },
+  {
+    "id": "00e9838421d508ad17f483c8f91f6aacd2f58c9edc86317f0e02ff121d478aa0",
+    "question": "A square is drawn such that one of its sides coincides with the line $y = 5$, and so that the endpoints of this side lie on the parabola $y = x^2 + 3x + 2$. What is the area of the square?",
+    "answer": "#### 21",
+    "solution": "The points of intersection of the line $y = 5$ and $y = x^2 + 3x + 2$ are found when $x^2 + 3x + 2 = 5$. Thus we have the quadratic  $x^2 + 3x -3=0$. By the quadratic formula,  $$x = \\frac{-3 \\pm \\sqrt{3^2 - 4 \\cdot 1 \\cdot -3}}{2 \\cdot 1} = \\frac{-3 \\pm \\sqrt{21}}{2}$$We want to find the difference of these roots to find the difference of the x-coordinates of the points of intersection, which will give a side length of the square. The difference is $2 \\cdot \\frac{\\sqrt{21}}{2} = \\sqrt{21}$.\n\nTherefore, the area of the square is the square of the side length, which is $(\\sqrt{21})^2 = \\boxed{21}$."
+  },
+  {
+    "id": "01019d5fcc72db23da2c488a1ea4835846068e0fd7e2cb9c13770833eb5a7767",
+    "question": "Two tour guides are leading six tourists. The guides decide to split up. Each tourist must choose one of the guides, but with the stipulation that each guide must take at least one tourist. How many different groupings of guides and tourists are possible?",
+    "answer": "#### 62",
+    "solution": "The first guide can take any combination of tourists except all the tourists or none of the tourists. Therefore the number of possibilities is \\[\n\\binom{6}{1}+\\binom{6}{2}+\\binom{6}{3}+\\binom{6}{4}+\\binom{6}{5}=6+15+20+15+6=62.\n\\] OR\n\nIf each guide did not need to take at least one tourist, then each tourist could choose one of the two guides independently. In this case there would be $2^6=64$ possible arrangements. The two arrangements for which all tourists choose the same guide must be excluded, leaving a total of $64-2=\\boxed{62}$ possible arrangements."
+  },
+  {
+    "id": "010392b36ccf8afa0167ef920b4ea845ecb535fb3f063d43bea6f9243a55612a",
+    "question": "Suppose that $a$ and $b$ are positive integers for which $a$ has $3$ factors and $b$ has $a$ factors. If $b$ is divisible by $a$, then what is the least possible value of $b?$",
+    "answer": "#### 8",
+    "solution": "Since $a$ has three factors, it is the square of a prime. The smallest such square is $a=2^2=4,$ so we look to find the smallest positive integer $b$ with $4$ factors. The smallest positive integers with four factors are 6 and 8, of which $\\boxed{8}$ is divisible by 4. It is easy to check that no smaller value of $b$ would work for a different choice of $a$, because the next smallest square is 9, which is greater than 8."
+  },
+  {
+    "id": "011a3d322e9dc4e501dbc61dd258d1318b8c54ccd74f8465068d3b30f2309739",
+    "question": "We have that $3 \\cdot f(x) + 4 \\cdot g(x) = h(x)$ where $f(x),$ $g(x),$ and $h(x)$ are all polynomials in $x.$ If the degree of $f(x)$ is $8$ and the degree of $h(x)$ is $9$, then what is the minimum possible degree of $g(x)$?",
+    "answer": "#### 9",
+    "solution": "If the degree of $h(x)$ is $9,$ that means there is a $x^9$ term in $h(x).$ That term cannot come from $f(x),$ since its degree is $8,$ so it must come from $g(x).$ That means the degree of $g(x)$ has to be at least $\\boxed{9},$ and indeed, it can only be $9.$"
+  },
+  {
+    "id": "0120a6658b323b1571fe3223c06b41a4e01c7830b4408c7d5819d294bbc5ab91",
+    "question": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a function such that\n\\[f((x - y)^2) = f(x)^2 - 2xf(y) + y^2\\]for all real numbers $x$ and $y.$\n\nLet $n$ be the number of possible values of $f(1),$ and let $s$ be the sum of all possible values of $f(1).$  Find $n \\times s.$",
+    "answer": "#### 6",
+    "solution": "Setting $y = 0,$ we get\n\\[f(x^2) = f(x)^2 - 2xf(0).\\]Let $c = f(0),$ so $f(x^2) = f(x)^2 - 2cx.$  In particular, for $x = 0,$ $c = c^2,$ so $c = 0$ or $c = 1.$\n\nSetting $x = 0,$ we get\n\\[f(y^2) = c^2 + y^2.\\]In other words, $f(x^2) = x^2 + c^2$ for all $x.$  But $f(x^2) = f(x)^2 - 2cx,$ so\n\\[f(x)^2 - 2cx = x^2 + c^2.\\]Hence,\n\\[f(x)^2 = x^2 + 2cx + c^2 = (x + c)^2. \\quad (*)\\]Setting $y = x,$ we get\n\\[c = f(x)^2 - 2xf(x) + x^2,\\]or\n\\[f(x)^2 = -x^2 + 2xf(x) + c.\\]From $(*),$ $f(x)^2 = x^2 + 2cx + c^2,$ so $-x^2 + 2xf(x) + c = x^2 + 2cx + c^2.$  Hence,\n\\[2xf(x) = 2x^2 + 2cx = 2x (x + c).\\]So for $x \\neq 0,$\n\\[f(x) = x + c.\\]We can then extend this to say $f(x) = x + c$ for all $x.$\n\nSince $c$ must be 0 or 1, the only possible solutions are $f(x) = x$ and $f(x) = x + 1.$  We can check that both functions work.\n\nThus, $n = 2$ and $s = 1 + 2 = 3,$ so $n \\times s = \\boxed{6}.$"
+  },
+  {
+    "id": "013d8aeabe64603d3e19ab9e0fc29838f6946efe03dbea15d0f5a9f9dc3208f9",
+    "question": "What is the coefficient of $x^4$ in the expansion of $(1-2x^2)^5$?",
+    "answer": "#### 40",
+    "solution": "Using the binomial theorem, we find that the $x^4=(x^2)^2$ term of the expansion is $\\binom{5}{2}(1)^3(-2x^2)^2=10(4x^4)=40x^4$.  Thus, the desired coefficient is $\\boxed{40}$."
+  },
+  {
+    "id": "01401f9f1e2320b41b4506d6600d840e987f3626cdaf0794ac827c311e8f1ae2",
+    "question": "What is the least integer whose square is 48 more than its double?",
+    "answer": "#### -6",
+    "solution": "From the information given, we have $x^2 = 2x + 48$. Rearranging, we get $x^2 - 2x - 48 = 0$, which we can factor as $(x+6)(x-8) = 0$. Therefore, $x = -6\\text{ or }8$.  Since we want the lesser, $\\boxed{-6}$ is our answer."
+  }
+]

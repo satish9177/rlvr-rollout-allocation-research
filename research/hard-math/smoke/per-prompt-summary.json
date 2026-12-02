@@ -1,0 +1,98 @@
+[
+  {
+    "prompt_id_prefix": "000f29978b18",
+    "level": "Level 5",
+    "subject": "Algebra",
+    "samples": 4,
+    "parsed_count": 0,
+    "truncated_count": 4,
+    "correct_count": 0,
+    "min_tokens": 512,
+    "max_tokens": 512,
+    "mean_tokens": 512.0
+  },
+  {
+    "prompt_id_prefix": "0046d4d3fdc2",
+    "level": "Level 5",
+    "subject": "Number Theory",
+    "samples": 4,
+    "parsed_count": 0,
+    "truncated_count": 4,
+    "correct_count": 0,
+    "min_tokens": 512,
+    "max_tokens": 512,
+    "mean_tokens": 512.0
+  },
+  {
+    "prompt_id_prefix": "004fd6f7624d",
+    "level": "Level 4",
+    "subject": "Intermediate Algebra",
+    "samples": 4,
+    "parsed_count": 0,
+    "truncated_count": 4,
+    "correct_count": 0,
+    "min_tokens": 512,
+    "max_tokens": 512,
+    "mean_tokens": 512.0
+  },
+  {
+    "prompt_id_prefix": "006fa8668936",
+    "level": "Level 5",
+    "subject": "Counting & Probability",
+    "samples": 4,
+    "parsed_count": 0,
+    "truncated_count": 4,
+    "correct_count": 0,
+    "min_tokens": 512,
+    "max_tokens": 512,
+    "mean_tokens": 512.0
+  },
+  {
+    "prompt_id_prefix": "007e21a59f4d",
+    "level": "Level 4",
+    "subject": "Algebra",
+    "samples": 4,
+    "parsed_count": 4,
+    "truncated_count": 0,
+    "correct_count": 4,
+    "min_tokens": 312,
+    "max_tokens": 359,
+    "mean_tokens": 332.25
+  },
+  {
+    "prompt_id_prefix": "00803c215349",
+    "level": "Level 5",
+    "subject": "Number Theory",
+    "samples": 4,
+    "parsed_count": 0,
+    "truncated_count": 4,
+    "correct_count": 0,
+    "min_tokens": 512,
+    "max_tokens": 512,
+    "mean_tokens": 512.0
+  },
+  {
+    "prompt_id_prefix": "00b9613eecb5",
+    "level": "Level 4",
+    "subject": "Number Theory",
+    "samples": 4,
+    "parsed_count": 4,
+    "truncated_count": 0,
+    "correct_count": 4,
+    "min_tokens": 307,
+    "max_tokens": 405,
+    "mean_tokens": 337.75
+  },
+  {
+    "prompt_id_prefix": "00bcb89df519",
+    "level": "Level 3",
+    "subject": "Algebra",
+    "samples": 4,
+    "parsed_count": 4,
+    "truncated_count": 0,
+    "correct_count": 4,
+    "min_tokens": 118,
+    "max_tokens": 133,
+    "mean_tokens": 123.25
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "fixed": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "bfloat16",
+    "split": "validation",
+    "selection": "ascending question SHA256 after excluding all L4 smoke prompts",
+    "prompt_ids": [
+      "02fae77ac81ab2af9002e0e8d62d0ca17cd606159b8b171ce53c0f904c69e240"
+    ],
+    "excluded_prompt_ids": [
+      "006997f4655c131946eff55e3cfb8238154da6ea1f5777db12a8721aaf353d8c",
+      "00c29ee45b70fe0d1e4487a8c788c0b87be72470df871686709df26e812f9081",
+      "00e1d6f637980f08fa98973388d88e1b712472249af38c8bca14415f7999567d",
+      "01373d30bd3bc51671d45b7a82de6f6d5ab04543866f6cee6cad9047140aae55",
+      "013b4ec0aeb77c2e350071d96847e145650e5425fe335d1f802a9f7d24a18c66",
+      "01895a7a6826a915e1aa04a6febebf60c4069aaa1fcb4ea7954895ab2e86dbf7",
+      "01e4141071864ebdc64f9625bca20b66ce48b77c9e73e346b13ac6f0e090fd2d",
+      "026ba268d95fa6df4ba5fd47af707e72ca24a26cfe476dfc1bcbeab6424e154e"
+    ],
+    "exclusion_bank_sha256": "6b1eca135a639cbbc68acda3c59d7f7637b45959e591e3e8d65c4ae7948d8586",
+    "manifest_sha256": "d7b682a8717f22acadd08fe9f0ebf6b41950781107c7d3680a590646f38f6ba7",
+    "verifier_sha256": "75eb9d4716a2fd5af1d2f6ee591d5be52d826a443e5e78f2777209b4a853e994",
+    "prompt_prefix": "Solve the following problem. End with a separate line in the exact format #### followed by the numerical answer.\n\n",
+    "enable_thinking": false,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "do_sample": true,
+    "max_new_tokens": 8,
+    "samples_per_prompt": 2,
+    "seed_rule": "first 4 bytes big-endian SHA256 of prompt_id:sample_index:2026",
+    "quality_stop": "after 40 completed samples, halt if more than half are truncated or unparseable",
+    "quality_stop_enabled": false
+  },
+  "collection_completed": true,
+  "process_elapsed_seconds": 14.682134456999961,
+  "generation_seconds": 4.4283608509999794,
+  "attempts": [
+    {
+      "start_utc": "2026-12-02T12:31:11.196540+00:00",
+      "finish_utc": "2026-12-02T12:31:19.095475+00:00",
+      "starting_samples": 0,
+      "ending_samples": 1
+    },
+    {
+      "start_utc": "2026-12-02T12:31:47.798258+00:00",
+      "finish_utc": "2026-12-02T12:31:54.613552+00:00",
+      "starting_samples": 1,
+      "ending_samples": 2
+    }
+  ],
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6",
+  "python": "3.12.15",
+  "cuda": "12.8",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "eos_token_ids": [
+    151643,
+    151645
+  ],
+  "status": "complete",
+  "completed_samples": 2,
+  "gpu_offer_usd_per_hour": 2.87,
+  "billing_note": "Process elapsed estimate only; provider usage and actual billed charges unavailable.",
+  "peak_allocated_vram_gib": 3.2347121238708496,
+  "peak_reserved_vram_gib": 3.2578125,
+  "process_elapsed_cost_estimate_usd": 0.011704923858774969,
+  "bank_sha256": "76608d56236f3558653919a73e0deb62a3c27d3917ae12ee028c27d9fce382fb"
+}

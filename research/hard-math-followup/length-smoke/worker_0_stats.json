@@ -1,0 +1,8 @@
+{
+  "worker_id": 0,
+  "samples": 8,
+  "total_tokens": 4341,
+  "generation_seconds": 207.50685165300018,
+  "wall_seconds": 208.433114397,
+  "peak_allocated_vram_gib": 3.330780029296875
+}

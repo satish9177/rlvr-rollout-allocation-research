@@ -1,0 +1,272 @@
+[
+  {
+    "timestamp": "2026/12/02 12:23:11.175",
+    "gpu_utilization_percent": 0,
+    "memory_used_mib": 3717
+  },
+  {
+    "timestamp": "2026/12/02 12:23:12.286",
+    "gpu_utilization_percent": 2,
+    "memory_used_mib": 3831
+  },
+  {
+    "timestamp": "2026/12/02 12:23:13.382",
+    "gpu_utilization_percent": 10,
+    "memory_used_mib": 3847
+  },
+  {
+    "timestamp": "2026/12/02 12:23:14.493",
+    "gpu_utilization_percent": 24,
+    "memory_used_mib": 3849
+  },
+  {
+    "timestamp": "2026/12/02 12:23:15.616",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3853
+  },
+  {
+    "timestamp": "2026/12/02 12:23:16.707",
+    "gpu_utilization_percent": 25,
+    "memory_used_mib": 3857
+  },
+  {
+    "timestamp": "2026/12/02 12:23:17.837",
+    "gpu_utilization_percent": 24,
+    "memory_used_mib": 3859
+  },
+  {
+    "timestamp": "2026/12/02 12:23:18.926",
+    "gpu_utilization_percent": 24,
+    "memory_used_mib": 3865
+  },
+  {
+    "timestamp": "2026/12/02 12:23:20.020",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3865
+  },
+  {
+    "timestamp": "2026/12/02 12:23:21.118",
+    "gpu_utilization_percent": 23,
+    "memory_used_mib": 3875
+  },
+  {
+    "timestamp": "2026/12/02 12:23:22.210",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3875
+  },
+  {
+    "timestamp": "2026/12/02 12:23:23.325",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3875
+  },
+  {
+    "timestamp": "2026/12/02 12:23:24.432",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3875
+  },
+  {
+    "timestamp": "2026/12/02 12:23:25.542",
+    "gpu_utilization_percent": 21,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:26.638",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:27.734",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:28.832",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:29.930",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:31.023",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:32.118",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:33.240",
+    "gpu_utilization_percent": 25,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:34.340",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:35.425",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:36.513",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:37.607",
+    "gpu_utilization_percent": 24,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:38.717",
+    "gpu_utilization_percent": 25,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:39.815",
+    "gpu_utilization_percent": 22,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:40.907",
+    "gpu_utilization_percent": 25,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:41.998",
+    "gpu_utilization_percent": 25,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:43.102",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:44.203",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:45.323",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:46.436",
+    "gpu_utilization_percent": 23,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:47.539",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:48.642",
+    "gpu_utilization_percent": 25,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:49.754",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:50.879",
+    "gpu_utilization_percent": 20,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:51.988",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:53.089",
+    "gpu_utilization_percent": 24,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:54.196",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:55.288",
+    "gpu_utilization_percent": 24,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:56.378",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:57.502",
+    "gpu_utilization_percent": 24,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:58.593",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:23:59.703",
+    "gpu_utilization_percent": 22,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:24:00.810",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:24:01.904",
+    "gpu_utilization_percent": 24,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:24:03.001",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:24:04.096",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:24:05.195",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:24:06.307",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:24:07.406",
+    "gpu_utilization_percent": 25,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:24:08.482",
+    "gpu_utilization_percent": 27,
+    "memory_used_mib": 3895
+  },
+  {
+    "timestamp": "2026/12/02 12:24:09.586",
+    "gpu_utilization_percent": 25,
+    "memory_used_mib": 3895
+  }
+]

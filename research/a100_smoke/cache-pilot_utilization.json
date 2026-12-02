@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2026/12/02 12:25:06.168",
+    "gpu_utilization_percent": 12,
+    "memory_used_mib": 3717
+  },
+  {
+    "timestamp": "2026/12/02 12:25:07.268",
+    "gpu_utilization_percent": 2,
+    "memory_used_mib": 3831
+  },
+  {
+    "timestamp": "2026/12/02 12:25:08.374",
+    "gpu_utilization_percent": 21,
+    "memory_used_mib": 3847
+  },
+  {
+    "timestamp": "2026/12/02 12:25:09.459",
+    "gpu_utilization_percent": 21,
+    "memory_used_mib": 3849
+  },
+  {
+    "timestamp": "2026/12/02 12:25:10.577",
+    "gpu_utilization_percent": 26,
+    "memory_used_mib": 4025
+  }
+]

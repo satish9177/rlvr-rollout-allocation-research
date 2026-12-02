@@ -1,0 +1,28 @@
+{
+  "args": {
+    "manifest": "research/data/gsm8k/manifests.json",
+    "split": "validation",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "main",
+    "prompts": 1,
+    "samples": 1,
+    "max_new_tokens": 8,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "seed": 2026,
+    "device": "cpu",
+    "output": "research/experiments/cpu_smoke"
+  },
+  "model_commit": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "tokenizer_commit": null,
+  "manifest_sha256": "d7b682a8717f22acadd08fe9f0ebf6b41950781107c7d3680a590646f38f6ba7",
+  "torch": "2.15.0+cpu",
+  "transformers": "4.57.6",
+  "python": "3.12.15",
+  "prompt_ids": [
+    "9a9628f61eb62c54b986eccd2adad13cb9bc4748d23d34aae74e563ba95d8183"
+  ],
+  "collection_completed": true,
+  "collection_seconds": 1.0862614479999593,
+  "bank_sha256": "bbf51b4153e003ca496d837e6122858c1cfb1102bcd55d5fbdc164c196ff3ef9"
+}

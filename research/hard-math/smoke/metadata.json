@@ -1,0 +1,62 @@
+{
+  "fixed": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "bfloat16",
+    "split": "smoke",
+    "prompt_ids": [
+      "000f29978b18378a11c977f8907cfa35a23661714cef08f0aaf957324941890f",
+      "0046d4d3fdc2410c16dcd0597f06136b2ff9bb9facf2b4d2befaf5fb0a0cc802",
+      "004fd6f7624da4be27211911e5739357c810440f6785d0f2da3fb62f6e09c952",
+      "006fa8668936c15495731ffb25fb59b5b2355a0502a2537fded0a3fde1bd358b",
+      "007e21a59f4df13f25841fc0d4a31bb1dfc9b4f1d4686895110766548adb3da6",
+      "00803c2153492c1ef9e17b364783e2e8e9eb13a7280bd950e8746687043e6dac",
+      "00b9613eecb5e2a4b9122b874fc1cab66e71e95a946072344ec48cdccc0de79a",
+      "00bcb89df5198626d5336085123eefcaff1871d230bd31f2b787491e1c524974"
+    ],
+    "manifest_sha256": "930c74253eb192bf1b911581c0eb1303651c66285720d7e8f7e4736e42038d5e",
+    "selection_policy_sha256": "b82c9db01def2eea26d52acce1382b2b811841079cfc29de32551737f0471b29",
+    "verifier_sha256": "75eb9d4716a2fd5af1d2f6ee591d5be52d826a443e5e78f2777209b4a853e994",
+    "prompt_prefix": "Solve the following problem. End with a separate line in the exact format #### followed by the numerical answer.\n\n",
+    "enable_thinking": false,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "do_sample": true,
+    "max_new_tokens": 512,
+    "samples_per_prompt": 4,
+    "seed_rule": "first 4 bytes big-endian SHA256 of prompt_id:sample_index:2026"
+  },
+  "collection_completed": true,
+  "process_elapsed_seconds": 587.7243919150005,
+  "generation_seconds": 577.7701129549987,
+  "attempts": [
+    {
+      "start_utc": "2026-12-02T13:44:15.717797+00:00",
+      "finish_utc": "2026-12-02T13:54:03.467056+00:00",
+      "starting_samples": 0,
+      "ending_samples": 32
+    }
+  ],
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6",
+  "python": "3.12.15",
+  "cuda": "12.8",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "eos_token_ids": [
+    151643,
+    151645
+  ],
+  "status": "quality_fail",
+  "completed_samples": 32,
+  "gpu_offer_usd_per_hour": 2.87,
+  "billing_note": "Process elapsed estimate only; provider usage and actual billed charges unavailable.",
+  "peak_allocated_vram_gib": 3.305294990539551,
+  "peak_reserved_vram_gib": 3.380859375,
+  "process_elapsed_cost_estimate_usd": 0.468546945776681,
+  "bank_sha256": "b09599d9e0b80497207bee12cb06e584f88227b306b063287a462e9ccb856bcd",
+  "num_truncated": 20,
+  "num_parsed": 12,
+  "num_correct": 12
+}

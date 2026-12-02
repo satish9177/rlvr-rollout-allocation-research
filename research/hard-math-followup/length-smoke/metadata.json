@@ -1,0 +1,25 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "workers": 4,
+  "max_new_tokens": 2048,
+  "sample_count": 32,
+  "total_generated_tokens_2048": 27833,
+  "wall_seconds": 521.880426203,
+  "aggregate_tokens_per_second": 53.33214008906626,
+  "process_elapsed_cost_estimate_usd": 0.4160546731118361,
+  "gpu_utilization_mean_percent": 68.96116504854369,
+  "gpu_peak_memory_mib": 16344,
+  "bank_sha256": "b586b4f01bf1b7ce57653a8d1c0fea2ee7e4cf73fc0a6dea36720b5450bf755e",
+  "prefix_equivalence": {
+    "exact_512_token_id_matches": 32,
+    "total_512_checked": 32,
+    "exact_1024_spot_matches": 4,
+    "total_1024_spot_checked": 4
+  },
+  "start_utc": "2026-12-02T16:01:16.236685+00:00",
+  "finish_utc": "2026-12-02T16:12:08.247075+00:00",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6",
+  "python": "3.12.15"
+}

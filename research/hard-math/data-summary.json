@@ -1,0 +1,17 @@
+{
+  "source": "EleutherAI/hendrycks_math",
+  "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+  "split": "train",
+  "license": "mit",
+  "train_rows": 7500,
+  "unique_question_ids": 7500,
+  "duplicate_rows": 0,
+  "eligible_rows": 3317,
+  "smoke_prompts": 8,
+  "validation_prompts": 100,
+  "level_3": 27,
+  "level_4": 22,
+  "level_5": 51,
+  "manifest_sha256": "930c74253eb192bf1b911581c0eb1303651c66285720d7e8f7e4736e42038d5e",
+  "selection_policy_sha256": "b82c9db01def2eea26d52acce1382b2b811841079cfc29de32551737f0471b29"
+}

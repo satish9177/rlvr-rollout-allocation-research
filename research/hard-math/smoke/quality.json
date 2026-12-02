@@ -1,0 +1,21 @@
+{
+  "split": "smoke",
+  "status": "quality_fail",
+  "prompt_count": 8,
+  "sample_count": 32,
+  "complete_prompt_count": 8,
+  "incomplete_prompt_count": 0,
+  "parsed_count": 12,
+  "truncated_count": 20,
+  "unparsed_truncated_count": 20,
+  "correct_count": 12,
+  "total_generated_tokens": 13413,
+  "correct_zero_groups": 5,
+  "correct_four_groups": 3,
+  "mixed_groups": 0,
+  "process_elapsed_seconds": 587.7243919150005,
+  "process_elapsed_cost_estimate_usd": 0.468546945776681,
+  "peak_allocated_vram_gib": 3.305294990539551,
+  "gpu_utilization_mean_percent": 25.130434782608695,
+  "bank_sha256": "b09599d9e0b80497207bee12cb06e584f88227b306b063287a462e9ccb856bcd"
+}

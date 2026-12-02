@@ -1,0 +1,11 @@
+{"prompt_id": "00c29ee45b70fe0d1e4487a8c788c0b87be72470df871686709df26e812f9081", "sample_index": 0, "reward": 1, "answer_parsed": true, "generated_tokens": 101, "truncated": false}
+{"prompt_id": "00c29ee45b70fe0d1e4487a8c788c0b87be72470df871686709df26e812f9081", "sample_index": 1, "reward": 1, "answer_parsed": true, "generated_tokens": 155, "truncated": false}
+{"prompt_id": "01e4141071864ebdc64f9625bca20b66ce48b77c9e73e346b13ac6f0e090fd2d", "sample_index": 0, "reward": 0, "answer_parsed": true, "generated_tokens": 77, "truncated": false}
+{"prompt_id": "01e4141071864ebdc64f9625bca20b66ce48b77c9e73e346b13ac6f0e090fd2d", "sample_index": 1, "reward": 0, "answer_parsed": true, "generated_tokens": 95, "truncated": false}
+{"prompt_id": "01895a7a6826a915e1aa04a6febebf60c4069aaa1fcb4ea7954895ab2e86dbf7", "sample_index": 0, "reward": 1, "answer_parsed": true, "generated_tokens": 75, "truncated": false}
+{"prompt_id": "01895a7a6826a915e1aa04a6febebf60c4069aaa1fcb4ea7954895ab2e86dbf7", "sample_index": 1, "reward": 1, "answer_parsed": true, "generated_tokens": 75, "truncated": false}
+{"prompt_id": "013b4ec0aeb77c2e350071d96847e145650e5425fe335d1f802a9f7d24a18c66", "sample_index": 0, "reward": 1, "answer_parsed": true, "generated_tokens": 99, "truncated": false}
+{"prompt_id": "013b4ec0aeb77c2e350071d96847e145650e5425fe335d1f802a9f7d24a18c66", "sample_index": 1, "reward": 1, "answer_parsed": true, "generated_tokens": 99, "truncated": false}
+{"prompt_id": "026ba268d95fa6df4ba5fd47af707e72ca24a26cfe476dfc1bcbeab6424e154e", "sample_index": 0, "reward": 1, "answer_parsed": true, "generated_tokens": 118, "truncated": false}
+{"prompt_id": "026ba268d95fa6df4ba5fd47af707e72ca24a26cfe476dfc1bcbeab6424e154e", "sample_index": 1, "reward": 1, "answer_parsed": true, "generated_tokens": 124, "truncated": false}
+{"prompt_id": "006997f4655c131946eff55e3cfb8238154da6ea1f5777db12a8721aaf353d8c", "sample_index": 0, "reward": 0, "answer_parsed": true, "generated_tokens": 325, "truncated": false}

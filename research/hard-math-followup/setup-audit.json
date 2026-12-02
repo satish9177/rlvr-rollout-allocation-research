@@ -1,0 +1,46 @@
+{
+  "record": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "precloses_think_block": true,
+    "eos_token_ids": [
+      151643,
+      151645
+    ],
+    "smoke_sample_count": 32,
+    "smoke_think_token_hits": 0,
+    "smoke_parsed_count": 12,
+    "smoke_parsed_eos_terminated": 12,
+    "smoke_truncated_count": 20,
+    "smoke_truncated_eos_hits": 0,
+    "smoke_truncated_with_answer_marker": 0,
+    "smoke_verifier_recheck_matches": 32,
+    "gsm8k_sample_count": 400,
+    "gsm8k_unparsed_count": 12,
+    "gsm8k_unparsed_non_truncated_count": 7,
+    "gsm8k_bold_or_nested_marker_unparsed": 6
+  },
+  "rendered_enable_thinking_false": "<|im_start|>user\nSolve the following problem. End with a separate line in the exact format #### followed by the numerical answer.\n\nWhat is 2 + 2?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "rendered_enable_thinking_true": "<|im_start|>user\nSolve the following problem. End with a separate line in the exact format #### followed by the numerical answer.\n\nWhat is 2 + 2?<|im_end|>\n<|im_start|>assistant\n",
+  "generation_config_defaults": {
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "table_receipt": {
+    "table_id": "C-835db9541d39",
+    "claim_id": "C-835db9541d39",
+    "batch_id": "6025eb14-6514-4ba0-a711-f28137d17998",
+    "revision": 1,
+    "row_count": 1,
+    "appended_rows": 1,
+    "row_ids": [
+      "T-7b3b4e3c3f96:setup-audit"
+    ],
+    "deduplicated": false,
+    "writer_id": null,
+    "batch_no": null,
+    "flush_interval_seconds": 10.0
+  }
+}

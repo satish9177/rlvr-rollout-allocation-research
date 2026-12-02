@@ -1,0 +1,622 @@
+[
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:17:58.620",
+    "gpu_utilization_percent": 0,
+    "memory_used_mib": 3486
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:00.670",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3570
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:02.726",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3578
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:04.777",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3584
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:06.828",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3594
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:08.879",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3596
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:10.931",
+    "gpu_utilization_percent": 40,
+    "memory_used_mib": 3614
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:12.983",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:15.037",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:17.089",
+    "gpu_utilization_percent": 47,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:19.141",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:21.192",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:23.244",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:25.296",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:27.349",
+    "gpu_utilization_percent": 47,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:29.400",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:31.449",
+    "gpu_utilization_percent": 47,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:33.498",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:35.550",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:37.604",
+    "gpu_utilization_percent": 38,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:39.658",
+    "gpu_utilization_percent": 41,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:41.709",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:43.761",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:45.813",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:47.863",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:49.917",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:51.971",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:54.021",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3616
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:56.071",
+    "gpu_utilization_percent": 47,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:18:58.124",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:00.178",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:02.228",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:04.276",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:06.326",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:08.376",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:10.425",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:12.476",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:14.527",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:16.579",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:18.633",
+    "gpu_utilization_percent": 40,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:20.688",
+    "gpu_utilization_percent": 41,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:22.744",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:24.797",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:26.852",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:28.905",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:30.959",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:33.012",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:35.067",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:37.117",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:39.171",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:41.225",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:43.279",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:45.332",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:47.381",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:49.433",
+    "gpu_utilization_percent": 47,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:51.487",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:53.539",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:55.591",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:57.645",
+    "gpu_utilization_percent": 48,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:19:59.700",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:01.751",
+    "gpu_utilization_percent": 47,
+    "memory_used_mib": 3698
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:03.803",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:05.858",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:07.911",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:09.966",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:12.017",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:14.070",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:16.123",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:18.175",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:20.230",
+    "gpu_utilization_percent": 40,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:22.283",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:24.337",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:26.397",
+    "gpu_utilization_percent": 41,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:28.448",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:30.502",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:32.552",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:34.604",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:36.656",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:38.712",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:40.765",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:42.818",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:44.870",
+    "gpu_utilization_percent": 40,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:46.923",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:48.976",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:51.030",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:53.082",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:55.135",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:57.191",
+    "gpu_utilization_percent": 41,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:20:59.248",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:01.301",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:03.354",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:05.407",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:07.460",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:09.516",
+    "gpu_utilization_percent": 47,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:11.572",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:13.623",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:15.676",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:17.728",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:19.779",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:21.831",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:23.886",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:25.939",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:27.995",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:30.049",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:32.101",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:34.153",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:36.206",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:38.257",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:40.312",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:42.363",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:44.414",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:46.468",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:48.517",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:50.570",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:52.623",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:54.675",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:56.725",
+    "gpu_utilization_percent": 45,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:21:58.777",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:22:00.832",
+    "gpu_utilization_percent": 43,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:22:02.883",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:22:04.936",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:22:06.991",
+    "gpu_utilization_percent": 44,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:22:09.044",
+    "gpu_utilization_percent": 42,
+    "memory_used_mib": 3700
+  },
+  {
+    "timestamp_nvidia_smi": "2026/12/02 12:22:11.097",
+    "gpu_utilization_percent": 46,
+    "memory_used_mib": 3700
+  }
+]

@@ -1,0 +1,81 @@
+{
+  "cost_mean_groups_per_1000": 0.2410039864931379,
+  "pilot_mean_groups_per_1000": 0.2331122623605019,
+  "relative_improvement": 0.03385374948844033,
+  "cost_higher_seeds": 4,
+  "paired": [
+    {
+      "seed": 0,
+      "cost_efficiency": 0.25793139025019346,
+      "pilot_efficiency": 0.2695833012400832,
+      "difference": -0.011651910989889713,
+      "hard_coverage_difference": 0
+    },
+    {
+      "seed": 1,
+      "cost_efficiency": 0.2604279699639741,
+      "pilot_efficiency": 0.3149358318242658,
+      "difference": -0.05450786186029172,
+      "hard_coverage_difference": 0
+    },
+    {
+      "seed": 2,
+      "cost_efficiency": 0.30338490876782387,
+      "pilot_efficiency": 0.19519812609798945,
+      "difference": 0.10818678266983442,
+      "hard_coverage_difference": 0
+    },
+    {
+      "seed": 3,
+      "cost_efficiency": 0.20290560831101373,
+      "pilot_efficiency": 0.22180326050792948,
+      "difference": -0.01889765219691575,
+      "hard_coverage_difference": 0
+    },
+    {
+      "seed": 4,
+      "cost_efficiency": 0.23112480739599384,
+      "pilot_efficiency": 0.21260009921337963,
+      "difference": 0.018524708182614202,
+      "hard_coverage_difference": 0
+    },
+    {
+      "seed": 5,
+      "cost_efficiency": 0.25742234425948174,
+      "pilot_efficiency": 0.30653689937926276,
+      "difference": -0.04911455511978102,
+      "hard_coverage_difference": 0
+    },
+    {
+      "seed": 6,
+      "cost_efficiency": 0.177896375361352,
+      "pilot_efficiency": 0.20237998866672063,
+      "difference": -0.024483613305368634,
+      "hard_coverage_difference": 0
+    },
+    {
+      "seed": 7,
+      "cost_efficiency": 0.2808199943836001,
+      "pilot_efficiency": 0.25660764690787785,
+      "difference": 0.024212347475722262,
+      "hard_coverage_difference": 0
+    },
+    {
+      "seed": 8,
+      "cost_efficiency": 0.17251045844654334,
+      "pilot_efficiency": 0.19168839135101978,
+      "difference": -0.019177932904476447,
+      "hard_coverage_difference": 0
+    },
+    {
+      "seed": 9,
+      "cost_efficiency": 0.2656160077914029,
+      "pilot_efficiency": 0.15978907841649023,
+      "difference": 0.10582692937491264,
+      "hard_coverage_difference": 0
+    }
+  ],
+  "hard_prompt_definition": "at most 1/4 verified successes in the complete bank; post-hoc diagnostic",
+  "coverage_gate": "requires interpretation; no numerical materiality threshold was prespecified",
+  "seed_uncertainty": "allocation seeds share one bank and are not independent generations"
+}

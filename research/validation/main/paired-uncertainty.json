@@ -1,0 +1,29 @@
+{
+  "comparison": "cost_commit minus pilot_commit",
+  "metric": "informative complete groups",
+  "paired_seed_differences": {
+    "0": -1,
+    "1": -2,
+    "2": 2,
+    "3": -1,
+    "4": 0,
+    "5": -2,
+    "6": -1,
+    "7": 0,
+    "8": -1,
+    "9": 2
+  },
+  "mean_paired_difference": -0.4,
+  "seed_range": [
+    -2,
+    2
+  ],
+  "prompt_cluster_bootstrap_95_percentile": [
+    -2.1525,
+    0.5
+  ],
+  "prompt_clusters": 100,
+  "replicates": 500,
+  "bootstrap_seed": 2026,
+  "interpretation": "conditional on this frozen model, verifier, and rollout bank; seed repeats are not independent model generations"
+}

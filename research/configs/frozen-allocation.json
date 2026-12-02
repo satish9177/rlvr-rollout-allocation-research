@@ -1,0 +1,19 @@
+{
+  "protocol_version": "allocation-pilot-g4-v1",
+  "purpose": "Frozen-model validation of charged rollout efficiency; not RL training",
+  "group_size": 4,
+  "initial_pilot_size": 2,
+  "scoring": {
+    "beta_prior_alpha": 1.0,
+    "beta_prior_beta": 1.0,
+    "pilot_length_pseudo_observation_tokens": 64,
+    "predicted_length_min_tokens": 8,
+    "predicted_length_max_tokens": 512
+  },
+  "methods": ["fixed", "random_commit", "pilot_commit", "posterior_commit", "cost_commit", "dapo_filter", "early_stop"],
+  "allocation_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "smoke": {"prompts": 8, "rollout_budget": 12, "pilot_prompts": 4, "token_budget": 1024},
+  "validation_target": {"prompts": 100, "rollout_budget": 150, "pilot_prompts": 50, "token_budget": 24000},
+  "token_cap_policy": "charge the complete rollout that crosses the cap, then stop and report overshoot",
+  "held_out_policy": "do not select or tune parameters using official test split"
+}

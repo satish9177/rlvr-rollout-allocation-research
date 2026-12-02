@@ -1,0 +1,29 @@
+[
+  {
+    "comparison": "batch4_vs_serial",
+    "common_samples": 8,
+    "text_and_count_matches": 1,
+    "all_fields_match": 1,
+    "seed_matches": 8,
+    "truncated_left": 0,
+    "truncated_right": 0
+  },
+  {
+    "comparison": "batch4_repeat_vs_batch4",
+    "common_samples": 8,
+    "text_and_count_matches": 8,
+    "all_fields_match": 8,
+    "seed_matches": 8,
+    "truncated_left": 0,
+    "truncated_right": 0
+  },
+  {
+    "comparison": "prior_serial_vs_serial",
+    "common_samples": 4,
+    "text_and_count_matches": 4,
+    "all_fields_match": 4,
+    "seed_matches": 4,
+    "truncated_left": 0,
+    "truncated_right": 0
+  }
+]
