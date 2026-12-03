@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "max_eval_train_logdiff": 0.0,
+  "adv_mixed_sum_abs": 0.0,
+  "adv_homo_max_abs": 0.0,
+  "prompt_mask_sum": 0.0,
+  "resp_mask_sum": 128.0,
+  "lora_grad_norm": 1.0363307346879616,
+  "frozen_grad_count": 0,
+  "lora_weight_norm_delta": 5.129460102182293e-05,
+  "adapter_reload_max_logit_diff": 0.0,
+  "mean_token_entropy": 0.17324677109718323,
+  "all_passed": true,
+  "table_id": "C-867269eca57b"
+}

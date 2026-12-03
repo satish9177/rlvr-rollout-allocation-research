@@ -1,6 +1,7 @@
 .bg-logs/
 research/models/
 research/reproduction/
+research/sara-grpo-training/runs/*/ckpt_*/adapter_model.safetensors
 **/__pycache__/
 *.py[cod]
 .ipynb_checkpoints/

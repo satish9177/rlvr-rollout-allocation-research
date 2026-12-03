@@ -1,0 +1,15 @@
+{
+  "eval_prompts": 100,
+  "greedy_acc": 0.62,
+  "avg2_acc": 0.625,
+  "pass2_acc": 0.69,
+  "level5_greedy_acc": 0.3783783783783784,
+  "level5_avg2_acc": 0.40540540540540543,
+  "greedy_parsed_rate": 0.89,
+  "greedy_truncated_rate": 0.1,
+  "samp_parsed_rate": 0.885,
+  "samp_truncated_rate": 0.09,
+  "samp_mean_tokens": 768.93,
+  "eval_wall_seconds": 1303.2545757609996,
+  "eval_gen_seconds": 1302.7495236329996
+}
