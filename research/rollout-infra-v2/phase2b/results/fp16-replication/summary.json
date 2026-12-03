@@ -1,0 +1,11 @@
+{
+  "plan_sha256": "4a9178c10a35ae2aee6a3ba3ecbc08bdfb7fbe72bcc5a01905807e1534fec19d",
+  "trajectories": 32,
+  "passed": 29,
+  "worst_max_error": 0.09030604362487793,
+  "worst_mean_error": 0.00214369036257267,
+  "per_seed_passed": {
+    "41047": 14,
+    "92111": 15
+  }
+}

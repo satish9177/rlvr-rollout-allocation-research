@@ -1,0 +1,288 @@
+Start: Thu Dec  3 13:14:30 UTC 2026
+Using Python 3.11.17 environment at: /home/user/v2-frozen-runtime
+Resolved 2 packages in 458ms
+Prepared 2 packages in 104ms
+Installed 2 packages in 11ms
+ + accelerate==1.16.0 (from file:///jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/v2-stage/wheels/accelerate-1.16.0-py3-none-any.whl)
+ + peft==0.17.1 (from file:///jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/v2-stage/wheels/peft-0.17.1-py3-none-any.whl)
+No broken requirements found.
+accelerate @ file:///jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/v2-stage/wheels/accelerate-1.16.0-py3-none-any.whl
+agent-detector==2.0.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+astor==0.8.1
+attrs==26.1.0
+blake3==1.0.11
+cachetools==8.0.5
+cbor2==6.3.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+cloudpickle==3.1.3
+compressed-tensors==0.11.0
+cuda-pathfinder==1.9.1
+cupy-cuda12x==14.2.0
+depyf==0.19.0
+detect-installer==0.2.1
+dill==0.4.1
+diskcache==5.6.3
+dnspython==2.9.2
+einops==0.8.2
+email-validator==2.4.0
+fastapi==0.141.1
+fastapi-cli==0.0.34
+fastapi-cloud-cli==0.28.1
+fastar==0.12.0
+filelock==4.3.2
+frozendict==2.5.1
+frozenlist==1.8.0
+fsspec==2026.9.0
+gguf==0.19.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore==1.0.9
+httpcore2==2.17.0
+httptools==0.9.0
+httpx==0.29.0
+httpx2==2.17.0
+huggingface_hub==0.36.2
+idna==3.20
+interegular==0.3.3
+Jinja2==3.1.6
+jiter==0.19.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lark==1.2.2
+llguidance==0.7.30
+llvmlite==0.44.0
+lm-format-enforcer==0.11.3
+markdown-it-py==4.3.0
+MarkupSafe==3.0.4
+mdurl==0.1.2
+mistral_common==1.13.1
+mpmath==1.3.0
+msgpack==1.2.4
+msgspec==0.23.0
+multidict==7.2.1
+networkx==3.6.1
+ninja==1.13.2
+numba==0.61.2
+numpy==2.2.6
+nvidia-cublas-cu12==12.8.4.1
+nvidia-cuda-cupti-cu12==12.8.90
+nvidia-cuda-nvrtc-cu12==12.8.93
+nvidia-cuda-runtime-cu12==12.8.90
+nvidia-cudnn-cu12==9.10.2.21
+nvidia-cufft-cu12==11.3.3.83
+nvidia-cufile-cu12==1.13.1.3
+nvidia-curand-cu12==10.3.9.90
+nvidia-cusolver-cu12==11.7.3.90
+nvidia-cusparse-cu12==12.5.8.93
+nvidia-cusparselt-cu12==0.7.1
+nvidia-nccl-cu12==2.27.3
+nvidia-nvjitlink-cu12==12.8.93
+nvidia-nvtx-cu12==12.8.90
+openai==3.63.0
+openai-harmony==0.0.8
+opencv-python-headless==5.1.0.95
+outlines_core==0.2.11
+packaging==26.4
+partial-json-parser==0.2.1.1.post7
+peft @ file:///jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/v2-stage/wheels/peft-0.17.1-py3-none-any.whl
+pillow==13.0.0
+prometheus-fastapi-instrumentator==8.1.0
+prometheus_client==0.26.0
+propcache==0.5.4
+protobuf==7.36.2
+psutil==7.2.2
+py-cpuinfo==9.0.0
+pybase64==1.5.2
+pycountry==26.2.16
+pycparser==3.12
+pydantic==2.14.4
+pydantic-extra-types==2.11.1
+pydantic-settings==2.16.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+python-dotenv==1.2.4
+python-json-logger==4.2.0
+python-multipart==0.0.34
+PyYAML==6.0.4
+pyzmq==27.3.0
+ray==2.60.1
+referencing==0.37.0
+regex==2026.12.2
+requests==2.34.2
+rich==15.0.0
+rich-toolkit==0.20.6
+rignore==0.8.1
+rpds-py==2026.9.1
+safetensors==0.8.0
+scipy==1.17.1
+sentencepiece==0.2.3
+sentry-sdk==3.0.2
+setproctitle==1.3.8
+shellingham==1.5.4
+sniffio==1.3.1
+soundfile==0.14.0
+soxr==1.2.0
+starlette==1.10.0
+sympy==1.14.0
+tiktoken==0.14.0
+tokenizers==0.22.2
+torch==2.8.0
+torchaudio==2.8.0
+torchvision==0.23.0
+tqdm==4.70.1
+transformers==4.57.1
+triton==3.4.0
+truststore==0.10.5
+typer==0.29.3
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+urllib3==2.8.0
+uvicorn==0.55.0
+uvloop==0.23.0
+vllm==0.11.0
+watchfiles==1.3.0
+websockets==17.4
+xformers==0.0.32.post1
+xgrammar==0.1.25
+yarl==1.25.1
+name, driver_version, memory.total [MiB], power.limit [W]
+NVIDIA A100-SXM4-80GB, 580.178.04, 81920 MiB, 400.00 W
+INFO 12-03 13:14:57 [__init__.py:216] Automatically detected platform cuda.
+INFO 12-03 13:15:02 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary] to model_path [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary]
+INFO 12-03 13:15:02 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary] to model_path [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary]
+INFO 12-03 13:15:02 [utils.py:233] non-default args: {'skip_tokenizer_init': True, 'load_format': 'safetensors', 'dtype': 'float16', 'seed': 20261203, 'max_model_len': 1024, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.75, 'max_num_batched_tokens': 32768, 'max_num_seqs': 32, 'disable_log_stats': True, 'enable_chunked_prefill': False, 'generation_config': 'vllm', 'model': '/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary'}
+INFO 12-03 13:15:02 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING 12-03 13:15:02 [model.py:1733] Casting torch.bfloat16 to torch.float16.
+INFO 12-03 13:15:02 [model.py:1510] Using max model len 1024
+INFO 12-03 13:15:02 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=32768.
+WARNING 12-03 13:15:03 [__init__.py:3036] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+INFO 12-03 13:15:11 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:14 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:14 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary', speculative_config=None, tokenizer='/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary', skip_tokenizer_init=True, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=safetensors, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=20261203, served_model_name=/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":64,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:18 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=1174)[0;0m WARNING 12-03 13:15:18 [topk_topp_sampler.py:66] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:18 [gpu_model_runner.py:2602] Starting to load model /jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary...
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:19 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:19 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=1174)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+[1;36m(EngineCore_DP0 pid=1174)[0;0m Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:01<00:01,  1.58s/it]
+[1;36m(EngineCore_DP0 pid=1174)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.41it/s]
+[1;36m(EngineCore_DP0 pid=1174)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.19it/s]
+[1;36m(EngineCore_DP0 pid=1174)[0;0m 
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:21 [default_loader.py:267] Loading weights took 1.76 seconds
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:22 [gpu_model_runner.py:2653] Model loading took 3.2152 GiB and 2.232711 seconds
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:34 [backends.py:548] Using cache directory: /home/user/.cache/vllm/torch_compile_cache/51a92c5751/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:34 [backends.py:559] Dynamo bytecode transform time: 12.30 s
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:39 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 3.512 s
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:40 [monitor.py:34] torch.compile takes 12.30 s in total
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:41 [gpu_worker.py:298] Available KV cache memory: 54.55 GiB
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:42 [kv_cache_utils.py:1087] GPU KV cache size: 510,720 tokens
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:42 [kv_cache_utils.py:1091] Maximum concurrency for 1,024 tokens per request: 498.75x
+[1;36m(EngineCore_DP0 pid=1174)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/11 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 2/11 [00:00<00:00, 16.17it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 5/11 [00:00<00:00, 20.02it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  73%|███████▎  | 8/11 [00:00<00:00, 19.00it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 11/11 [00:00<00:00, 17.10it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 11/11 [00:00<00:00, 17.64it/s]
+[1;36m(EngineCore_DP0 pid=1174)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  29%|██▊       | 2/7 [00:00<00:00, 14.34it/s]Capturing CUDA graphs (decode, FULL):  57%|█████▋    | 4/7 [00:00<00:00, 15.26it/s]Capturing CUDA graphs (decode, FULL):  86%|████████▌ | 6/7 [00:00<00:00, 15.72it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 7/7 [00:00<00:00, 15.59it/s]
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:44 [gpu_model_runner.py:3480] Graph capturing finished in 2 secs, took 0.13 GiB
+[1;36m(EngineCore_DP0 pid=1174)[0;0m INFO 12-03 13:15:44 [core.py:210] init engine (profile, create kv cache, warmup model) took 22.12 seconds
+INFO 12-03 13:15:44 [llm.py:306] Supported_tasks: ['generate']
+Replication generation waves:   0%|          | 0/5 [00:00<?, ?it/s]WARNING 12-03 13:15:44 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:15:44 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+Replication generation waves:  20%|██        | 1/5 [00:03<00:13,  3.39s/it]Replication generation waves: 100%|██████████| 5/5 [00:03<00:00,  1.48it/s]
+[rank0]:[W1203 13:15:48.809968096 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.62s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.02s/it]
+Replication forward waves:   0%|          | 0/5 [00:00<?, ?it/s]Replication forward waves:  20%|██        | 1/5 [00:00<00:03,  1.22it/s]Replication forward waves: 100%|██████████| 5/5 [00:00<00:00,  6.08it/s]
+INFO 12-03 13:16:38 [__init__.py:216] Automatically detected platform cuda.
+INFO 12-03 13:16:43 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary] to model_path [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary]
+INFO 12-03 13:16:43 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary] to model_path [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary]
+INFO 12-03 13:16:43 [utils.py:233] non-default args: {'skip_tokenizer_init': True, 'load_format': 'safetensors', 'dtype': 'float16', 'seed': 20261203, 'max_model_len': 1024, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.75, 'max_num_batched_tokens': 32768, 'max_num_seqs': 32, 'disable_log_stats': True, 'enable_chunked_prefill': False, 'generation_config': 'vllm', 'model': '/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary'}
+INFO 12-03 13:16:43 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING 12-03 13:16:43 [model.py:1733] Casting torch.bfloat16 to torch.float16.
+INFO 12-03 13:16:43 [model.py:1510] Using max model len 1024
+INFO 12-03 13:16:43 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=32768.
+WARNING 12-03 13:16:43 [__init__.py:3036] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+INFO 12-03 13:16:51 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:16:54 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:16:54 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary', speculative_config=None, tokenizer='/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary', skip_tokenizer_init=True, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=safetensors, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=20261203, served_model_name=/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":64,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:16:58 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=1393)[0;0m WARNING 12-03 13:16:58 [topk_topp_sampler.py:66] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:16:58 [gpu_model_runner.py:2602] Starting to load model /jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary...
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:16:58 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:16:59 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=1393)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+[1;36m(EngineCore_DP0 pid=1393)[0;0m Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:01<00:01,  1.57s/it]
+[1;36m(EngineCore_DP0 pid=1393)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.36it/s]
+[1;36m(EngineCore_DP0 pid=1393)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.16it/s]
+[1;36m(EngineCore_DP0 pid=1393)[0;0m 
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:01 [default_loader.py:267] Loading weights took 1.79 seconds
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:01 [gpu_model_runner.py:2653] Model loading took 3.2152 GiB and 2.210958 seconds
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:14 [backends.py:548] Using cache directory: /home/user/.cache/vllm/torch_compile_cache/51a92c5751/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:14 [backends.py:559] Dynamo bytecode transform time: 12.50 s
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:19 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 3.600 s
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:20 [monitor.py:34] torch.compile takes 12.50 s in total
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:21 [gpu_worker.py:298] Available KV cache memory: 54.55 GiB
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:22 [kv_cache_utils.py:1087] GPU KV cache size: 510,720 tokens
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:22 [kv_cache_utils.py:1091] Maximum concurrency for 1,024 tokens per request: 498.75x
+[1;36m(EngineCore_DP0 pid=1393)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/11 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 2/11 [00:00<00:00, 15.84it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 5/11 [00:00<00:00, 19.17it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  73%|███████▎  | 8/11 [00:00<00:00, 18.19it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 11/11 [00:00<00:00, 16.53it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 11/11 [00:00<00:00, 17.02it/s]
+[1;36m(EngineCore_DP0 pid=1393)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  29%|██▊       | 2/7 [00:00<00:00, 13.42it/s]Capturing CUDA graphs (decode, FULL):  57%|█████▋    | 4/7 [00:00<00:00, 14.02it/s]Capturing CUDA graphs (decode, FULL):  86%|████████▌ | 6/7 [00:00<00:00, 14.68it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 7/7 [00:00<00:00, 14.65it/s]
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:24 [gpu_model_runner.py:3480] Graph capturing finished in 2 secs, took 0.13 GiB
+[1;36m(EngineCore_DP0 pid=1393)[0;0m INFO 12-03 13:17:24 [core.py:210] init engine (profile, create kv cache, warmup model) took 22.38 seconds
+INFO 12-03 13:17:24 [llm.py:306] Supported_tasks: ['generate']
+Replication generation waves:   0%|          | 0/5 [00:00<?, ?it/s]WARNING 12-03 13:17:24 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:24 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:24 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:24 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:24 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:24 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:24 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:24 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+Replication generation waves:  40%|████      | 2/5 [00:02<00:03,  1.07s/it]WARNING 12-03 13:17:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+Replication generation waves:  60%|██████    | 3/5 [00:03<00:02,  1.23s/it]WARNING 12-03 13:17:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+Replication generation waves:  80%|████████  | 4/5 [00:04<00:01,  1.29s/it]WARNING 12-03 13:17:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:17:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+Replication generation waves: 100%|██████████| 5/5 [00:06<00:00,  1.35s/it]Replication generation waves: 100%|██████████| 5/5 [00:06<00:00,  1.29s/it]
+[rank0]:[W1203 13:17:31.779788501 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.51s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.16it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.04it/s]
+Replication forward waves:   0%|          | 0/5 [00:00<?, ?it/s]Replication forward waves:  40%|████      | 2/5 [00:01<00:01,  1.63it/s]Replication forward waves:  60%|██████    | 3/5 [00:02<00:01,  1.35it/s]Replication forward waves:  80%|████████  | 4/5 [00:03<00:00,  1.26it/s]Replication forward waves: 100%|██████████| 5/5 [00:03<00:00,  1.19it/s]Replication forward waves: 100%|██████████| 5/5 [00:03<00:00,  1.26it/s]
+Finish: Thu Dec  3 13:18:02 UTC 2026
+Exit: 0
