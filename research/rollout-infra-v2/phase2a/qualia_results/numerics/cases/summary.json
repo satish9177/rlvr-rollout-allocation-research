@@ -1,0 +1,113 @@
+{
+  "suite": "full",
+  "protocol_sha256": "f466971555f7d9898cf6f7dd49d324ab2cbfbfe2b5a864a67233f1b77372718f",
+  "expected_cases": 15,
+  "status": "complete",
+  "cases": [
+    {
+      "case": "control-bfloat16-default",
+      "status": "no_go",
+      "exit_code": 1,
+      "stage": "pre_update_sampling",
+      "error": "Generation/train log-probability mismatch, seed=1234: max=0.18266808986663818, mean=0.03001889877486974, capture_max=1.682434231042862e-06"
+    },
+    {
+      "case": "control-bfloat16-singleton",
+      "status": "no_go",
+      "exit_code": 1,
+      "stage": "pre_update_sampling",
+      "error": "Generation/train log-probability mismatch, seed=1234: max=0.18953454494476318, mean=0.029781742254272103, capture_max=1.3145036064088345e-06"
+    },
+    {
+      "case": "control-bfloat16-no-cache",
+      "status": "no_go",
+      "exit_code": 1,
+      "stage": "pre_update_sampling",
+      "error": "Generation/train log-probability mismatch, seed=1234: max=0.1780911684036255, mean=0.0320072362665087, capture_max=1.6043777577579021e-06"
+    },
+    {
+      "case": "control-bfloat16-math",
+      "status": "no_go",
+      "exit_code": 1,
+      "stage": "pre_update_sampling",
+      "error": "Generation/train log-probability mismatch, seed=1234: max=0.11475515365600586, mean=0.022458389546955004, capture_max=1.3113221939420328e-06"
+    },
+    {
+      "case": "control-float16-default",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "control-float16-singleton",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "control-float16-no-cache",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "control-float16-math",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "control-float32-default",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "control-float32-singleton",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "control-float32-no-cache",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "control-float32-math",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "primary-bfloat16-default",
+      "status": "no_go",
+      "exit_code": 1,
+      "stage": "pre_update_sampling",
+      "error": "Generation/train log-probability mismatch, seed=1234: max=0.1499442458152771, mean=0.009305017054430209, capture_max=1.6689300537109375e-06"
+    },
+    {
+      "case": "primary-float16-default",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "primary-float32-default",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    }
+  ]
+}

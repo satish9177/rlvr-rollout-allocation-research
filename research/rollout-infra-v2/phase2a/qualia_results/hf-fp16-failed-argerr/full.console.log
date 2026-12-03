@@ -1,0 +1,4 @@
+usage: benchmark.py [-h] --engine {hf,vllm,sglang} --model-dir MODEL_DIR
+                    --workload WORKLOAD --out OUT --suite {full,smoke}
+                    [--device {cuda,cpu}] [--dtype {bfloat16,float32}]
+benchmark.py: error: argument --dtype: invalid choice: 'float16' (choose from 'bfloat16', 'float32')

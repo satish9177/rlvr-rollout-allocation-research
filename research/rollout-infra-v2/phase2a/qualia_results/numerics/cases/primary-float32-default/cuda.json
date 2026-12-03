@@ -1,0 +1,38 @@
+{
+  "started_utc": "2026-12-03T11:34:38.561574+00:00",
+  "mode": "preflight",
+  "arguments": [
+    "--model",
+    "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary",
+    "--revision",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "--local-files-only",
+    "--dtype",
+    "float32",
+    "--max-new-tokens",
+    "8",
+    "--out",
+    "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/results/numerics/cases/primary-float32-default/preflight.json",
+    "--device",
+    "cuda"
+  ],
+  "python": "3.11.17",
+  "torch": "2.8.0+cu128",
+  "torch_cuda": "12.8",
+  "min_free_mib": 6144,
+  "memory_fraction": 0.78,
+  "math_sdpa": false,
+  "precise_bf16_reductions": false,
+  "status": "passed",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "capability": [
+    8,
+    0
+  ],
+  "native_bf16": true,
+  "device_free_start_bytes": 84648329216,
+  "device_total_bytes": 85093777408,
+  "peak_allocated_bytes": 7772517888,
+  "peak_reserved_bytes": 8619294720,
+  "elapsed_seconds": 23.011232074999953
+}

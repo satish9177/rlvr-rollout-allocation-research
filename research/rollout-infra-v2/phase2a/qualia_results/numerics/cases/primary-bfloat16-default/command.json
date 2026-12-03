@@ -1,0 +1,22 @@
+[
+  "/home/user/venvs/hf/bin/python",
+  "/home/user/p2a/research/rollout-infra-v2/cuda_probe.py",
+  "--evidence",
+  "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/results/numerics/cases/primary-bfloat16-default/cuda.json",
+  "--min-free-mib",
+  "6144",
+  "--memory-fraction",
+  "0.78",
+  "preflight",
+  "--model",
+  "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary",
+  "--revision",
+  "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "--local-files-only",
+  "--dtype",
+  "bfloat16",
+  "--max-new-tokens",
+  "8",
+  "--out",
+  "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/results/numerics/cases/primary-bfloat16-default/preflight.json"
+]

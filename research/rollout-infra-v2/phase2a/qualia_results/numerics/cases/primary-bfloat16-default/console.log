@@ -1,0 +1,11 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.25it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.28it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.09it/s]
+Traceback (most recent call last):
+  File "/home/user/p2a/research/rollout-infra-v2/cuda_probe.py", line 83, in <module>
+    main()
+  File "/home/user/p2a/research/rollout-infra-v2/cuda_probe.py", line 67, in main
+    run(entry_args)
+  File "/home/user/p2a/research/rollout-infra-v2/verify_sampling.py", line 124, in main
+    require_generation_agreement(checks)
+  File "/home/user/p2a/research/rollout-infra-v2/verify_sampling.py", line 87, in require_generation_agreement
+    raise RuntimeError(
+RuntimeError: Generation/train log-probability mismatch, seed=1234: max=0.1499442458152771, mean=0.009305017054430209, capture_max=1.6689300537109375e-06

@@ -1,0 +1,21 @@
+Downloading cpython-3.11.17-linux-x86_64-gnu (download) (29.4MiB)
+ Downloaded cpython-3.11.17-linux-x86_64-gnu (download)
+Installed Python 3.11.17 in 2.54s
+ + cpython-3.11.17-linux-x86_64-gnu (python3.11)
+warning: `/home/user/.local/share/../bin` is not on your PATH. To use installed Python executables, run `export PATH="/home/user/.local/share/../bin:$PATH"` or `uv python update-shell`.
+Using CPython 3.11.17
+Creating virtual environment at: /home/user/venvs/sglang
+Activate with: source /home/user/venvs/sglang/bin/activate
+Using Python 3.11.17 environment at: /home/user/venvs/sglang
+Resolved 1 package in 156ms
+Downloading pip (1.7MiB)
+ Downloaded pip
+Prepared 1 package in 168ms
+Installed 1 package in 22ms
+ + pip==25.2
+Using Python 3.11.17 environment at: /home/user/venvs/sglang
+error: No solution found when resolving dependencies
+  cause: Because there is no version of torch-memory-saver==0.0.9rc2 and sglang==0.5.3.post3 depends on torch-memory-saver==0.0.9rc2, we can conclude that sglang==0.5.3.post3 cannot be used.
+         And because you require sglang==0.5.3.post3, we can conclude that your requirements are unsatisfiable.
+
+hint: `torch-memory-saver` was requested with a pre-release marker (e.g., torch-memory-saver==0.0.9rc2), but pre-releases weren't enabled (try: `--prerelease=allow`)

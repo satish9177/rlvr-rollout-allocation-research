@@ -1,0 +1,7 @@
+{
+  "case": "control-bfloat16-default",
+  "status": "no_go",
+  "exit_code": 1,
+  "stage": "pre_update_sampling",
+  "error": "Generation/train log-probability mismatch, seed=1234: max=0.18266808986663818, mean=0.03001889877486974, capture_max=1.682434231042862e-06"
+}

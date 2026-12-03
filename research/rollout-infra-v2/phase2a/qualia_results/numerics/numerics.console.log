@@ -1,0 +1,15 @@
+control-bfloat16-default no_go
+control-bfloat16-singleton no_go
+control-bfloat16-no-cache no_go
+control-bfloat16-math no_go
+control-float16-default passed
+control-float16-singleton passed
+control-float16-no-cache passed
+control-float16-math passed
+control-float32-default passed
+control-float32-singleton passed
+control-float32-no-cache passed
+control-float32-math passed
+primary-bfloat16-default no_go
+primary-float16-default passed
+primary-float32-default passed

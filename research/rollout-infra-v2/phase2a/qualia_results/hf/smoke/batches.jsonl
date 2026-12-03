@@ -1,0 +1,4 @@
+{"batch":0,"completion_tokens":16,"hf_wave_seed":291580340,"profile":"fixed-8-b2","prompt_tokens":229,"requests":2,"seconds":1.5838038279999864,"stage":"warmup","trial":-1}
+{"batch":0,"completion_tokens":16,"hf_wave_seed":68592129,"profile":"fixed-8-b2","prompt_tokens":249,"requests":2,"seconds":0.46330434300000434,"stage":"measure","trial":0}
+{"batch":0,"completion_tokens":32,"hf_wave_seed":1114687467,"profile":"sample-8-b4","prompt_tokens":355,"requests":4,"seconds":0.5370243830000163,"stage":"warmup","trial":-1}
+{"batch":0,"completion_tokens":32,"hf_wave_seed":1571409722,"profile":"sample-8-b4","prompt_tokens":216,"requests":4,"seconds":0.33406238800000665,"stage":"measure","trial":0}

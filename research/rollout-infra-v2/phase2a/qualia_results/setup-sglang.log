@@ -1,0 +1,12 @@
+Python 3.11 is already installed
+Using CPython 3.11.17
+Creating virtual environment at: /home/user/venvs/sglang
+Activate with: source /home/user/venvs/sglang/bin/activate
+Using Python 3.11.17 environment at: /home/user/venvs/sglang
+Resolved 1 package in 3ms
+Installed 1 package in 24ms
+ + pip==25.2
+Using Python 3.11.17 environment at: /home/user/venvs/sglang
+error: No solution found when resolving dependencies
+  cause: Because there is no version of apache-tvm-ffi==0.1.0b15 and flashinfer-python==0.4.0 depends on apache-tvm-ffi==0.1.0b15, we can conclude that flashinfer-python==0.4.0 cannot be used.
+         And because you require flashinfer-python==0.4.0, we can conclude that your requirements are unsatisfiable.

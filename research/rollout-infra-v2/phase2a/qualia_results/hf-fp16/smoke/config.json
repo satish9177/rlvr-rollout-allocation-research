@@ -1,0 +1,19 @@
+{
+  "engine": "hf",
+  "engine_version": "4.57.1",
+  "torch_version": "2.8.0",
+  "tokenizers_version": "0.22.2",
+  "transformers_version": "4.57.1",
+  "device": "cuda",
+  "dtype": "float16",
+  "suite": "smoke",
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "workload_sha256": "45bc589568ee158216b112b8ef75856872a95d03e7323c465821d61da59348f8",
+  "protocol_sha256": "f466971555f7d9898cf6f7dd49d324ab2cbfbfe2b5a864a67233f1b77372718f",
+  "prefix_cache": false,
+  "tensor_parallel": 1,
+  "context_limit": 1024,
+  "memory_fraction": 0.75,
+  "engine_load_seconds": 9.67354150999995
+}

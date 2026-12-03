@@ -1,0 +1,19 @@
+{
+  "gpu": {
+    "uuid": "GPU-1a13e753-b19a-fc2f-1b12-5acc960a5c95",
+    "name": "NVIDIA A100-SXM4-80GB",
+    "driver_version": "580.178.04",
+    "memory.total": "81920",
+    "clocks.max.sm": "1410",
+    "power.limit": "400.00"
+  },
+  "cpu_model": "unknown",
+  "git_commit": "9c2781c6d860d7832dc4a832f8bf0f83c7ddf916",
+  "source_tree_clean": true,
+  "cpu_affinity_count": 12,
+  "machine_arch": "x86_64",
+  "kernel": "4.19.0-gvisor",
+  "python": "3.11.17",
+  "torch_version": "2.8.0+cu128",
+  "torch_cuda": "12.8"
+}

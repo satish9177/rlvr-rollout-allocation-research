@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/p2a/research/rollout-infra-v2/cuda_probe.py", line 83, in <module>
+    main()
+  File "/home/user/p2a/research/rollout-infra-v2/cuda_probe.py", line 67, in main
+    run(entry_args)
+  File "/home/user/p2a/research/rollout-infra-v2/verify_sampling.py", line 124, in main
+    require_generation_agreement(checks)
+  File "/home/user/p2a/research/rollout-infra-v2/verify_sampling.py", line 87, in require_generation_agreement
+    raise RuntimeError(
+RuntimeError: Generation/train log-probability mismatch, seed=1234: max=0.18266808986663818, mean=0.03001889877486974, capture_max=1.682434231042862e-06
