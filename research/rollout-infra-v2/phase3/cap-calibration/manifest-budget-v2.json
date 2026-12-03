@@ -1,0 +1,189 @@
+{
+  "policy": {
+    "version": "phase3-cap-calibration-v2-budget-amendment",
+    "dataset": "EleutherAI/hendrycks_math",
+    "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+    "source_split": "train only; official test never accessed",
+    "answer_filter": "exactly one literal boxed integer; duplicate stripped questions excluded",
+    "exclusions": "all 64-hex IDs/digests found in the explicit prior-artifact blocklist",
+    "selection": "Two hash-ranked prompts per Level 3/4/5 from the original frozen candidate list, excluding every prompt with partial generation; selection remains outcome-blind.",
+    "calibration_prompts": 6,
+    "samples_per_prompt": 4,
+    "caps": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "analysis": "one serial 2048-token sampled sequence per prompt/sample seed; shorter-cap outcomes are exact saved-token prefixes, not separate engine invocations",
+    "model": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "bfloat16",
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "enable_thinking": false,
+    "prompt_prefix": "Solve the following problem. End with a separate line in the exact format #### followed by the numerical answer.\n\n",
+    "seed_rule": "first four bytes, big-endian, SHA256(prompt_id:sample_index:phase3-cap-calibration-v2-budget-amendment)",
+    "budget_amendment": "After runtime-only monitoring showed the original 12-prompt plan exceeded the active-time budget projection, shrink to six prompts to preserve four responses per prompt and the four-cap prefix protocol; no response correctness or text was inspected."
+  },
+  "source_sha256": {
+    "README.md": "2372e22a154ca3ed5865378e270b32d8ed5b615c4592fad42630a731a950bcc0",
+    "algebra/train-00000-of-00001.parquet": "73347f5b55869f21ff094361025dbd12d291e971aa4d72142eacee10438e449f",
+    "counting_and_probability/train-00000-of-00001.parquet": "d37ae017930df41678edee50dcde18c17fb06afaff9eb505c1b95f1002bfcb31",
+    "geometry/train-00000-of-00001.parquet": "9dbf5e5b55499e696e0ba72da9d85d4f0be3acbf7eaa6cb014b0fc78bb63784f",
+    "intermediate_algebra/train-00000-of-00001.parquet": "0c87f3798ebdfb915b1f9b6fc13c1a8d064c3cb91631ccbe85b83ed5d71150f6",
+    "number_theory/train-00000-of-00001.parquet": "81c08649149b39811f2d1d7ddf5dfccf6c4c8044a2e169cfb24db09160c941f4",
+    "prealgebra/train-00000-of-00001.parquet": "765b526fb5c0b8385cb7be2c16bf4f6f28cf71f2bc15c826abfbb5fa7f8616cc",
+    "precalculus/train-00000-of-00001.parquet": "28bb1ff95525c8d32521509bef91de76339659f5467a381e6e8deea204538f0e"
+  },
+  "blocklist_sha256": {
+    "research/hard-math/manifest.json": "930c74253eb192bf1b911581c0eb1303651c66285720d7e8f7e4736e42038d5e",
+    "research/hard-math/smoke/metadata.json": "5b5dc1c3197d2ae5b69f379f52eec127ce40369412b7ad540a98a592c0e10a16",
+    "research/hard-math/smoke/bank.jsonl": "b09599d9e0b80497207bee12cb06e584f88227b306b063287a462e9ccb856bcd",
+    "research/hard-math/resume-pilot/metadata.json": "1b6a28ee4360053c0376b713ac271fd686396034e37a1bc60ad45649bffd4dcc",
+    "research/hard-math/resume-pilot/bank.jsonl": "bf9dec318da01c222f67af4559ae7647973511573501094498bb43c3c01c2d24",
+    "research/sara-grpo-training/manifest.json": "6d1cb8dc435ef021628d84cb85f8d466e3927e9d96a071a4d7b8ccb56c8a2dc2",
+    "research/validation/main/metadata.json": "2adec239fcfe03b23a5e2a83a36470b2e4621f08becc21b20fc52423f609456d",
+    "research/validation/main/bank.jsonl": "95c22ea9bb3aa677332c2ed5b3a1350de99522616e86927f382db7de95fe01a6",
+    "research/validation/resume-pilot/metadata.json": "cef5f0d6bf2529cad76b76a8f56260937276923d8ddf0cc752d148e15b5c1dc8",
+    "research/hard-math-followup/calibrated-study/study_metadata.json": "b2a77696b482439b3ccde6a3ba6a51b04ca35bb833cf340d99851c0e6881953d",
+    "research/hard-math-followup/calibrated-study/calibration_bank.jsonl": "80d234c61f0c2d7ad62805dac585d913bb8af2f8ca2d6c042895fd8b1fc079fa",
+    "research/hard-math-followup/calibrated-study/fresh_eval_bank.jsonl": "862108c0a525462f30fbd0e57ced92287c7ec31a6ab036fc994702ac520ed3dc",
+    "research/hard-math-followup/length-smoke/metadata.json": "3bba6b3970f72fe26fcdcef4d1add612d253d676738e54825994f14a45245f2f",
+    "research/hard-math-followup/length-smoke/bank_2048.jsonl": "b586b4f01bf1b7ce57653a8d1c0fea2ee7e4cf73fc0a6dea36720b5450bf755e",
+    "research/hard-math-followup/length-smoke/shard_0.jsonl": "0bc6bffa19a78663ea20706c07f93fb48af729eb5ef14663959ffb6ec5b0b261",
+    "research/hard-math-followup/length-smoke/shard_1.jsonl": "2164e7591e4f2c02126adfc33ad95193f607b2e6f2f60940c0d964a7c520e989",
+    "research/hard-math-followup/length-smoke/shard_2.jsonl": "1b0ab67b6cbbb6b6dea494bc47c276938cc2b94d4d7f139b192078b0708febd8",
+    "research/hard-math-followup/length-smoke/shard_3.jsonl": "f290e7af5fa185da159d92524965c98269b63b3caed2f4ff6de4d656e25d5c81",
+    "research/rollout-infra-v2/phase2a/local_evidence/hf-cpu-verified/requests.jsonl": "c244723a51ea2c339732513216358462d95793d439d4cb075f2f67f96eb27e3f",
+    "research/rollout-infra-v2/phase2a/local_evidence/hf-cuda-verified/requests.jsonl": "353eba6de3f1072b063b72afb4df9dcd6c03042462c071f0446ceddc34e3724b",
+    "research/rollout-infra-v2/phase2a/qualia_results/hf/full/requests.jsonl": "58ae2b3322babb99bca2d7abd3d1bc1399fa40fea2ff9e34b4e8318eb1a6b8bd",
+    "research/rollout-infra-v2/phase2a/qualia_results/hf/smoke/requests.jsonl": "cf8bf1cab90ba960d37ae2af8880fbf1819bb8d3e097a5a88b2ec58d03d054ca",
+    "research/rollout-infra-v2/phase2a/qualia_results/hf-fp16/full/requests.jsonl": "5fde841fe620eff7927bd97b70cf0ac1860bf7c3e6fea1f8084420a7134728bf",
+    "research/rollout-infra-v2/phase2a/qualia_results/hf-fp16/smoke/requests.jsonl": "cf8bf1cab90ba960d37ae2af8880fbf1819bb8d3e097a5a88b2ec58d03d054ca",
+    "research/rollout-infra-v2/phase2a/qualia_results/vllm-fp16/full/requests.jsonl": "9012da1d701423ef90a5b3b2c21d29b84b8ba4f46b09c4c44ed12c2c8d3a4c46",
+    "research/rollout-infra-v2/phase2a/qualia_results/vllm-fp16/smoke/requests.jsonl": "7ae35753a75e69917b173b4a74f2a70550ea6d50b5cc2b694fb7abea489124df",
+    "research/rollout-infra-v2/phase2a/qualia_results/vllm-retry-2/full/requests.jsonl": "5d7c728bf076135472c1e434e9483317e11be5a62805906ce7c9beecfd9a551a",
+    "research/rollout-infra-v2/phase2a/qualia_results/vllm-retry-2/smoke/requests.jsonl": "7ae35753a75e69917b173b4a74f2a70550ea6d50b5cc2b694fb7abea489124df",
+    "qualia-phase2a/inputs/primary-workload.json": "2dd8f8135bcae8aec79cb31a0b5fadaf25e460e81bca2e3f6333397dca4b9f35",
+    "qualia-phase2a/inputs/control-workload.json": "3604d729c323d97db85de62738863ecc59794e17f7860376c1d7ffdbc93ecb99",
+    "qualia-phase2a/results/phase2b-original/round-20261203.json": "65b0a7858e0f1bb5811ea0eff0c2d711e14df617dd56bb47ccff84cac1e710ad",
+    "qualia-phase2a/results/phase2b-original/event-20261203.json": "0c64ef252b9bca58b2f59621ed8d262cd258d85c322ad1a270a8721b596c5215",
+    "phase2a-repo/research/rollout-infra-v2/phase2b/scheduler/plan.json": "5f972bb719b146ce3b38fdd8ab02a76fa6f87626365464b957f398227e34533a",
+    "phase2a-repo/research/rollout-infra-v2/phase2b/scheduler/development-workload.json": "1262a87c0f732d8542a38aaeb2ee665a8b98412912e9acd7af7655ff6511de1d",
+    "phase2a-repo/research/rollout-infra-v2/phase2b/replication/plan.json": "4213afd3a0b29c476bb0e46fa2feca2d0fa190e5cfdaa509ff1cd64e6c0090d8",
+    "phase2a-repo/research/rollout-infra-v2/phase2b/cache_trace/frozen-cache-trace.json": "b1feb6006cc562b6ccdf34af3248d966874eefc6ba89e10e0886ce97491a25c0",
+    "v2-stage/replication/plan.json": "4213afd3a0b29c476bb0e46fa2feca2d0fa190e5cfdaa509ff1cd64e6c0090d8",
+    "v2-stage/replication/summary.json": "f6415d6aa4d5aa12515b2d48894a0681a835d15155ee3577cb36a6a74deaa59b"
+  },
+  "model_file_sha256": {
+    "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+    "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+    "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "partial_attempt_bank_sha256": "fb91433e0bef5ab9fa2c00d6978f7e1da7707c4335c8d9c0fed64ea437cb53fe",
+  "excluded_partial_prompt_ids": [
+    "b9d6411aefff8af4c8dfb13a0e32d0d609fad1ace68e0c333672da75c4ac15bf",
+    "d59dc0fdaf20419e7bade7aff30e292506574563eac84f8037fdf8d1e2c21dea"
+  ],
+  "smoke": {
+    "id": "597d4a6cb9bf00db867ed8f223840d7e82e1edf1dd1598cb821e7d1a669279f4",
+    "question": "A rectangular garden 50 feet long and 10 feet wide is enclosed by a fence. To make the garden larger, while using the same fence, its shape is changed to a square. By how many square feet does this enlarge the garden?",
+    "answer": "#### 400",
+    "level": "Level 4",
+    "type": "Prealgebra",
+    "sample_seeds": [
+      879634750,
+      3553956033,
+      2781981542,
+      2820663819
+    ]
+  },
+  "calibration": [
+    {
+      "id": "efb5c04a4741d972f475d6eeeab940710d8965b69838babb6f4577abc0f034dd",
+      "question": "Solve for $x$ in the equation $ \\frac35 \\cdot \\frac19 \\cdot x = 6$.",
+      "answer": "#### 90",
+      "level": "Level 3",
+      "type": "Prealgebra",
+      "sample_seeds": [
+        128309518,
+        1735785747,
+        2302031807,
+        683029417
+      ]
+    },
+    {
+      "id": "477a4f0159823b4d14c0adda217ab5007aac6d9cc71ecb407a92d27c15463da1",
+      "question": "Let $a,$ $b,$ $c$ be distinct, nonzero real numbers such that\n\\[a + \\frac{1}{b} = b + \\frac{1}{c} = c + \\frac{1}{a}.\\]Find $|abc|.$\n\nNote: Intermediate Algebra writing problem, week 12.",
+      "answer": "#### 1",
+      "level": "Level 3",
+      "type": "Intermediate Algebra",
+      "sample_seeds": [
+        3067382055,
+        3437102347,
+        3548446910,
+        1776691514
+      ]
+    },
+    {
+      "id": "ed4e3ab389299ee4769e3345d34fd9f1f4c032da552bbcf5fe52482eb3cf625d",
+      "question": "The equation $y = -4.9t^2 + 23.8t$ describes the height (in meters) of a projectile launched from the ground at 23.8 meters per second. In how many seconds will the projectile first reach 28 meters in height?",
+      "answer": "#### 2",
+      "level": "Level 4",
+      "type": "Algebra",
+      "sample_seeds": [
+        1740050271,
+        3274251779,
+        982369710,
+        700691708
+      ]
+    },
+    {
+      "id": "ee64d07c84483fc923a6b02f6a437179d452df9bbd0ea9b8cebe10304e090449",
+      "question": "What is the least integer value of $x$ such that  $\\lvert2x+ 7\\rvert\\le 16$?",
+      "answer": "#### -11",
+      "level": "Level 4",
+      "type": "Algebra",
+      "sample_seeds": [
+        3128347528,
+        720309416,
+        1702569115,
+        3168086396
+      ]
+    },
+    {
+      "id": "d7fa70df91afc6c82ac21c0704aa7f94f6b134dc06e587e9df6df199801d467f",
+      "question": "Let $x$ be a complex number such that $x^{2011}=1$ and $x\\neq 1$.  Compute the sum\n\\[\\frac{x^2}{x-1} + \\frac{x^4}{x^2-1} + \\frac{x^6}{x^3-1} + \\dots + \\frac{x^{4020}}{x^{2010}-1}.\\]",
+      "answer": "#### 1004",
+      "level": "Level 5",
+      "type": "Intermediate Algebra",
+      "sample_seeds": [
+        1471163459,
+        1182324465,
+        3872108713,
+        3016848329
+      ]
+    },
+    {
+      "id": "7b02c3ef2dd47f6ba95add8123a58dfb96e68ba876a194490f6d7644f242ed56",
+      "question": "There are positive integers that have these properties:\n\n$\\bullet$ I. The sum of the squares of their digits is $50,$ and\n\n$\\bullet$ II. Each digit is larger than the one on its left.\n\nWhat is the product of the digits of the largest integer with both properties?",
+      "answer": "#### 36",
+      "level": "Level 5",
+      "type": "Counting & Probability",
+      "sample_seeds": [
+        2766121197,
+        2829403910,
+        926488846,
+        3423583149
+      ]
+    }
+  ]
+}

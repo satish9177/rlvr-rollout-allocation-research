@@ -1,0 +1,42 @@
+{
+  "inspected_utc": "2026-12-03",
+  "method": "git clone --depth 1 of default branch HEAD; scratch copy at /home/user/prod-rl (not committed)",
+  "repos": {
+    "verl": {
+      "url": "https://github.com/volcengine/verl.git",
+      "commit_sha": "67507893beb4d9d27b43a2fab81f350c0ca17f35",
+      "commit_date": "2026-12-03T23:25:20+08:00",
+      "branch": "main"
+    },
+    "slime": {
+      "url": "https://github.com/THUDM/slime.git",
+      "commit_sha": "e3b669fd1919b12e9c30749cbb11becfd6a271ce",
+      "commit_date": "2026-11-27T16:04:26+08:00",
+      "branch": "main"
+    },
+    "OpenRLHF": {
+      "url": "https://github.com/OpenRLHF/OpenRLHF.git",
+      "commit_sha": "83b31eca3a5cf17afb46263cb33d518f519cffb9",
+      "commit_date": "2026-11-27T09:38:45+08:00",
+      "branch": "main"
+    },
+    "AReaL": {
+      "url": "https://github.com/inclusionAI/AReaL.git",
+      "commit_sha": "e52cf9d1d0f1a5ef3ea5882808ebedbca4be1962",
+      "commit_date": "2026-12-03T15:03:26+08:00",
+      "branch": "main"
+    },
+    "vllm": {
+      "url": "https://github.com/vllm-project/vllm.git",
+      "commit_sha": "25a9c567e1ba65cc3375db184b7c527556bfd4d2",
+      "commit_date": "2026-12-03T18:13:17+00:00",
+      "branch": "main"
+    },
+    "sglang": {
+      "url": "https://github.com/sgl-project/sglang.git",
+      "commit_sha": "f4e7ab7dcbc9c7163e3eaa894c29414a127829c7",
+      "commit_date": "2026-12-03T10:44:07-06:00",
+      "branch": "main"
+    }
+  }
+}

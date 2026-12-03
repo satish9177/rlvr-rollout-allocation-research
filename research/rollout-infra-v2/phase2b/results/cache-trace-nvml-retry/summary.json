@@ -1,0 +1,76 @@
+{
+  "status": "insufficient_time",
+  "allocations_match": true,
+  "trace_sha256": "1f40a356dc3aaebe2d1ca12d646ba5491254005825012e17523fcfd3593742b4",
+  "records": [
+    {
+      "generated_tokens": 1561,
+      "requests": 7,
+      "mixed_groups": 1,
+      "abandoned": 3,
+      "funded_groups": 1,
+      "unused_tokens": 231,
+      "truncated": 0,
+      "parsed": 7,
+      "correct": 1,
+      "cache_hit_requests": 0,
+      "process_seconds": 2.773904813999991,
+      "policy_seconds": 0.008229257998209505,
+      "mean_inflight": 3.0750472617043014,
+      "underfilled_slot_fraction": 0.9039047730717406,
+      "wave_idle_slot_fraction": null,
+      "engine_steps": 512,
+      "method": "event",
+      "cache": false,
+      "seed": 20261203,
+      "parity_pass": true,
+      "cached_prompt_tokens": 0,
+      "submitted_prompt_tokens": 490,
+      "uncached_prompt_tokens": 490,
+      "peak_board_bytes": 63991513088
+    },
+    {
+      "generated_tokens": 1561,
+      "requests": 7,
+      "mixed_groups": 1,
+      "abandoned": 3,
+      "funded_groups": 1,
+      "unused_tokens": 231,
+      "truncated": 0,
+      "parsed": 7,
+      "correct": 1,
+      "cache_hit_requests": 0,
+      "process_seconds": 2.6747022769999944,
+      "policy_seconds": 0.004678712999975687,
+      "mean_inflight": 3.083394574389881,
+      "underfilled_slot_fraction": 0.9036439195503162,
+      "wave_idle_slot_fraction": 0.9036439195503162,
+      "engine_steps": 512,
+      "method": "round",
+      "cache": false,
+      "seed": 20261203,
+      "parity_pass": true,
+      "cached_prompt_tokens": 0,
+      "submitted_prompt_tokens": 490,
+      "uncached_prompt_tokens": 490,
+      "peak_board_bytes": 63991513088
+    }
+  ],
+  "paired": [],
+  "engines": [
+    {
+      "cache": false,
+      "seed": 20261203,
+      "probe": [
+        0,
+        0
+      ],
+      "block_size": 16,
+      "gpu_blocks": 31896,
+      "startup_probe_seconds": 152.15466733099998,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "board_bytes": 85899345920
+    }
+  ],
+  "process_with_setup_seconds": 199.66799284500001
+}
