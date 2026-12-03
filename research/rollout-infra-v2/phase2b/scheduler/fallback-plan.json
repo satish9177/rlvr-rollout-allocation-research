@@ -1,0 +1,10 @@
+{
+  "version": "phase-2b-long-cap-fallback-1",
+  "cap": 2048,
+  "context": 3072,
+  "budget": 150000,
+  "minimum_mixed_per_arm_repeat": 10,
+  "minimum_budget_fraction": 0.95,
+  "speed_ratio_max": 0.8,
+  "yield_relative_tolerance": 0.05
+}

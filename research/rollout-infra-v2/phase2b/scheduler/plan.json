@@ -1,0 +1,19 @@
+{
+  "version": "phase-2b-frozen-scheduler-1",
+  "questions": 128,
+  "warmup_questions": 4,
+  "width": 32,
+  "cap": 256,
+  "context": 1024,
+  "budget": 40000,
+  "repeat_seeds": [20261203, 20261204, 20261205],
+  "dtype": "float16",
+  "memory_fraction": 0.75,
+  "speed_ratio_max": 0.8,
+  "yield_relative_tolerance": 0.05,
+  "minimum_mixed_per_arm_repeat": 10,
+  "minimum_budget_fraction": 0.95,
+  "minimum_common_keys_per_pair": 64,
+  "minimum_overlap_token_agreement": 0.95,
+  "minimum_overlap_reward_agreement": 0.99
+}
