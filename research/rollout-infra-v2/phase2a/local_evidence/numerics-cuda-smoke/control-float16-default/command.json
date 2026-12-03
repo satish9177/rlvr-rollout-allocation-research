@@ -1,0 +1,22 @@
+[
+  "<workspace>\\work\\cuda-phase1b\\venv\\Scripts\\python.exe",
+  "<workspace>\\work\\repo\\research\\rollout-infra-v2\\cuda_probe.py",
+  "--evidence",
+  "..\\phase2a\\local\\numerics-cuda-smoke\\control-float16-default\\cuda.json",
+  "--min-free-mib",
+  "3584",
+  "--memory-fraction",
+  "0.78",
+  "preflight",
+  "--model",
+  "..\\phase2a\\local\\models\\control",
+  "--revision",
+  "c1899de289a04d12100db370d81485cdf75e47ca",
+  "--local-files-only",
+  "--dtype",
+  "float16",
+  "--max-new-tokens",
+  "8",
+  "--out",
+  "..\\phase2a\\local\\numerics-cuda-smoke\\control-float16-default\\preflight.json"
+]

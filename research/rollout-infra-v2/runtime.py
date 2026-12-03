@@ -13,7 +13,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, __version__ as tra
 
 from collector import Prompt
 from rollout_policy import prompt_tokens
-from sampling_contract import BF16_MEAN_LOGPROB_ATOL
+from sampling_contract import BF16_MEAN_LOGPROB_ATOL, default_logprob_atol
 
 
 HERE = Path(__file__).resolve().parent
@@ -40,15 +40,16 @@ def positive_float(value):
     return result
 
 
-def add_model_args(parser):
+def add_model_args(parser, *, allow_float16=False):
     parser.add_argument('--model', default=MODEL, help='Hugging Face model ID or local Qwen model directory')
     parser.add_argument('--revision', help='Defaults to the frozen Version 1 revision for the default model')
     parser.add_argument('--device', choices=('auto', 'cpu', 'cuda'), default='auto')
-    parser.add_argument('--dtype', choices=('auto', 'float32', 'bfloat16'), default='auto')
+    dtypes = ('auto', 'float32', 'bfloat16', 'float16') if allow_float16 else ('auto', 'float32', 'bfloat16')
+    parser.add_argument('--dtype', choices=dtypes, default='auto')
     parser.add_argument('--cache-dir', type=Path)
     parser.add_argument('--local-files-only', action='store_true')
     parser.add_argument('--manifest', type=Path, default=MANIFEST)
-    parser.add_argument('--logprob-atol', type=positive_float, help='Default 0.0001 in FP32 and 0.05 in BF16')
+    parser.add_argument('--logprob-atol', type=positive_float, help='Default 0.0001 in FP32 and 0.05 in reduced precision')
 
 
 def load_model(args):
@@ -74,7 +75,7 @@ def load_model(args):
         raise ValueError('Phase 1 supports Qwen3 causal language models and their chat template')
     tolerance = args.logprob_atol
     if tolerance is None:
-        tolerance = 0.05 if dtype_name == 'bfloat16' else 0.0001
+        tolerance = default_logprob_atol(dtype_name)
     return base, tokenizer, {
         'model': args.model, 'model_revision': getattr(base.config, '_commit_hash', None) or revision,
         'device': device, 'dtype': dtype_name, 'logprob_atol': tolerance,

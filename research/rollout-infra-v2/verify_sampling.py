@@ -17,42 +17,49 @@ from runtime import add_model_args, attach_adapter, load_manifest, load_model, p
 from sampling_contract import BF16_MEAN_LOGPROB_ATOL, TRAIN_SAMPLING, chosen_logprobs, compare_chosen_logprobs
 
 
-def verify_generation_scores(model, tokenizer, prompts, max_new_tokens, logprob_atol, *, seed, policy_version):
+def verify_generation_scores(model, tokenizer, prompts, max_new_tokens, logprob_atol, *, seed, policy_version,
+                             generation_batch_size=None, use_cache=True):
     prompt_rows = [prompt.token_ids for prompt in prompts for _ in range(GROUP_SIZE)]
-    sampled, generated = generate_batch(model, tokenizer, prompt_rows, max_new_tokens, seed,
-                                        policy_version=policy_version, capture_full_scores=True)
-    model.train()
+    batch_size = generation_batch_size or len(prompt_rows)
+    sampled = []
     rows = []
-    width = max(map(len, prompt_rows))
-    with torch.no_grad():
-        for row, (prompt, response) in enumerate(zip(prompt_rows, sampled, strict=True)):
-            length = len(response.token_ids)
-            # These are the scores returned by the real autoregressive generate call.
-            scores = torch.stack([step[row] for step in generated.scores[:length]])
-            targets = generated.sequences[row, width:width + length]
-            observed = chosen_logprobs(scores, targets)
-            captured = observed.new_tensor(response.old_logprobs)
-            forward, _ = score_response(model, prompt, response.token_ids)
-            capture_stats = compare_chosen_logprobs(captured, observed, max_tol=1e-5, mean_tol=1e-5)
-            stats = compare_chosen_logprobs(observed, forward, max_tol=logprob_atol,
-                                           mean_tol=min(logprob_atol, BF16_MEAN_LOGPROB_ATOL))
-            logprob_columns = torch.stack((observed, captured, forward)).tolist()
-            logprob_columns = [[value if math.isfinite(value) else None for value in column]
-                               for column in logprob_columns]
-            rows.append({
-                'prompt_id': prompts[row // GROUP_SIZE].id, 'rollout': row % GROUP_SIZE,
-                'prompt_tokens': len(prompt), 'response_tokens': length,
-                'token_ids': response.token_ids, 'generate_logprobs': logprob_columns[0],
-                'captured_logprobs': logprob_columns[1], 'forward_logprobs': logprob_columns[2],
-                'capture_max_abs_error': capture_stats['max_abs_diff'] if capture_stats['finite'] else None,
-                'forward_max_abs_error': stats['max_abs_diff'] if stats['finite'] else None,
-                'forward_mean_abs_error': stats['mean_abs_diff'] if stats['finite'] else None,
-                'mean_importance_ratio': (forward.double() - observed.double()).exp().mean().item()
-                if stats['finite'] else None,
-                'capture_passed': capture_stats['passed'], 'forward_passed': stats['passed'],
-            })
-            if rows[-1]['mean_importance_ratio'] is not None and not math.isfinite(rows[-1]['mean_importance_ratio']):
-                rows[-1]['mean_importance_ratio'] = None
+    for start in range(0, len(prompt_rows), batch_size):
+        prompt_batch = prompt_rows[start:start + batch_size]
+        batch, generated = generate_batch(model, tokenizer, prompt_batch, max_new_tokens, seed + start,
+                                          policy_version=policy_version, capture_full_scores=True,
+                                          use_cache=use_cache)
+        sampled.extend(batch)
+        model.train()
+        width = max(map(len, prompt_batch))
+        with torch.no_grad():
+            for row, (prompt, response) in enumerate(zip(prompt_batch, batch, strict=True)):
+                length = len(response.token_ids)
+                scores = torch.stack([step[row] for step in generated.scores[:length]])
+                targets = generated.sequences[row, width:width + length]
+                observed = chosen_logprobs(scores, targets)
+                captured = observed.new_tensor(response.old_logprobs)
+                forward, _ = score_response(model, prompt, response.token_ids)
+                capture_stats = compare_chosen_logprobs(captured, observed, max_tol=1e-5, mean_tol=1e-5)
+                stats = compare_chosen_logprobs(observed, forward, max_tol=logprob_atol,
+                                               mean_tol=min(logprob_atol, BF16_MEAN_LOGPROB_ATOL))
+                logprob_columns = torch.stack((observed, captured, forward)).tolist()
+                logprob_columns = [[value if math.isfinite(value) else None for value in column]
+                                   for column in logprob_columns]
+                index = start + row
+                rows.append({
+                    'prompt_id': prompts[index // GROUP_SIZE].id, 'rollout': index % GROUP_SIZE,
+                    'prompt_tokens': len(prompt), 'response_tokens': length,
+                    'token_ids': response.token_ids, 'generate_logprobs': logprob_columns[0],
+                    'captured_logprobs': logprob_columns[1], 'forward_logprobs': logprob_columns[2],
+                    'capture_max_abs_error': capture_stats['max_abs_diff'] if capture_stats['finite'] else None,
+                    'forward_max_abs_error': stats['max_abs_diff'] if stats['finite'] else None,
+                    'forward_mean_abs_error': stats['mean_abs_diff'] if stats['finite'] else None,
+                    'mean_importance_ratio': (forward.double() - observed.double()).exp().mean().item()
+                    if stats['finite'] else None,
+                    'capture_passed': capture_stats['passed'], 'forward_passed': stats['passed'],
+                })
+                if rows[-1]['mean_importance_ratio'] is not None and not math.isfinite(rows[-1]['mean_importance_ratio']):
+                    rows[-1]['mean_importance_ratio'] = None
     tokens = sum(row['response_tokens'] for row in rows)
     capture_valid = all(row['capture_max_abs_error'] is not None for row in rows)
     forward_valid = all(row['forward_max_abs_error'] is not None for row in rows)
@@ -87,15 +94,19 @@ def require_generation_agreement(checks):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    add_model_args(parser)
+    add_model_args(parser, allow_float16=True)
     parser.add_argument('--max-new-tokens', type=positive_int, default=16)
+    parser.add_argument('--generation-batch-size', type=positive_int)
+    parser.add_argument('--no-gen-cache', action='store_true')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
     if args.out.exists():
         parser.error('--out must name a new file')
     args.out.parent.mkdir(parents=True, exist_ok=True)
     result = {'rollout_sampling': TRAIN_SAMPLING, 'max_new_tokens': args.max_new_tokens,
+              'generation_batch_size': args.generation_batch_size, 'generation_cache': not args.no_gen_cache,
               'all_passed': False, 'stage': 'setup'}
+    rollout_options = {'generation_batch_size': args.generation_batch_size, 'use_cache': not args.no_gen_cache}
     try:
         splits, manifest_sha = load_manifest(args.manifest)
         base, tokenizer, config = load_model(args)
@@ -107,7 +118,8 @@ def main(argv=None):
 
         result['stage'] = 'pre_update_sampling'
         responses, checks = verify_generation_scores(model, tokenizer, prompts, args.max_new_tokens,
-                                                     config['logprob_atol'], seed=1234, policy_version=0)
+                                                     config['logprob_atol'], seed=1234, policy_version=0,
+                                                     **rollout_options)
         result.update(checks)
         require_generation_agreement(checks)
 
@@ -131,7 +143,8 @@ def main(argv=None):
 
         result['stage'] = 'post_update_sampling'
         _, post_update = verify_generation_scores(model, tokenizer, prompts, args.max_new_tokens,
-                                                  config['logprob_atol'], seed=5678, policy_version=1)
+                                                  config['logprob_atol'], seed=5678, policy_version=1,
+                                                  **rollout_options)
         result['post_update_sampling'] = post_update
         require_generation_agreement(post_update)
 

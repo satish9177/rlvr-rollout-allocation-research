@@ -10,6 +10,10 @@ EVAL_SEED_TAG = 'rlvr-v2-eval-v1'
 BF16_MEAN_LOGPROB_ATOL = 0.02
 
 
+def default_logprob_atol(dtype):
+    return 0.05 if dtype in ('bfloat16', 'float16') else 0.0001
+
+
 def chosen_logprobs(scores, ids):
     """Scores: [tokens, vocab]; ids: generated token IDs (no padding)."""
     if scores.ndim != 2 or ids.ndim != 1 or scores.shape[0] != ids.shape[0] or not ids.numel():

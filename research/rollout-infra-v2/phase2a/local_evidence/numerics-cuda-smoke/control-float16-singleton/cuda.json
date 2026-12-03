@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-12-03T09:20:26.480241+00:00",
+  "mode": "preflight",
+  "arguments": [
+    "--model",
+    "..\\phase2a\\local\\models\\control",
+    "--revision",
+    "c1899de289a04d12100db370d81485cdf75e47ca",
+    "--local-files-only",
+    "--dtype",
+    "float16",
+    "--max-new-tokens",
+    "8",
+    "--out",
+    "..\\phase2a\\local\\numerics-cuda-smoke\\control-float16-singleton\\preflight.json",
+    "--generation-batch-size",
+    "1",
+    "--device",
+    "cuda"
+  ],
+  "python": "3.13.17",
+  "torch": "2.8.0+cu128",
+  "torch_cuda": "12.8",
+  "min_free_mib": 3584,
+  "memory_fraction": 0.78,
+  "math_sdpa": false,
+  "precise_bf16_reductions": false,
+  "status": "passed",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "capability": [
+    12,
+    0
+  ],
+  "native_bf16": true,
+  "device_free_start_bytes": 7405043712,
+  "device_total_bytes": 8546484224,
+  "peak_allocated_bytes": 1888815104,
+  "peak_reserved_bytes": 2048917504,
+  "elapsed_seconds": 38.49120120000225
+}

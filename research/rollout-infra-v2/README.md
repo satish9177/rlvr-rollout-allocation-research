@@ -23,3 +23,11 @@ The integration tests create a tiny Qwen3 model locally and exercise actual auto
 - `sampling_contract.py` defines unfiltered temperature-1 rollout sampling and the historical filtered evaluation sampling. The starter's `prepare_v2.py` is kept for provenance. The checked-in `train_arm.py` is the Phase 1 trainer.
 
 The experimental gate for this phase is the bounded smoke run in the report. Formal comparisons need a confirmatory protocol and a fresh split.
+
+## Phase 2A inference and numerical checks
+
+The [frozen Phase 2A protocol](PHASE_02A_PROTOCOL.md) and [Qualia handoff](QUALIA_HANDOFF.md) describe the independent Linux jobs for Hugging Face, vLLM, SGLang and the precision matrix. The benchmark and verification harness is under `phase2a/`. With the Hugging Face dependencies installed, its unit tests run from the repository root.
+
+```bash
+(cd research/rollout-infra-v2/phase2a && python -m unittest discover -s tests -v)
+```

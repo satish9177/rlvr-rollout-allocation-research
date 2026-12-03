@@ -1,0 +1,43 @@
+{
+  "suite": "smoke",
+  "protocol_sha256": "f466971555f7d9898cf6f7dd49d324ab2cbfbfe2b5a864a67233f1b77372718f",
+  "expected_cases": 5,
+  "status": "complete",
+  "cases": [
+    {
+      "case": "control-bfloat16-default",
+      "status": "no_go",
+      "exit_code": 1,
+      "stage": "pre_update_sampling",
+      "error": "Generation/train log-probability mismatch, seed=1234: max=0.24086499214172363, mean=0.020937658322509378, capture_max=1.3113221939420328e-06"
+    },
+    {
+      "case": "control-float16-default",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "control-float32-default",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "control-float16-singleton",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    },
+    {
+      "case": "control-float16-no-cache",
+      "status": "passed",
+      "exit_code": 0,
+      "stage": "complete",
+      "error": null
+    }
+  ]
+}

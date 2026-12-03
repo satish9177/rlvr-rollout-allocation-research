@@ -1,0 +1,16 @@
+test_sglang_rejects_chosen_score_id_mismatch (test_phase2a.AdapterContractTests.test_sglang_rejects_chosen_score_id_mismatch) ... ok
+test_token_boundaries_reject_short_fixed_or_sampled_post_eos (test_phase2a.AdapterContractTests.test_token_boundaries_reject_short_fixed_or_sampled_post_eos) ... ok
+test_vllm_uses_exact_prompt_ids_and_selected_scores (test_phase2a.AdapterContractTests.test_vllm_uses_exact_prompt_ids_and_selected_scores) ... ok
+test_model_hash_and_unlisted_weights_are_rejected (test_phase2a.FrozenInputTests.test_model_hash_and_unlisted_weights_are_rejected) ... ok
+test_packet_rejects_tampering_and_changed_protocol (test_phase2a.FrozenInputTests.test_packet_rejects_tampering_and_changed_protocol) ... ok
+test_prompt_packet_selection_is_order_invariant_and_disjoint (test_phase2a.FrozenInputTests.test_prompt_packet_selection_is_order_invariant_and_disjoint) ... ok
+test_audit_rejects_mismatched_prompt_ids_or_completion (test_phase2a.HarnessTests.test_audit_rejects_mismatched_prompt_ids_or_completion) ... ok
+test_compare_qualifies_only_matched_runs_with_throughput_and_memory_margin (test_phase2a.HarnessTests.test_compare_qualifies_only_matched_runs_with_throughput_and_memory_margin) ... ok
+test_precision_matrix_keeps_gate_failures_distinct_from_infrastructure (test_phase2a.HarnessTests.test_precision_matrix_keeps_gate_failures_distinct_from_infrastructure) ... ok
+test_seeded_request_order_and_group_width (test_phase2a.HarnessTests.test_seeded_request_order_and_group_width) ... ok
+test_warmup_and_audit_are_excluded_from_measured_metrics (test_phase2a.HarnessTests.test_warmup_and_audit_are_excluded_from_measured_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 7.025s
+
+OK

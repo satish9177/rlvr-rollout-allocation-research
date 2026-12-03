@@ -76,7 +76,7 @@ def generation_seed(seed, device):
 
 
 def generate_batch(model, tokenizer, prompts, max_new_tokens, seed, *,
-                   policy_version=None, greedy=False, capture_full_scores=False):
+                   policy_version=None, greedy=False, capture_full_scores=False, use_cache=True):
     """Generate one batch. Adding a version selects the training rollout policy."""
     if not prompts or not all(prompts) or max_new_tokens < 1:
         raise ValueError('Generation requires nonempty prompts and a positive token cap')
@@ -103,7 +103,7 @@ def generate_batch(model, tokenizer, prompts, max_new_tokens, seed, *,
         sampling = {'do_sample': False}
     config = GenerationConfig(
         max_new_tokens=max_new_tokens, pad_token_id=pad, eos_token_id=list(sorted(eos_ids)),
-        use_cache=True, return_dict_in_generate=capture_full_scores, output_scores=capture_full_scores, **sampling,
+        use_cache=use_cache, return_dict_in_generate=capture_full_scores, output_scores=capture_full_scores, **sampling,
     )
     kwargs = {}
     if training_rollout:

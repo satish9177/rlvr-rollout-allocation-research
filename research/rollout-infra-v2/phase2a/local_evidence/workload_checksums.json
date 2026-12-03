@@ -1,0 +1,26 @@
+{
+  "primary": {
+    "protocol_sha256": "f466971555f7d9898cf6f7dd49d324ab2cbfbfe2b5a864a67233f1b77372718f",
+    "workload_sha256": "45bc589568ee158216b112b8ef75856872a95d03e7323c465821d61da59348f8",
+    "manifest_sha256": "fad31225f5192001c3a78046a4bd6e6e69850436cb1cf636bb32755da459f48d",
+    "warmup_questions": 4,
+    "benchmark_questions": 32,
+    "benchmark_prompt_tokens_min_median_max": [
+      54,
+      104.0,
+      327
+    ]
+  },
+  "control": {
+    "protocol_sha256": "f466971555f7d9898cf6f7dd49d324ab2cbfbfe2b5a864a67233f1b77372718f",
+    "workload_sha256": "c0456f7a9a3c7abe43d949da4ba5029f04accca2ae78fdb0069278a10dd86717",
+    "manifest_sha256": "fad31225f5192001c3a78046a4bd6e6e69850436cb1cf636bb32755da459f48d",
+    "warmup_questions": 4,
+    "benchmark_questions": 32,
+    "benchmark_prompt_tokens_min_median_max": [
+      54,
+      104.0,
+      327
+    ]
+  }
+}
