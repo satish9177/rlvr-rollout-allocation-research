@@ -1,0 +1,49 @@
+{
+  "status": "incomplete_wall_timeout",
+  "started_utc": "2026-12-03T19:16:20.034539+00:00",
+  "responses_written": 19,
+  "process_elapsed_cost_estimate_usd": 0.5493823966542138,
+  "billing_note": "Process-time estimate at $2.87/hour only; excludes provider startup and idle time.",
+  "fixed": {
+    "manifest_sha256": "c18589bb8ac24ac5fbfded6988de80c2f4674b89ba1179776417ce086b19be05",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "model_file_sha256": {
+      "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+      "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+      "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "prompt_prefix": "Solve the following problem. End with a separate line in the exact format #### followed by the numerical answer.\n\n",
+    "dtype": "bfloat16",
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "caps": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "max_new_tokens": 2048,
+    "samples_per_prompt": 4,
+    "seed_rule": "first four bytes, big-endian, SHA256(prompt_id:sample_index:phase3-cap-calibration-v2-budget-amendment)",
+    "method": "serial max-cap sample, exact saved-token prefixes"
+  },
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.1",
+  "python": "3.11.17",
+  "cuda": "12.8",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "process_elapsed_seconds": 689.120774432,
+  "finalized_utc": "2026-12-03T19:31:45.888142+00:00",
+  "complete_prompt_count": 4,
+  "partial_prompt_count": 1,
+  "partial_bank_sha256": "0139da1422000c3db4cd6a6ba2a4488c9c97ecf6357baf3fa40bfb48f6c1e6ed",
+  "termination_reason": "780-second outer timeout; comparison requires 24 responses and 96 cap rows",
+  "cap_table_written": false
+}
