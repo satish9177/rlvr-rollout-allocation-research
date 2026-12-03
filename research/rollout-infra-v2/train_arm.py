@@ -21,6 +21,13 @@ from runtime import (
 from sampling_contract import TRAIN_SAMPLING
 
 
+def log_step(log, record):
+    line = json.dumps(record, allow_nan=False)
+    log.write(line + '\n')
+    log.flush()
+    print(line, flush=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     add_model_args(parser)
@@ -98,15 +105,21 @@ def main(argv=None):
             for group in mixed:
                 reward_mix[f'{sum(group.rewards)}/{GROUP_SIZE}'] += 1
                 levels[group.prompt.level] += 1
-            training = update(model, optimizer, groups, policy_version=policy_version,
-                              logprob_atol=model_config['logprob_atol'])
             record = {
                 'collection': collections, 'behavior_policy_version': policy_version,
                 'charged_training_tokens': charged_tokens, 'collection_seconds': collection_seconds,
                 'used_groups': len(groups), 'mixed_groups': len(mixed),
                 'zero_advantage_groups': len(groups) - len(mixed),
-                **asdict(stats), **training,
+                **asdict(stats),
             }
+            try:
+                training = update(model, optimizer, groups, policy_version=policy_version,
+                                  logprob_atol=model_config['logprob_atol'])
+            except Exception as error:
+                log_step(log, {**record, 'update_status': 'failed', 'error_type': type(error).__name__,
+                               'error': str(error)})
+                raise
+            record.update(training)
             policy_version += bool(training['optimizer_steps'])
             record['updated_policy_version'] = policy_version
             cumulative.update({
@@ -114,10 +127,7 @@ def main(argv=None):
                 'collection_seconds': collection_seconds, 'update_seconds': training['update_seconds'],
                 'optimizer_steps': training['optimizer_steps'], **asdict(stats),
             })
-            record_text = json.dumps(record, allow_nan=False)
-            log.write(record_text + '\n')
-            log.flush()
-            print(record_text, flush=True)
+            log_step(log, record)
             if (midpoint is None and charged_tokens * 2 >= args.token_budget
                     and args.token_budget - charged_tokens >= min_reservation):
                 model.save_pretrained(out_dir / 'ckpt_mid')

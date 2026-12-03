@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<workspace>\work\repo\research\rollout-infra-v2\cuda_probe.py", line 73, in <module>
+    main()
+    ~~~~^^
+  File "<workspace>\work\repo\research\rollout-infra-v2\cuda_probe.py", line 57, in main
+    run(entry_args)
+    ~~~^^^^^^^^^^^^
+  File "<workspace>\work\repo\research\rollout-infra-v2\verify_sampling.py", line 112, in main
+    require_generation_agreement(checks)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<workspace>\work\repo\research\rollout-infra-v2\verify_sampling.py", line 80, in require_generation_agreement
+    raise RuntimeError(
+    ...<4 lines>...
+    )
+RuntimeError: Generation/train log-probability mismatch, seed=1234: max=0.24086499214172363, mean=0.020937658322509378, capture_max=1.3113221939420328e-06

@@ -1,0 +1,59 @@
+resolved Qwen/Qwen3-0.6B c1899de289a04d12100db370d81485cdf75e47ca
+model files [('.gitattributes', 1570), ('LICENSE', 11343), ('README.md', 13965), ('config.json', 726), ('generation_config.json', 239), ('merges.txt', 1671853), ('model.safetensors', 1503300328), ('tokenizer.json', 11422654), ('tokenizer_config.json', 9732), ('vocab.json', 2776833)]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  29%|##8       | 2/7 [00:00<00:02,  2.46it/s]Fetching 7 files:  71%|#######1  | 5/7 [00:00<00:00,  6.15it/s]
+<workspace>\work\cpu-env\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in <workspace>\work\cuda-phase1b\hf\hub\models--Qwen--Qwen3-0.6B. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<workspace>\work\cpu-env\Lib\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "<workspace>\work\cpu-env\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 332, in snapshot_download
+    thread_map(
+    ~~~~~~~~~~^
+        _inner_hf_hub_download,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        tqdm_class=tqdm_class or hf_tqdm,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<workspace>\work\cpu-env\Lib\site-packages\tqdm\contrib\concurrent.py", line 191, in thread_map
+    return _executor_map(ThreadPoolExecutor, fn, *iterables, **tqdm_kwargs)
+  File "<workspace>\work\cpu-env\Lib\site-packages\tqdm\contrib\concurrent.py", line 163, in _executor_map
+    return list(ex.map(
+        fn, *iterables, timeout=timeout, chunksize=chunksize, **map_kwargs))
+  File "<user-profile>\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "<user-profile>\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "<user-profile>\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "<user-profile>\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+  File "<user-profile>\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<workspace>\work\cpu-env\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 306, in _inner_hf_hub_download
+    return hf_hub_download(
+        repo_id,
+    ...<15 lines>...
+        headers=headers,
+    )
+  File "<workspace>\work\cpu-env\Lib\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "<workspace>\work\cpu-env\Lib\site-packages\huggingface_hub\file_download.py", line 1014, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+        # Destination
+    ...<14 lines>...
+        force_download=force_download,
+    )
+  File "<workspace>\work\cpu-env\Lib\site-packages\huggingface_hub\file_download.py", line 1188, in _hf_hub_download_to_cache_dir
+    _create_symlink(blob_path, pointer_path, new_blob=True)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>\work\cpu-env\Lib\site-packages\huggingface_hub\file_download.py", line 738, in _create_symlink
+    os.symlink(src_rel_or_abs, abs_dst)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1314] A required privilege is not held by the client: '..\\..\\blobs\\f5c3703b78ae2a478ae15b247e9f855e0ce2107b' -> '<workspace>\\work\\cuda-phase1b\\hf\\hub\\models--Qwen--Qwen3-0.6B\\snapshots\\c1899de289a04d12100db370d81485cdf75e47ca\\config.json'

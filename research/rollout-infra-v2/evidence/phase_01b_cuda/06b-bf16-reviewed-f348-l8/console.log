@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<workspace>\work\cuda-phase1b\reviewed-checkout\research\rollout-infra-v2\cuda_probe.py", line 73, in <module>
+    main()
+    ~~~~^^
+  File "<workspace>\work\cuda-phase1b\reviewed-checkout\research\rollout-infra-v2\cuda_probe.py", line 57, in main
+    run(entry_args)
+    ~~~^^^^^^^^^^^^
+  File "<workspace>\work\cuda-phase1b\reviewed-checkout\research\rollout-infra-v2\verify_sampling.py", line 66, in main
+    responses, checks = verify_generation_scores(model, tokenizer, prompts, args.max_new_tokens,
+                        ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                 config['logprob_atol'], seed=1234, policy_version=0)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>\work\cuda-phase1b\reviewed-checkout\research\rollout-infra-v2\verify_sampling.py", line 39, in verify_generation_scores
+    raise RuntimeError(f'Generation/train log-probability mismatch, seed={seed}, row={row}: {stats}')
+RuntimeError: Generation/train log-probability mismatch, seed=1234, row=1: {'tokens': 8, 'max_abs_diff': 0.053233802318573, 'mean_abs_diff': 0.009168154560029507, 'finite': True, 'passed': False}

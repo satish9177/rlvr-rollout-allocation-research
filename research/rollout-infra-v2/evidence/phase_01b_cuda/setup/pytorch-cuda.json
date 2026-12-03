@@ -1,0 +1,35 @@
+{
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "windows": "Windows-11-10.0.26200-SP0",
+  "torch": "2.8.0+cu128",
+  "torch_cuda_runtime": "12.8",
+  "torch_architectures": [
+    "sm_61",
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "torch_cuda_available": true,
+  "transformers": "4.57.1",
+  "peft": "0.17.1",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "native_bf16": true,
+  "free_bytes_after_cuda_context": 7405043712,
+  "total_bytes": 8546484224,
+  "gpu_sm_count": 20,
+  "fp32_matmul_tf32_default": false,
+  "bf16_reduced_precision_reduction_default": true,
+  "flash_attention_compiled": false,
+  "bf16_matmul_dtype": "torch.bfloat16",
+  "bf16_matmul_checksum": 8178.81396484375,
+  "bf16_causal_sdpa_backward_grad_l2": 0.01772201806306839
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from tokenizers import Tokenizer
 from tokenizers.models import WordLevel
@@ -131,6 +132,21 @@ class LocalEntrypointTests(unittest.TestCase):
                 'eval': [{'id': 'heldout', 'question': 'What is two?', 'level': 'Level 5', 'answer': '#### 2'}],
             }}), encoding='utf-8')
             common = ['--model', str(model_path), '--manifest', str(manifest), '--device', 'cpu', '--local-files-only']
+            failed_path = root / 'failed-checks.json'
+
+            def score_with_drift(*args, **kwargs):
+                logp, entropy = score_response(*args, **kwargs)
+                return logp - 0.2, entropy
+
+            with patch('verify_sampling.score_response', side_effect=score_with_drift):
+                with self.assertRaisesRegex(RuntimeError, 'Generation/train log-probability mismatch'):
+                    preflight_main([*common, '--out', str(failed_path), '--max-new-tokens', '2'])
+            failed = json.loads(failed_path.read_text(encoding='utf-8'))
+            self.assertEqual(failed['stage'], 'pre_update_sampling')
+            self.assertEqual(len(failed['generation_rows']), 8)
+            self.assertAlmostEqual(failed['generation_train_forward_mean_abs_logprob_error'], 0.2, places=5)
+            self.assertNotIn('optimizer_steps', failed)
+
             check_path = root / 'checks.json'
             preflight_main([*common, '--out', str(check_path), '--max-new-tokens', '4'])
             checks = json.loads(check_path.read_text(encoding='utf-8'))
@@ -142,6 +158,16 @@ class LocalEntrypointTests(unittest.TestCase):
             self.assertGreater(checks['trainable_parameter_delta_l2'], 0)
             self.assertEqual(checks['frozen_parameters_with_grad'], 0)
             self.assertLess(checks['adapter_reload_max_abs_logit_error'], 1e-5)
+
+            failed_train = root / 'failed-train'
+            with patch('train_arm.update', side_effect=RuntimeError('injected scoring failure')):
+                with self.assertRaisesRegex(RuntimeError, 'injected scoring failure'):
+                    train_main([*common, '--out-dir', str(failed_train), '--token-budget', '8', '--max-new-tokens',
+                                '2', '--eval-max-new-tokens', '2'])
+            receipt = json.loads((failed_train / 'steps.jsonl').read_text(encoding='utf-8'))
+            self.assertEqual(receipt['update_status'], 'failed')
+            self.assertEqual(receipt['generated_rollouts'], 4)
+            self.assertLessEqual(receipt['generated_tokens'], 8)
 
             seeds = []
             for arm in ('fixed_grpo', 'dapo_ds_grpo', 'sara_n23_grpo'):

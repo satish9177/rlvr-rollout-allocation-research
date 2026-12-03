@@ -1,0 +1,12 @@
+pinned model: Qwen/Qwen3-0.6B c1899de289a04d12100db370d81485cdf75e47ca
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  29%|##8       | 2/7 [00:00<00:01,  3.37it/s]
+Fetching 7 files:  43%|####2     | 3/7 [00:20<00:26,  6.67s/it]
+Fetching 7 files:  57%|#####7    | 4/7 [01:01<00:46, 15.33s/it]
+Fetching 7 files:  71%|#######1  | 5/7 [01:01<00:24, 12.36s/it]
+Fetching 7 files:  86%|########5 | 6/7 [01:03<00:10, 10.58s/it]
+Fetching 7 files: 100%|##########| 7/7 [56:41<00:00, 486.00s/it]
+Fetching 7 files: 100%|##########| 7/7 [56:41<00:00, 486.00s/it]
+<workspace>\work\cuda-phase1b\qwen3-0.6b
+weights bytes: 1503300328

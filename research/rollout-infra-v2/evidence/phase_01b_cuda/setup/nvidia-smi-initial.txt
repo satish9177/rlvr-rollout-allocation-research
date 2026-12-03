@@ -1,0 +1,23 @@
+
+name, driver_version, compute_cap, memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
+NVIDIA GeForce RTX 5050 Laptop GPU, 592.82, 12.0, 8151 MiB, 0 MiB, 7910 MiB, 40
+Thu Dec  3 13:25:06 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 592.82                 Driver Version: 592.82         CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5050 ...  WDDM  |   00000000:01:00.0 Off |                  N/A |
+| N/A   40C    P4             12W /   35W |       0MiB /   8151MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+

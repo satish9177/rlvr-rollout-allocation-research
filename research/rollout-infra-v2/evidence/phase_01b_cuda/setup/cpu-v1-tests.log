@@ -1,0 +1,32 @@
+test_clipped_loss_ignores_prompt_positions (test_sara_grpo.SaraGrpoTests.test_clipped_loss_ignores_prompt_positions) ... ok
+test_group_advantages_invariants (test_sara_grpo.SaraGrpoTests.test_group_advantages_invariants) ... ok
+test_manifest_zero_overlap_with_prior_studies (test_sara_grpo.SaraGrpoTests.test_manifest_zero_overlap_with_prior_studies) ... ok
+test_response_mask_excludes_prompt_and_padding (test_sara_grpo.SaraGrpoTests.test_response_mask_excludes_prompt_and_padding) ... ok
+test_sara_n23_stopping_boundaries (test_sara_grpo.SaraGrpoTests.test_sara_n23_stopping_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK
+test_exhaustion_is_explicit (test_replay.ReplayTests.test_exhaustion_is_explicit) ... ok
+test_filter_does_not_remove_cost (test_replay.ReplayTests.test_filter_does_not_remove_cost) ... ok
+test_future_outcomes_and_lengths_do_not_change_decisions (test_replay.ReplayTests.test_future_outcomes_and_lengths_do_not_change_decisions) ... ok
+test_matched_rollouts_accounting_and_repeatability (test_replay.ReplayTests.test_matched_rollouts_accounting_and_repeatability) ... ok
+test_posterior_and_pilot_variance_have_identical_ranking (test_replay.ReplayTests.test_posterior_and_pilot_variance_have_identical_ranking) ... ok
+test_token_crossing_is_charged_not_peeked (test_replay.ReplayTests.test_token_crossing_is_charged_not_peeked) ... ok
+test_exact_and_markers (test_replay.VerifierTests.test_exact_and_markers) ... ok
+test_last_parseable_explicit_answer (test_replay.VerifierTests.test_last_parseable_explicit_answer) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+OK
+test_beta_mixed_prob_matches_sara_closed_form (test_followup.FollowupTests.test_beta_mixed_prob_matches_sara_closed_form) ... ok
+test_hora_marginal_hit_decreases_monotonically (test_followup.FollowupTests.test_hora_marginal_hit_decreases_monotonically) ... ok
+test_strict_causality_under_unseen_perturbation (test_followup.FollowupTests.test_strict_causality_under_unseen_perturbation) ... ok
+test_token_budget_crossing_charged_no_peeking (test_followup.FollowupTests.test_token_budget_crossing_charged_no_peeking) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.038s
+
+OK

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<workspace>\work\cuda-phase1b\bf16_after_fp32_update.py", line 87, in <module>
+    main()
+    ~~~~^^
+  File "<workspace>\work\cuda-phase1b\bf16_after_fp32_update.py", line 73, in main
+    require_generation_agreement(checks)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<workspace>\work\repo\research\rollout-infra-v2\verify_sampling.py", line 80, in require_generation_agreement
+    raise RuntimeError(
+    ...<4 lines>...
+    )
+RuntimeError: Generation/train log-probability mismatch, seed=5678: max=0.27223634719848633, mean=0.023339921492151916, capture_max=1.4980323612689972e-06

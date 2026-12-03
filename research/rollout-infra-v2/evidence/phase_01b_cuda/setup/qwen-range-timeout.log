@@ -1,0 +1,2 @@
+curl: (28) Operation timed out after 35017 milliseconds with 5984468 out of 8388608 bytes received
+status=206 downloaded=5984468 bytes_per_second=170899 elapsed=35.017988

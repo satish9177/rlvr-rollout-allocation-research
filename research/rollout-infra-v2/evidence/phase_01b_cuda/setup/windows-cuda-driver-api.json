@@ -1,0 +1,11 @@
+{
+  "cuInit": 0,
+  "driver_api_version": 13010,
+  "device_count": 1,
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "total_memory_bytes": 8546484224
+}

@@ -1,0 +1,2 @@
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
+NVIDIA GeForce RTX 5050 Laptop GPU, 592.82, 8151 MiB, 0 MiB, 7910 MiB, 49
