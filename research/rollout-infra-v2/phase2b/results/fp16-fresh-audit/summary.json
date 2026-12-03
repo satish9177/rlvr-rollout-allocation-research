@@ -1,0 +1,1616 @@
+{
+  "hf": {
+    "fresh_expected": 64,
+    "fresh_scored": 64,
+    "fresh_gate": "fail",
+    "sections": {
+      "fresh": [
+        {
+          "question_id": "0eac3f766631f131b6e57c7e264539b67faf5578d42079d1fe3e301b81318ace",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.003929048776626587,
+          "mean_abs_diff": 0.0001337917783530429,
+          "passed": true,
+          "worst_token_index": 46
+        },
+        {
+          "question_id": "0a27e35b9f2f18260164105c73ef19569d72d766c79a236cc834ca8801fd9469",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.0309600830078125,
+          "mean_abs_diff": 0.001711816294118762,
+          "passed": true,
+          "worst_token_index": 47
+        },
+        {
+          "question_id": "15228f80e91227d51196261aed2472b93c9fc2473a222df9d5c3e464d480ca0a",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.031009197235107422,
+          "mean_abs_diff": 0.0006910685915499926,
+          "passed": true,
+          "worst_token_index": 25
+        },
+        {
+          "question_id": "2991aee5d442a4953ca36e992eacaf98ec7730b558b0085dd3b75d284d0765f4",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.048612236976623535,
+          "mean_abs_diff": 0.00101502425968647,
+          "passed": true,
+          "worst_token_index": 52
+        },
+        {
+          "question_id": "1abfdb994ebd9e702da0c8687575eea4e6eb0cbe2e3ee1b7bae7ff6faf290993",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.023543834686279297,
+          "mean_abs_diff": 0.001212975475937128,
+          "passed": true,
+          "worst_token_index": 52
+        },
+        {
+          "question_id": "163d72349f9381c7feed3db677aac8ccf7d3680eca761ec574385ca91120f0ea",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.025142669677734375,
+          "mean_abs_diff": 0.0010290229693055153,
+          "passed": true,
+          "worst_token_index": 108
+        },
+        {
+          "question_id": "10600c9dd74b868ab7a03491079bbe40df7ee4ba6f1a8cc3cb17010465ddd322",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.05715227127075195,
+          "mean_abs_diff": 0.001849382184445858,
+          "passed": false,
+          "worst_token_index": 58
+        },
+        {
+          "question_id": "226e94fdefc59b8ed8d8bd49b2ca7e61c64e1e9184a2a240a0a70c231f8c794d",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.01524972915649414,
+          "mean_abs_diff": 0.0008109094342216849,
+          "passed": true,
+          "worst_token_index": 113
+        },
+        {
+          "question_id": "298d44ea63fec0d5d965cb0f5b5cdbf56712fe0c9d790af498526dc400e0aa37",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02235591411590576,
+          "mean_abs_diff": 0.0011895636562258005,
+          "passed": true,
+          "worst_token_index": 47
+        },
+        {
+          "question_id": "1e326eada9915569586dc3f385aaa653cc027cd3a2197f1f204d1c481e402df0",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.025252819061279297,
+          "mean_abs_diff": 0.0011900968383997679,
+          "passed": true,
+          "worst_token_index": 47
+        },
+        {
+          "question_id": "1a43df7535700d42e3d1fe49dcd8e4302c062b9d557f087cc689e723ddb68b23",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.022181451320648193,
+          "mean_abs_diff": 0.0005388222052715719,
+          "passed": true,
+          "worst_token_index": 44
+        },
+        {
+          "question_id": "15b2eef1318eb629fbbb9f32a9270fc9a66282ef8b472baf72a09255b1f9f9a9",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.01602703332901001,
+          "mean_abs_diff": 0.0004262144211679697,
+          "passed": true,
+          "worst_token_index": 28
+        },
+        {
+          "question_id": "13a0cc1aeaf7770307a7067161c81e0007eedb76d7bad56d7a0f14e471e5f24e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.026029229164123535,
+          "mean_abs_diff": 0.0012497338466346264,
+          "passed": true,
+          "worst_token_index": 49
+        },
+        {
+          "question_id": "2b52a0780bb7407b1ca09254d2db5ad4f85108b1f3186c5ed2032ac8413e9b3d",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.011741578578948975,
+          "mean_abs_diff": 0.00032199049019254744,
+          "passed": true,
+          "worst_token_index": 5
+        },
+        {
+          "question_id": "20a1234a2c2dda3bbb25584686019ee2195cc9d70b8159719110bf486b7d9a2e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.029170989990234375,
+          "mean_abs_diff": 0.0007607609732076526,
+          "passed": true,
+          "worst_token_index": 113
+        },
+        {
+          "question_id": "19e22aa64b2b600534d7ada7c8f882a76d6a83ccf2cf72e10c423e0cc97a06fc",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.028528690338134766,
+          "mean_abs_diff": 0.0005523022264242172,
+          "passed": true,
+          "worst_token_index": 102
+        },
+        {
+          "question_id": "1b10c26c55189142ba7c5922797a2ec3d7c90628f4e44dacb81d392591457d0a",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02494525909423828,
+          "mean_abs_diff": 0.0015123637858778238,
+          "passed": true,
+          "worst_token_index": 95
+        },
+        {
+          "question_id": "15268862a79ddea64c0c773d9a2daccec983edfac4def702d9de497996fb7d02",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.04045867919921875,
+          "mean_abs_diff": 0.0014699215535074472,
+          "passed": true,
+          "worst_token_index": 45
+        },
+        {
+          "question_id": "1e18584e84254ca4f498d22e50afec51cdc81900e43d1d9c93a8faa5a11ffdce",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.03039383888244629,
+          "mean_abs_diff": 0.0010769155342131853,
+          "passed": true,
+          "worst_token_index": 121
+        },
+        {
+          "question_id": "236ec82886e9745d1926b69383029e58745d9d642e8eb487fa6531bc149bc49f",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.029108047485351562,
+          "mean_abs_diff": 0.0013773301616311073,
+          "passed": true,
+          "worst_token_index": 2
+        },
+        {
+          "question_id": "2c4a49f36dce7f5fd0725f42fee36fe62ef3d305457cf86837ae17cdcd89ef54",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.03417080640792847,
+          "mean_abs_diff": 0.0010560215450823307,
+          "passed": true,
+          "worst_token_index": 27
+        },
+        {
+          "question_id": "235d81574676aec3333cd1c90af4d94ec54fc2d2e69e386a6dea252fd658acb8",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02658092975616455,
+          "mean_abs_diff": 0.0008428660221397877,
+          "passed": true,
+          "worst_token_index": 55
+        },
+        {
+          "question_id": "0c2b5fe1b4185f41f3936a5eab6f7877b2c03013dc52f820c098b02f4d96044e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.027918338775634766,
+          "mean_abs_diff": 0.0010739879216998816,
+          "passed": true,
+          "worst_token_index": 71
+        },
+        {
+          "question_id": "14d6eeb1c484252754293ab90ed224a91ce24568d6cb233a7bbb7733110ee443",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.022563934326171875,
+          "mean_abs_diff": 0.001990747172385454,
+          "passed": true,
+          "worst_token_index": 83
+        },
+        {
+          "question_id": "1c763df46377256de03f4308e1342ddcac9068a6e54ceb340af9dc2cddfc1a12",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.004981517791748047,
+          "mean_abs_diff": 0.00019313614757265896,
+          "passed": true,
+          "worst_token_index": 25
+        },
+        {
+          "question_id": "1294d134f2d30221dd505250cdbaab9f8c0ebf787d24a6df47d8af6a605c8146",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.0299532413482666,
+          "mean_abs_diff": 0.002578362822532654,
+          "passed": true,
+          "worst_token_index": 96
+        },
+        {
+          "question_id": "0f6f11bc82310e2ce9b7477e4827b6054d40ddb06ea100637027890d1aee9655",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.021117568016052246,
+          "mean_abs_diff": 0.0002180991432396695,
+          "passed": true,
+          "worst_token_index": 10
+        },
+        {
+          "question_id": "0ffaccaab96af8e9db3abe84c4dadc5e24805c6ce77b37477e06159de14cd106",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.031668901443481445,
+          "mean_abs_diff": 0.0011288711102679372,
+          "passed": true,
+          "worst_token_index": 38
+        },
+        {
+          "question_id": "16bbfd9bb3ac42c418450e22b5398eab4b6ffc695fd082cb3e3dfba4e17d81b5",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.029187679290771484,
+          "mean_abs_diff": 0.0014077681116759777,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "26d3820c51d19b63ea9ddd733709ecd9f786971285f7dfc193a05996c2dff2eb",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02983260154724121,
+          "mean_abs_diff": 0.0008413211908191442,
+          "passed": true,
+          "worst_token_index": 73
+        },
+        {
+          "question_id": "22def5bb96417967e8e4662945422e1f172320e7538b7c2835ee2da8db23627e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.026543140411376953,
+          "mean_abs_diff": 0.0012382662389427423,
+          "passed": true,
+          "worst_token_index": 109
+        },
+        {
+          "question_id": "20ae966b7613080d8db73c302ba34d0b6e0316b1f6b3640e4bba2951ffa32b68",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.023022890090942383,
+          "mean_abs_diff": 0.0005056140362285078,
+          "passed": true,
+          "worst_token_index": 80
+        },
+        {
+          "question_id": "0eac3f766631f131b6e57c7e264539b67faf5578d42079d1fe3e301b81318ace",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.028216123580932617,
+          "mean_abs_diff": 0.00034647437860257924,
+          "passed": true,
+          "worst_token_index": 44
+        },
+        {
+          "question_id": "0a27e35b9f2f18260164105c73ef19569d72d766c79a236cc834ca8801fd9469",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.029398202896118164,
+          "mean_abs_diff": 0.001784054795280099,
+          "passed": true,
+          "worst_token_index": 127
+        },
+        {
+          "question_id": "15228f80e91227d51196261aed2472b93c9fc2473a222df9d5c3e464d480ca0a",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02452021837234497,
+          "mean_abs_diff": 0.0005991366924718022,
+          "passed": true,
+          "worst_token_index": 27
+        },
+        {
+          "question_id": "2991aee5d442a4953ca36e992eacaf98ec7730b558b0085dd3b75d284d0765f4",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.030852079391479492,
+          "mean_abs_diff": 0.0008093189680948853,
+          "passed": true,
+          "worst_token_index": 29
+        },
+        {
+          "question_id": "1abfdb994ebd9e702da0c8687575eea4e6eb0cbe2e3ee1b7bae7ff6faf290993",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.031217098236083984,
+          "mean_abs_diff": 0.0016121818916872144,
+          "passed": true,
+          "worst_token_index": 5
+        },
+        {
+          "question_id": "163d72349f9381c7feed3db677aac8ccf7d3680eca761ec574385ca91120f0ea",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02415609359741211,
+          "mean_abs_diff": 0.000747963204048574,
+          "passed": true,
+          "worst_token_index": 119
+        },
+        {
+          "question_id": "10600c9dd74b868ab7a03491079bbe40df7ee4ba6f1a8cc3cb17010465ddd322",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.029720783233642578,
+          "mean_abs_diff": 0.0019396558636799455,
+          "passed": true,
+          "worst_token_index": 86
+        },
+        {
+          "question_id": "226e94fdefc59b8ed8d8bd49b2ca7e61c64e1e9184a2a240a0a70c231f8c794d",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.05174589157104492,
+          "mean_abs_diff": 0.001502916100434959,
+          "passed": false,
+          "worst_token_index": 21
+        },
+        {
+          "question_id": "298d44ea63fec0d5d965cb0f5b5cdbf56712fe0c9d790af498526dc400e0aa37",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.06096959114074707,
+          "mean_abs_diff": 0.0014495770446956158,
+          "passed": false,
+          "worst_token_index": 32
+        },
+        {
+          "question_id": "1e326eada9915569586dc3f385aaa653cc027cd3a2197f1f204d1c481e402df0",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02662336826324463,
+          "mean_abs_diff": 0.0008406612905673683,
+          "passed": true,
+          "worst_token_index": 39
+        },
+        {
+          "question_id": "1a43df7535700d42e3d1fe49dcd8e4302c062b9d557f087cc689e723ddb68b23",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.022786974906921387,
+          "mean_abs_diff": 0.0007779382285661995,
+          "passed": true,
+          "worst_token_index": 125
+        },
+        {
+          "question_id": "15b2eef1318eb629fbbb9f32a9270fc9a66282ef8b472baf72a09255b1f9f9a9",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.0270230770111084,
+          "mean_abs_diff": 0.0012130879331380129,
+          "passed": true,
+          "worst_token_index": 123
+        },
+        {
+          "question_id": "13a0cc1aeaf7770307a7067161c81e0007eedb76d7bad56d7a0f14e471e5f24e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.027574777603149414,
+          "mean_abs_diff": 0.0007145892595872283,
+          "passed": true,
+          "worst_token_index": 69
+        },
+        {
+          "question_id": "2b52a0780bb7407b1ca09254d2db5ad4f85108b1f3186c5ed2032ac8413e9b3d",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.029809415340423584,
+          "mean_abs_diff": 0.0008852024329826236,
+          "passed": true,
+          "worst_token_index": 101
+        },
+        {
+          "question_id": "20a1234a2c2dda3bbb25584686019ee2195cc9d70b8159719110bf486b7d9a2e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02043592929840088,
+          "mean_abs_diff": 0.0007422870257869363,
+          "passed": true,
+          "worst_token_index": 9
+        },
+        {
+          "question_id": "19e22aa64b2b600534d7ada7c8f882a76d6a83ccf2cf72e10c423e0cc97a06fc",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02769160270690918,
+          "mean_abs_diff": 0.00047185138100758195,
+          "passed": true,
+          "worst_token_index": 101
+        },
+        {
+          "question_id": "1b10c26c55189142ba7c5922797a2ec3d7c90628f4e44dacb81d392591457d0a",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.026795387268066406,
+          "mean_abs_diff": 0.0014868001453578472,
+          "passed": true,
+          "worst_token_index": 39
+        },
+        {
+          "question_id": "15268862a79ddea64c0c773d9a2daccec983edfac4def702d9de497996fb7d02",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02477431297302246,
+          "mean_abs_diff": 0.0010762978345155716,
+          "passed": true,
+          "worst_token_index": 83
+        },
+        {
+          "question_id": "1e18584e84254ca4f498d22e50afec51cdc81900e43d1d9c93a8faa5a11ffdce",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.028473854064941406,
+          "mean_abs_diff": 0.0011401022784411907,
+          "passed": true,
+          "worst_token_index": 92
+        },
+        {
+          "question_id": "236ec82886e9745d1926b69383029e58745d9d642e8eb487fa6531bc149bc49f",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.028624296188354492,
+          "mean_abs_diff": 0.002249626675620675,
+          "passed": true,
+          "worst_token_index": 13
+        },
+        {
+          "question_id": "2c4a49f36dce7f5fd0725f42fee36fe62ef3d305457cf86837ae17cdcd89ef54",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.022081375122070312,
+          "mean_abs_diff": 0.0007461193017661572,
+          "passed": true,
+          "worst_token_index": 93
+        },
+        {
+          "question_id": "235d81574676aec3333cd1c90af4d94ec54fc2d2e69e386a6dea252fd658acb8",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.03014063835144043,
+          "mean_abs_diff": 0.0008437514188699424,
+          "passed": true,
+          "worst_token_index": 119
+        },
+        {
+          "question_id": "0c2b5fe1b4185f41f3936a5eab6f7877b2c03013dc52f820c098b02f4d96044e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.016015172004699707,
+          "mean_abs_diff": 0.0009856339311227202,
+          "passed": true,
+          "worst_token_index": 127
+        },
+        {
+          "question_id": "14d6eeb1c484252754293ab90ed224a91ce24568d6cb233a7bbb7733110ee443",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.027871370315551758,
+          "mean_abs_diff": 0.0018666553078219295,
+          "passed": true,
+          "worst_token_index": 120
+        },
+        {
+          "question_id": "1c763df46377256de03f4308e1342ddcac9068a6e54ceb340af9dc2cddfc1a12",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.01572120189666748,
+          "mean_abs_diff": 0.0003510938258841634,
+          "passed": true,
+          "worst_token_index": 71
+        },
+        {
+          "question_id": "1294d134f2d30221dd505250cdbaab9f8c0ebf787d24a6df47d8af6a605c8146",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.05978059768676758,
+          "mean_abs_diff": 0.002215470653027296,
+          "passed": false,
+          "worst_token_index": 47
+        },
+        {
+          "question_id": "0f6f11bc82310e2ce9b7477e4827b6054d40ddb06ea100637027890d1aee9655",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.019105613231658936,
+          "mean_abs_diff": 0.0002888892777264118,
+          "passed": true,
+          "worst_token_index": 66
+        },
+        {
+          "question_id": "0ffaccaab96af8e9db3abe84c4dadc5e24805c6ce77b37477e06159de14cd106",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02297496795654297,
+          "mean_abs_diff": 0.0008195483824238181,
+          "passed": true,
+          "worst_token_index": 71
+        },
+        {
+          "question_id": "16bbfd9bb3ac42c418450e22b5398eab4b6ffc695fd082cb3e3dfba4e17d81b5",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.025104939937591553,
+          "mean_abs_diff": 0.0018009862396866083,
+          "passed": true,
+          "worst_token_index": 117
+        },
+        {
+          "question_id": "26d3820c51d19b63ea9ddd733709ecd9f786971285f7dfc193a05996c2dff2eb",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02174842357635498,
+          "mean_abs_diff": 0.000981270452030003,
+          "passed": true,
+          "worst_token_index": 87
+        },
+        {
+          "question_id": "22def5bb96417967e8e4662945422e1f172320e7538b7c2835ee2da8db23627e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02984619140625,
+          "mean_abs_diff": 0.0011782865040004253,
+          "passed": true,
+          "worst_token_index": 14
+        },
+        {
+          "question_id": "20ae966b7613080d8db73c302ba34d0b6e0316b1f6b3640e4bba2951ffa32b68",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.0074350833892822266,
+          "mean_abs_diff": 0.00010799436131492257,
+          "passed": true,
+          "worst_token_index": 36
+        }
+      ],
+      "original-stored": [
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.003881797194480896,
+          "mean_abs_diff": 0.000592568947467953,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 1,
+          "tokens": 8,
+          "max_abs_diff": 0.003881797194480896,
+          "mean_abs_diff": 0.000592568947467953,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 2,
+          "tokens": 8,
+          "max_abs_diff": 0.003881797194480896,
+          "mean_abs_diff": 0.000592568947467953,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 3,
+          "tokens": 8,
+          "max_abs_diff": 0.02736806869506836,
+          "mean_abs_diff": 0.0035292746033519506,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.006995022296905518,
+          "mean_abs_diff": 0.001392153324559331,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 1,
+          "tokens": 8,
+          "max_abs_diff": 0.01052868366241455,
+          "mean_abs_diff": 0.0023267955984920263,
+          "passed": true,
+          "worst_token_index": 4
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 2,
+          "tokens": 8,
+          "max_abs_diff": 0.008630037307739258,
+          "mean_abs_diff": 0.0015889968490228057,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 3,
+          "tokens": 8,
+          "max_abs_diff": 0.013898372650146484,
+          "mean_abs_diff": 0.003836532821878791,
+          "passed": true,
+          "worst_token_index": 4
+        }
+      ],
+      "original-regenerated": [
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.003881797194480896,
+          "mean_abs_diff": 0.000592568947467953,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 1,
+          "tokens": 8,
+          "max_abs_diff": 0.003881797194480896,
+          "mean_abs_diff": 0.000592568947467953,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 2,
+          "tokens": 8,
+          "max_abs_diff": 0.003881797194480896,
+          "mean_abs_diff": 0.000592568947467953,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 3,
+          "tokens": 8,
+          "max_abs_diff": 0.02736806869506836,
+          "mean_abs_diff": 0.0035292746033519506,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.006995022296905518,
+          "mean_abs_diff": 0.001392153324559331,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 1,
+          "tokens": 8,
+          "max_abs_diff": 0.01052868366241455,
+          "mean_abs_diff": 0.0023267955984920263,
+          "passed": true,
+          "worst_token_index": 4
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 2,
+          "tokens": 8,
+          "max_abs_diff": 0.008630037307739258,
+          "mean_abs_diff": 0.0015889968490228057,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 3,
+          "tokens": 8,
+          "max_abs_diff": 0.013898372650146484,
+          "mean_abs_diff": 0.003836532821878791,
+          "passed": true,
+          "worst_token_index": 4
+        }
+      ],
+      "smoke": [
+        {
+          "question_id": "0eac3f766631f131b6e57c7e264539b67faf5578d42079d1fe3e301b81318ace",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 1.703418092802167e-05,
+          "mean_abs_diff": 3.380653652129695e-06,
+          "passed": true,
+          "worst_token_index": 2
+        },
+        {
+          "question_id": "0a27e35b9f2f18260164105c73ef19569d72d766c79a236cc834ca8801fd9469",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.00024209776893258095,
+          "mean_abs_diff": 3.873078094329685e-05,
+          "passed": true,
+          "worst_token_index": 2
+        },
+        {
+          "question_id": "15228f80e91227d51196261aed2472b93c9fc2473a222df9d5c3e464d480ca0a",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.001375451683998108,
+          "mean_abs_diff": 0.00017428323917556554,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "2991aee5d442a4953ca36e992eacaf98ec7730b558b0085dd3b75d284d0765f4",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.0031082555651664734,
+          "mean_abs_diff": 0.00038856174796819687,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "1abfdb994ebd9e702da0c8687575eea4e6eb0cbe2e3ee1b7bae7ff6faf290993",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.001459602266550064,
+          "mean_abs_diff": 0.00028504617512226105,
+          "passed": true,
+          "worst_token_index": 0
+        },
+        {
+          "question_id": "163d72349f9381c7feed3db677aac8ccf7d3680eca761ec574385ca91120f0ea",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.009920328855514526,
+          "mean_abs_diff": 0.0012766537256538868,
+          "passed": true,
+          "worst_token_index": 7
+        },
+        {
+          "question_id": "10600c9dd74b868ab7a03491079bbe40df7ee4ba6f1a8cc3cb17010465ddd322",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.02204155921936035,
+          "mean_abs_diff": 0.006087701302021742,
+          "passed": true,
+          "worst_token_index": 4
+        },
+        {
+          "question_id": "226e94fdefc59b8ed8d8bd49b2ca7e61c64e1e9184a2a240a0a70c231f8c794d",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.005324959754943848,
+          "mean_abs_diff": 0.0008560498245060444,
+          "passed": true,
+          "worst_token_index": 3
+        }
+      ]
+    }
+  },
+  "vllm": {
+    "fresh_expected": 64,
+    "fresh_scored": 64,
+    "fresh_gate": "fail",
+    "sections": {
+      "fresh": [
+        {
+          "question_id": "0eac3f766631f131b6e57c7e264539b67faf5578d42079d1fe3e301b81318ace",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.018198132514953613,
+          "mean_abs_diff": 0.0003558415628504008,
+          "passed": true,
+          "worst_token_index": 116
+        },
+        {
+          "question_id": "0a27e35b9f2f18260164105c73ef19569d72d766c79a236cc834ca8801fd9469",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.028154373168945312,
+          "mean_abs_diff": 0.0008860500529408455,
+          "passed": true,
+          "worst_token_index": 42
+        },
+        {
+          "question_id": "15228f80e91227d51196261aed2472b93c9fc2473a222df9d5c3e464d480ca0a",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.024958372116088867,
+          "mean_abs_diff": 0.0006831014761701226,
+          "passed": true,
+          "worst_token_index": 48
+        },
+        {
+          "question_id": "2991aee5d442a4953ca36e992eacaf98ec7730b558b0085dd3b75d284d0765f4",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.028664350509643555,
+          "mean_abs_diff": 0.0005120212445035577,
+          "passed": true,
+          "worst_token_index": 50
+        },
+        {
+          "question_id": "1abfdb994ebd9e702da0c8687575eea4e6eb0cbe2e3ee1b7bae7ff6faf290993",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.028285741806030273,
+          "mean_abs_diff": 0.0010545335244387388,
+          "passed": true,
+          "worst_token_index": 66
+        },
+        {
+          "question_id": "163d72349f9381c7feed3db677aac8ccf7d3680eca761ec574385ca91120f0ea",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.056868553161621094,
+          "mean_abs_diff": 0.0015852448996156454,
+          "passed": false,
+          "worst_token_index": 59
+        },
+        {
+          "question_id": "10600c9dd74b868ab7a03491079bbe40df7ee4ba6f1a8cc3cb17010465ddd322",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02624666690826416,
+          "mean_abs_diff": 0.0015602102503180504,
+          "passed": true,
+          "worst_token_index": 39
+        },
+        {
+          "question_id": "226e94fdefc59b8ed8d8bd49b2ca7e61c64e1e9184a2a240a0a70c231f8c794d",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.031023025512695312,
+          "mean_abs_diff": 0.0009905071929097176,
+          "passed": true,
+          "worst_token_index": 76
+        },
+        {
+          "question_id": "298d44ea63fec0d5d965cb0f5b5cdbf56712fe0c9d790af498526dc400e0aa37",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.05657529830932617,
+          "mean_abs_diff": 0.002042759209871292,
+          "passed": false,
+          "worst_token_index": 91
+        },
+        {
+          "question_id": "1e326eada9915569586dc3f385aaa653cc027cd3a2197f1f204d1c481e402df0",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.017866909503936768,
+          "mean_abs_diff": 0.0008060439140535891,
+          "passed": true,
+          "worst_token_index": 51
+        },
+        {
+          "question_id": "1a43df7535700d42e3d1fe49dcd8e4302c062b9d557f087cc689e723ddb68b23",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.019812464714050293,
+          "mean_abs_diff": 0.0007173520280048251,
+          "passed": true,
+          "worst_token_index": 22
+        },
+        {
+          "question_id": "15b2eef1318eb629fbbb9f32a9270fc9a66282ef8b472baf72a09255b1f9f9a9",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.05149352550506592,
+          "mean_abs_diff": 0.0014149368507787585,
+          "passed": false,
+          "worst_token_index": 36
+        },
+        {
+          "question_id": "13a0cc1aeaf7770307a7067161c81e0007eedb76d7bad56d7a0f14e471e5f24e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.024663805961608887,
+          "mean_abs_diff": 0.0017426640260964632,
+          "passed": true,
+          "worst_token_index": 67
+        },
+        {
+          "question_id": "2b52a0780bb7407b1ca09254d2db5ad4f85108b1f3186c5ed2032ac8413e9b3d",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.025327444076538086,
+          "mean_abs_diff": 0.0009690792649053037,
+          "passed": true,
+          "worst_token_index": 95
+        },
+        {
+          "question_id": "20a1234a2c2dda3bbb25584686019ee2195cc9d70b8159719110bf486b7d9a2e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.04287075996398926,
+          "mean_abs_diff": 0.0009186284150928259,
+          "passed": true,
+          "worst_token_index": 19
+        },
+        {
+          "question_id": "19e22aa64b2b600534d7ada7c8f882a76d6a83ccf2cf72e10c423e0cc97a06fc",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.024723052978515625,
+          "mean_abs_diff": 0.0003597414179239422,
+          "passed": true,
+          "worst_token_index": 93
+        },
+        {
+          "question_id": "1b10c26c55189142ba7c5922797a2ec3d7c90628f4e44dacb81d392591457d0a",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.026691675186157227,
+          "mean_abs_diff": 0.00156178860925138,
+          "passed": true,
+          "worst_token_index": 98
+        },
+        {
+          "question_id": "15268862a79ddea64c0c773d9a2daccec983edfac4def702d9de497996fb7d02",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.029460668563842773,
+          "mean_abs_diff": 0.001621872652322054,
+          "passed": true,
+          "worst_token_index": 69
+        },
+        {
+          "question_id": "1e18584e84254ca4f498d22e50afec51cdc81900e43d1d9c93a8faa5a11ffdce",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.05462908744812012,
+          "mean_abs_diff": 0.0013624920975416899,
+          "passed": false,
+          "worst_token_index": 51
+        },
+        {
+          "question_id": "236ec82886e9745d1926b69383029e58745d9d642e8eb487fa6531bc149bc49f",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.044110655784606934,
+          "mean_abs_diff": 0.0016982746310532093,
+          "passed": true,
+          "worst_token_index": 54
+        },
+        {
+          "question_id": "2c4a49f36dce7f5fd0725f42fee36fe62ef3d305457cf86837ae17cdcd89ef54",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.03417080640792847,
+          "mean_abs_diff": 0.000678518321365118,
+          "passed": true,
+          "worst_token_index": 27
+        },
+        {
+          "question_id": "235d81574676aec3333cd1c90af4d94ec54fc2d2e69e386a6dea252fd658acb8",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.026561498641967773,
+          "mean_abs_diff": 0.0007575979689136147,
+          "passed": true,
+          "worst_token_index": 64
+        },
+        {
+          "question_id": "0c2b5fe1b4185f41f3936a5eab6f7877b2c03013dc52f820c098b02f4d96044e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02882671356201172,
+          "mean_abs_diff": 0.0013672483619302511,
+          "passed": true,
+          "worst_token_index": 81
+        },
+        {
+          "question_id": "14d6eeb1c484252754293ab90ed224a91ce24568d6cb233a7bbb7733110ee443",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.03895151615142822,
+          "mean_abs_diff": 0.003318862756714225,
+          "passed": true,
+          "worst_token_index": 72
+        },
+        {
+          "question_id": "1c763df46377256de03f4308e1342ddcac9068a6e54ceb340af9dc2cddfc1a12",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.022203803062438965,
+          "mean_abs_diff": 0.0008017742075026035,
+          "passed": true,
+          "worst_token_index": 21
+        },
+        {
+          "question_id": "1294d134f2d30221dd505250cdbaab9f8c0ebf787d24a6df47d8af6a605c8146",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.03344106674194336,
+          "mean_abs_diff": 0.0019325453322380781,
+          "passed": true,
+          "worst_token_index": 79
+        },
+        {
+          "question_id": "0f6f11bc82310e2ce9b7477e4827b6054d40ddb06ea100637027890d1aee9655",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.027105093002319336,
+          "mean_abs_diff": 0.00033658777829259634,
+          "passed": true,
+          "worst_token_index": 93
+        },
+        {
+          "question_id": "0ffaccaab96af8e9db3abe84c4dadc5e24805c6ce77b37477e06159de14cd106",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.024438142776489258,
+          "mean_abs_diff": 0.0011134332744404674,
+          "passed": true,
+          "worst_token_index": 62
+        },
+        {
+          "question_id": "16bbfd9bb3ac42c418450e22b5398eab4b6ffc695fd082cb3e3dfba4e17d81b5",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.03077411651611328,
+          "mean_abs_diff": 0.0014692103723064065,
+          "passed": true,
+          "worst_token_index": 107
+        },
+        {
+          "question_id": "26d3820c51d19b63ea9ddd733709ecd9f786971285f7dfc193a05996c2dff2eb",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.016379594802856445,
+          "mean_abs_diff": 0.00033424305729568005,
+          "passed": true,
+          "worst_token_index": 30
+        },
+        {
+          "question_id": "22def5bb96417967e8e4662945422e1f172320e7538b7c2835ee2da8db23627e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.028651714324951172,
+          "mean_abs_diff": 0.0012982808984816074,
+          "passed": true,
+          "worst_token_index": 4
+        },
+        {
+          "question_id": "20ae966b7613080d8db73c302ba34d0b6e0316b1f6b3640e4bba2951ffa32b68",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02756476402282715,
+          "mean_abs_diff": 0.0005809232243336737,
+          "passed": true,
+          "worst_token_index": 12
+        },
+        {
+          "question_id": "0eac3f766631f131b6e57c7e264539b67faf5578d42079d1fe3e301b81318ace",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.026217222213745117,
+          "mean_abs_diff": 0.0007391805411316454,
+          "passed": true,
+          "worst_token_index": 29
+        },
+        {
+          "question_id": "0a27e35b9f2f18260164105c73ef19569d72d766c79a236cc834ca8801fd9469",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02401590347290039,
+          "mean_abs_diff": 0.0009422708535566926,
+          "passed": true,
+          "worst_token_index": 30
+        },
+        {
+          "question_id": "15228f80e91227d51196261aed2472b93c9fc2473a222df9d5c3e464d480ca0a",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.03335714340209961,
+          "mean_abs_diff": 0.0011278435122221708,
+          "passed": true,
+          "worst_token_index": 111
+        },
+        {
+          "question_id": "2991aee5d442a4953ca36e992eacaf98ec7730b558b0085dd3b75d284d0765f4",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.027417421340942383,
+          "mean_abs_diff": 0.0009385525481775403,
+          "passed": true,
+          "worst_token_index": 29
+        },
+        {
+          "question_id": "1abfdb994ebd9e702da0c8687575eea4e6eb0cbe2e3ee1b7bae7ff6faf290993",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.028702974319458008,
+          "mean_abs_diff": 0.0022747565526515245,
+          "passed": true,
+          "worst_token_index": 85
+        },
+        {
+          "question_id": "163d72349f9381c7feed3db677aac8ccf7d3680eca761ec574385ca91120f0ea",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02703726291656494,
+          "mean_abs_diff": 0.0011517833918333054,
+          "passed": true,
+          "worst_token_index": 44
+        },
+        {
+          "question_id": "10600c9dd74b868ab7a03491079bbe40df7ee4ba6f1a8cc3cb17010465ddd322",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02678513526916504,
+          "mean_abs_diff": 0.0019386479398235679,
+          "passed": true,
+          "worst_token_index": 16
+        },
+        {
+          "question_id": "226e94fdefc59b8ed8d8bd49b2ca7e61c64e1e9184a2a240a0a70c231f8c794d",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.0255584716796875,
+          "mean_abs_diff": 0.0007638987153768539,
+          "passed": true,
+          "worst_token_index": 88
+        },
+        {
+          "question_id": "298d44ea63fec0d5d965cb0f5b5cdbf56712fe0c9d790af498526dc400e0aa37",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.027034759521484375,
+          "mean_abs_diff": 0.002580468077212572,
+          "passed": true,
+          "worst_token_index": 48
+        },
+        {
+          "question_id": "1e326eada9915569586dc3f385aaa653cc027cd3a2197f1f204d1c481e402df0",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02296668291091919,
+          "mean_abs_diff": 0.0004898309707641602,
+          "passed": true,
+          "worst_token_index": 26
+        },
+        {
+          "question_id": "1a43df7535700d42e3d1fe49dcd8e4302c062b9d557f087cc689e723ddb68b23",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02644062042236328,
+          "mean_abs_diff": 0.0011129258200526237,
+          "passed": true,
+          "worst_token_index": 14
+        },
+        {
+          "question_id": "15b2eef1318eb629fbbb9f32a9270fc9a66282ef8b472baf72a09255b1f9f9a9",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.01775658130645752,
+          "mean_abs_diff": 0.0004396087024360895,
+          "passed": true,
+          "worst_token_index": 29
+        },
+        {
+          "question_id": "13a0cc1aeaf7770307a7067161c81e0007eedb76d7bad56d7a0f14e471e5f24e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.025735139846801758,
+          "mean_abs_diff": 0.001739342580549419,
+          "passed": true,
+          "worst_token_index": 72
+        },
+        {
+          "question_id": "2b52a0780bb7407b1ca09254d2db5ad4f85108b1f3186c5ed2032ac8413e9b3d",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.025312185287475586,
+          "mean_abs_diff": 0.0008217781432904303,
+          "passed": true,
+          "worst_token_index": 6
+        },
+        {
+          "question_id": "20a1234a2c2dda3bbb25584686019ee2195cc9d70b8159719110bf486b7d9a2e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.042246460914611816,
+          "mean_abs_diff": 0.0010420131729915738,
+          "passed": true,
+          "worst_token_index": 28
+        },
+        {
+          "question_id": "19e22aa64b2b600534d7ada7c8f882a76d6a83ccf2cf72e10c423e0cc97a06fc",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.014528393745422363,
+          "mean_abs_diff": 0.00035501341335475445,
+          "passed": true,
+          "worst_token_index": 91
+        },
+        {
+          "question_id": "1b10c26c55189142ba7c5922797a2ec3d7c90628f4e44dacb81d392591457d0a",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.028702259063720703,
+          "mean_abs_diff": 0.0018931882223114371,
+          "passed": true,
+          "worst_token_index": 120
+        },
+        {
+          "question_id": "15268862a79ddea64c0c773d9a2daccec983edfac4def702d9de497996fb7d02",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.030286550521850586,
+          "mean_abs_diff": 0.0018509563524276018,
+          "passed": true,
+          "worst_token_index": 61
+        },
+        {
+          "question_id": "1e18584e84254ca4f498d22e50afec51cdc81900e43d1d9c93a8faa5a11ffdce",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.01122736930847168,
+          "mean_abs_diff": 0.0002758493646979332,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "236ec82886e9745d1926b69383029e58745d9d642e8eb487fa6531bc149bc49f",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.04719865322113037,
+          "mean_abs_diff": 0.0020329575054347515,
+          "passed": true,
+          "worst_token_index": 83
+        },
+        {
+          "question_id": "2c4a49f36dce7f5fd0725f42fee36fe62ef3d305457cf86837ae17cdcd89ef54",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.032553791999816895,
+          "mean_abs_diff": 0.000524661794770509,
+          "passed": true,
+          "worst_token_index": 59
+        },
+        {
+          "question_id": "235d81574676aec3333cd1c90af4d94ec54fc2d2e69e386a6dea252fd658acb8",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.030294418334960938,
+          "mean_abs_diff": 0.001234237919561565,
+          "passed": true,
+          "worst_token_index": 21
+        },
+        {
+          "question_id": "0c2b5fe1b4185f41f3936a5eab6f7877b2c03013dc52f820c098b02f4d96044e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.020627379417419434,
+          "mean_abs_diff": 0.0008575374959036708,
+          "passed": true,
+          "worst_token_index": 70
+        },
+        {
+          "question_id": "14d6eeb1c484252754293ab90ed224a91ce24568d6cb233a7bbb7733110ee443",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.042925119400024414,
+          "mean_abs_diff": 0.0018858868861570954,
+          "passed": true,
+          "worst_token_index": 98
+        },
+        {
+          "question_id": "1c763df46377256de03f4308e1342ddcac9068a6e54ceb340af9dc2cddfc1a12",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.0400233268737793,
+          "mean_abs_diff": 0.0014753094874322414,
+          "passed": true,
+          "worst_token_index": 35
+        },
+        {
+          "question_id": "1294d134f2d30221dd505250cdbaab9f8c0ebf787d24a6df47d8af6a605c8146",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.02235102653503418,
+          "mean_abs_diff": 0.00131404516287148,
+          "passed": true,
+          "worst_token_index": 112
+        },
+        {
+          "question_id": "0f6f11bc82310e2ce9b7477e4827b6054d40ddb06ea100637027890d1aee9655",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.010132461786270142,
+          "mean_abs_diff": 0.00018328812438994646,
+          "passed": true,
+          "worst_token_index": 10
+        },
+        {
+          "question_id": "0ffaccaab96af8e9db3abe84c4dadc5e24805c6ce77b37477e06159de14cd106",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.05747675895690918,
+          "mean_abs_diff": 0.0016162270912900567,
+          "passed": false,
+          "worst_token_index": 5
+        },
+        {
+          "question_id": "16bbfd9bb3ac42c418450e22b5398eab4b6ffc695fd082cb3e3dfba4e17d81b5",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.025448203086853027,
+          "mean_abs_diff": 0.0013792773243039846,
+          "passed": true,
+          "worst_token_index": 110
+        },
+        {
+          "question_id": "26d3820c51d19b63ea9ddd733709ecd9f786971285f7dfc193a05996c2dff2eb",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.030931949615478516,
+          "mean_abs_diff": 0.0012753180926665664,
+          "passed": true,
+          "worst_token_index": 18
+        },
+        {
+          "question_id": "22def5bb96417967e8e4662945422e1f172320e7538b7c2835ee2da8db23627e",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.025969505310058594,
+          "mean_abs_diff": 0.001343464246019721,
+          "passed": true,
+          "worst_token_index": 8
+        },
+        {
+          "question_id": "20ae966b7613080d8db73c302ba34d0b6e0316b1f6b3640e4bba2951ffa32b68",
+          "draw": 0,
+          "tokens": 128,
+          "max_abs_diff": 0.030231475830078125,
+          "mean_abs_diff": 0.0005241118487901986,
+          "passed": true,
+          "worst_token_index": 34
+        }
+      ],
+      "original-stored": [
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.003881901502609253,
+          "mean_abs_diff": 0.0005399353103712201,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 1,
+          "tokens": 8,
+          "max_abs_diff": 0.054628849029541016,
+          "mean_abs_diff": 0.006882865447551012,
+          "passed": false,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 2,
+          "tokens": 8,
+          "max_abs_diff": 0.007871165871620178,
+          "mean_abs_diff": 0.0010368607472628355,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 3,
+          "tokens": 8,
+          "max_abs_diff": 0.007871165871620178,
+          "mean_abs_diff": 0.0010368607472628355,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.023221969604492188,
+          "mean_abs_diff": 0.0033721160143613815,
+          "passed": true,
+          "worst_token_index": 4
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 1,
+          "tokens": 8,
+          "max_abs_diff": 0.03615570068359375,
+          "mean_abs_diff": 0.006517106667160988,
+          "passed": true,
+          "worst_token_index": 7
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 2,
+          "tokens": 8,
+          "max_abs_diff": 0.01222372055053711,
+          "mean_abs_diff": 0.0015897469129413366,
+          "passed": true,
+          "worst_token_index": 6
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 3,
+          "tokens": 8,
+          "max_abs_diff": 0.0012452825903892517,
+          "mean_abs_diff": 0.000232954160310328,
+          "passed": true,
+          "worst_token_index": 4
+        }
+      ],
+      "original-regenerated": [
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.003881901502609253,
+          "mean_abs_diff": 0.0005399353103712201,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 1,
+          "tokens": 8,
+          "max_abs_diff": 0.054628849029541016,
+          "mean_abs_diff": 0.006882865447551012,
+          "passed": false,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 2,
+          "tokens": 8,
+          "max_abs_diff": 0.007871165871620178,
+          "mean_abs_diff": 0.0010368607472628355,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+          "draw": 3,
+          "tokens": 8,
+          "max_abs_diff": 0.007871165871620178,
+          "mean_abs_diff": 0.0010368607472628355,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.023221969604492188,
+          "mean_abs_diff": 0.0033721160143613815,
+          "passed": true,
+          "worst_token_index": 4
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 1,
+          "tokens": 8,
+          "max_abs_diff": 0.03615570068359375,
+          "mean_abs_diff": 0.006517106667160988,
+          "passed": true,
+          "worst_token_index": 7
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 2,
+          "tokens": 8,
+          "max_abs_diff": 0.01222372055053711,
+          "mean_abs_diff": 0.0015897469129413366,
+          "passed": true,
+          "worst_token_index": 6
+        },
+        {
+          "question_id": "29edce6e8cdd42f7ab849ab11cc8b7790290f546e11d572001324e6d725cdefe",
+          "draw": 3,
+          "tokens": 8,
+          "max_abs_diff": 0.0012452825903892517,
+          "mean_abs_diff": 0.000232954160310328,
+          "passed": true,
+          "worst_token_index": 4
+        }
+      ],
+      "smoke": [
+        {
+          "question_id": "0eac3f766631f131b6e57c7e264539b67faf5578d42079d1fe3e301b81318ace",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 2.322846557945013e-05,
+          "mean_abs_diff": 4.810228347196244e-06,
+          "passed": true,
+          "worst_token_index": 2
+        },
+        {
+          "question_id": "0a27e35b9f2f18260164105c73ef19569d72d766c79a236cc834ca8801fd9469",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.00024197949096560478,
+          "mean_abs_diff": 7.834387361072004e-05,
+          "passed": true,
+          "worst_token_index": 2
+        },
+        {
+          "question_id": "15228f80e91227d51196261aed2472b93c9fc2473a222df9d5c3e464d480ca0a",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.028912782669067383,
+          "mean_abs_diff": 0.0038178025279194117,
+          "passed": true,
+          "worst_token_index": 5
+        },
+        {
+          "question_id": "2991aee5d442a4953ca36e992eacaf98ec7730b558b0085dd3b75d284d0765f4",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.0031082555651664734,
+          "mean_abs_diff": 0.0003885319456458092,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "1abfdb994ebd9e702da0c8687575eea4e6eb0cbe2e3ee1b7bae7ff6faf290993",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.00027387309819459915,
+          "mean_abs_diff": 3.56665113940835e-05,
+          "passed": true,
+          "worst_token_index": 2
+        },
+        {
+          "question_id": "163d72349f9381c7feed3db677aac8ccf7d3680eca761ec574385ca91120f0ea",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.002079002559185028,
+          "mean_abs_diff": 0.00029845780227333307,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "10600c9dd74b868ab7a03491079bbe40df7ee4ba6f1a8cc3cb17010465ddd322",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.008176535367965698,
+          "mean_abs_diff": 0.0021079147700220346,
+          "passed": true,
+          "worst_token_index": 3
+        },
+        {
+          "question_id": "226e94fdefc59b8ed8d8bd49b2ca7e61c64e1e9184a2a240a0a70c231f8c794d",
+          "draw": 0,
+          "tokens": 8,
+          "max_abs_diff": 0.027610599994659424,
+          "mean_abs_diff": 0.004323812201619148,
+          "passed": true,
+          "worst_token_index": 6
+        }
+      ]
+    }
+  }
+}
