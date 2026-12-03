@@ -6,7 +6,8 @@ TRAIN_SAMPLING = dict(do_sample=True, temperature=1.0, top_p=1.0,
                       top_k=0, repetition_penalty=1.0, no_repeat_ngram_size=0,
                       typical_p=1.0, epsilon_cutoff=0.0, eta_cutoff=0.0)
 EVAL_SAMPLING = dict(do_sample=True, temperature=0.7, top_p=0.8, top_k=20)
-EVAL_SEED_TAG = 'v2-eval-common-20261203'
+EVAL_SEED_TAG = 'rlvr-v2-eval-v1'
+BF16_MEAN_LOGPROB_ATOL = 0.02
 
 
 def chosen_logprobs(scores, ids):
@@ -16,7 +17,7 @@ def chosen_logprobs(scores, ids):
     return F.log_softmax(scores.float(), dim=-1).gather(1, ids[:, None]).squeeze(1)
 
 
-def compare_chosen_logprobs(behavior, teacher, max_tol=0.10, mean_tol=0.02):
+def compare_chosen_logprobs(behavior, teacher, max_tol=0.05, mean_tol=BF16_MEAN_LOGPROB_ATOL):
     if behavior.ndim != 1 or teacher.shape != behavior.shape or not behavior.numel():
         raise ValueError('expected nonempty aligned vectors')
     finite = bool(torch.isfinite(behavior).all() and torch.isfinite(teacher).all())
