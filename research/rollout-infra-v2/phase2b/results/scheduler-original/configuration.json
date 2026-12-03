@@ -1,0 +1,38 @@
+{
+  "mode": "primary",
+  "versions": {
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.2.6",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "torchaudio": "2.8.0",
+    "transformers": "4.57.1",
+    "vllm": "0.11.0"
+  },
+  "plan": {
+    "version": "phase-2b-frozen-scheduler-1",
+    "questions": 128,
+    "warmup_questions": 4,
+    "width": 32,
+    "cap": 256,
+    "context": 1024,
+    "budget": 40000,
+    "repeat_seeds": [
+      20261203,
+      20261204,
+      20261205
+    ],
+    "dtype": "float16",
+    "memory_fraction": 0.75,
+    "speed_ratio_max": 0.8,
+    "yield_relative_tolerance": 0.05,
+    "minimum_mixed_per_arm_repeat": 10,
+    "minimum_budget_fraction": 0.95,
+    "minimum_common_keys_per_pair": 64,
+    "minimum_overlap_token_agreement": 0.95,
+    "minimum_overlap_reward_agreement": 0.99
+  },
+  "workload": "2ea91d418c9389237eb7c87fde4bd22a98e9c469e2ee750945ebff28dc1a6f00"
+}

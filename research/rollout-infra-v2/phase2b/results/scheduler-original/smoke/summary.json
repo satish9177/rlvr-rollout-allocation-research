@@ -1,0 +1,8 @@
+{
+  "pair": {
+    "common_keys": 12,
+    "token_agreement": 1.0,
+    "reward_agreement": 1.0
+  },
+  "exact_pass": true
+}
