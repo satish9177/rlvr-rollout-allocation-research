@@ -1,0 +1,76 @@
+{
+  "status": "failed",
+  "allocations_match": true,
+  "trace_sha256": "1f40a356dc3aaebe2d1ca12d646ba5491254005825012e17523fcfd3593742b4",
+  "records": [
+    {
+      "generated_tokens": 38054,
+      "requests": 151,
+      "mixed_groups": 4,
+      "abandoned": 135,
+      "funded_groups": 4,
+      "unused_tokens": 602,
+      "truncated": 0,
+      "parsed": 151,
+      "correct": 7,
+      "cache_hit_requests": 0,
+      "process_seconds": 11.099409536000167,
+      "policy_seconds": 0.0666515229934248,
+      "mean_inflight": 22.03242638128561,
+      "underfilled_slot_fraction": 0.3114866755848246,
+      "wave_idle_slot_fraction": null,
+      "engine_steps": 1817,
+      "method": "event",
+      "cache": false,
+      "seed": 20261203,
+      "parity_pass": true,
+      "cached_prompt_tokens": 0,
+      "submitted_prompt_tokens": 16466,
+      "uncached_prompt_tokens": 16466,
+      "peak_board_bytes": 63345524736
+    },
+    {
+      "generated_tokens": 38054,
+      "requests": 151,
+      "mixed_groups": 4,
+      "abandoned": 135,
+      "funded_groups": 4,
+      "unused_tokens": 602,
+      "truncated": 0,
+      "parsed": 151,
+      "correct": 7,
+      "cache_hit_requests": 0,
+      "process_seconds": 12.842343577000065,
+      "policy_seconds": 0.03913984499786238,
+      "mean_inflight": 18.571614907393304,
+      "underfilled_slot_fraction": 0.4196370341439592,
+      "wave_idle_slot_fraction": 0.4196370341439592,
+      "engine_steps": 2228,
+      "method": "round",
+      "cache": false,
+      "seed": 20261203,
+      "parity_pass": true,
+      "cached_prompt_tokens": 0,
+      "submitted_prompt_tokens": 16466,
+      "uncached_prompt_tokens": 16466,
+      "peak_board_bytes": 63345524736
+    }
+  ],
+  "paired": [],
+  "engines": [
+    {
+      "cache": false,
+      "seed": 20261203,
+      "probe": [
+        0,
+        0
+      ],
+      "block_size": 16,
+      "gpu_blocks": 31920,
+      "startup_probe_seconds": 49.62822145500013,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "board_bytes": 85899345920
+    }
+  ],
+  "process_with_setup_seconds": 160.18806479900013
+}

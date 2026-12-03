@@ -146,11 +146,29 @@ class NativeBackend:
         return counts
 
 
+class NvmlBoardMemory(BoardMemory):
+    """Use the same board memory counter without spawning nvidia-smi per poll."""
+    def __init__(self):
+        import pynvml
+
+        self.nvml = pynvml
+        pynvml.nvmlInit()
+        self.handle = pynvml.nvmlDeviceGetHandleByIndex(0)
+        name = pynvml.nvmlDeviceGetName(self.handle)
+        self.name = name.decode() if isinstance(name, bytes) else name
+        self.total = int(pynvml.nvmlDeviceGetMemoryInfo(self.handle).total)
+        if 'A100' not in self.name or self.total < 75 * 2**30:
+            raise RuntimeError(f'Required A100 80 GB, found {self.name}')
+
+    def usage(self):
+        return int(self.nvml.nvmlDeviceGetMemoryInfo(self.handle).used)
+
+
 def worker(args, trace):
     from tqdm import tqdm
 
     groups = workload_groups(trace, args.mode)
-    mem = BoardMemory()
+    mem = NvmlBoardMemory() if args.telemetry == 'nvml' else BoardMemory()
     started = monotonic()
     backend = NativeBackend(trace, args.cache)
     probe = backend.check_cache(groups)
@@ -176,10 +194,11 @@ def worker(args, trace):
         print(json.dumps(metrics), flush=True)
 
 
-async def capture(records):
+async def capture(records, telemetry):
     import qualia
 
-    table = qualia.table('v2-cache-trace-20261203', title='Frozen trace replay with and without prefix caching')
+    name = 'v2-cache-trace-nvml-20261203' if telemetry == 'nvml' else 'v2-cache-trace-20261203'
+    table = qualia.table(name, title='Frozen trace replay with and without prefix caching')
     rows = [{k: row[k] for k in ROWS} for row in records]
     ids = [f"{row['method']}/cache{int(row['cache'])}/{row['seed']}" for row in rows]
     print(await table.write(rows, row_ids=ids), flush=True)
@@ -198,7 +217,9 @@ def orchestrate(args, trace, pins, started):
     args.out.mkdir(parents=True, exist_ok=False)
     order = ORDER if args.mode == 'full' else ORDER[:1]
     write_json(args.out / 'configuration.json', dict(mode=args.mode, seconds=args.seconds,
-               trace_sha256=trace['manifest_sha256'], versions=pins, order=order))
+               trace_sha256=trace['manifest_sha256'], versions=pins, order=order,
+               board_memory_telemetry=args.telemetry,
+               telemetry_version=version('nvidia-ml-py') if args.telemetry == 'nvml' else None))
     records, paired, allocation = [], [], []
     previous_block_seconds = None
     status = 'complete'
@@ -212,7 +233,7 @@ def orchestrate(args, trace, pins, started):
                     status = 'insufficient_time'
                     break
                 cmd = [sys.executable, '-B', __file__, args.mode, '--out', str(args.out), '--seed', str(seed),
-                       '--cache' if cache else '--no-cache', '--methods', *methods]
+                       '--cache' if cache else '--no-cache', '--methods', *methods, '--telemetry', args.telemetry]
                 subprocess_run(cmd, timeout=remaining, check=True)
                 previous_block_seconds = monotonic() - tick
                 label = f'{seed}-cache{int(cache)}'
@@ -233,7 +254,7 @@ def orchestrate(args, trace, pins, started):
                    trace_sha256=trace['manifest_sha256'], records=saved, paired=paired,
                    engines=allocation, process_with_setup_seconds=monotonic() - started))
         if args.capture and saved:
-            asyncio.run(capture(saved))
+            asyncio.run(capture(saved, args.telemetry))
 
 
 def main():
@@ -243,6 +264,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--seconds', type=int, default=1200)
     parser.add_argument('--capture', action='store_true')
+    parser.add_argument('--telemetry', choices=('smi', 'nvml'), default='smi')
     parser.add_argument('--seed', type=int)
     parser.add_argument('--cache', action=argparse.BooleanOptionalAction)
     parser.add_argument('--methods', choices=('round', 'event'), nargs=2)

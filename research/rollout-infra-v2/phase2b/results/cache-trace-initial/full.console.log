@@ -1,0 +1,590 @@
+INFO 12-03 13:21:46 [__init__.py:216] Automatically detected platform cuda.
+INFO 12-03 13:21:50 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary] to model_path [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary]
+INFO 12-03 13:21:50 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary] to model_path [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary]
+INFO 12-03 13:21:50 [utils.py:233] non-default args: {'skip_tokenizer_init': True, 'load_format': 'safetensors', 'dtype': 'float16', 'max_model_len': 1024, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.75, 'max_num_batched_tokens': 32768, 'max_num_seqs': 32, 'disable_log_stats': True, 'enable_chunked_prefill': False, 'generation_config': 'vllm', 'model': '/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary'}
+WARNING 12-03 13:21:50 [model.py:371] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 12-03 13:21:50 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+WARNING 12-03 13:21:50 [model.py:1733] Casting torch.bfloat16 to torch.float16.
+INFO 12-03 13:21:50 [model.py:1510] Using max model len 1024
+`torch_dtype` is deprecated! Use `dtype` instead!
+INFO 12-03 13:21:51 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=32768.
+INFO 12-03 13:21:51 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary', speculative_config=None, tokenizer='/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary', skip_tokenizer_init=True, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=safetensors, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":64,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-03 13:21:54 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+WARNING 12-03 13:21:55 [topk_topp_sampler.py:66] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 12-03 13:21:55 [gpu_model_runner.py:2602] Starting to load model /jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary...
+INFO 12-03 13:21:55 [gpu_model_runner.py:2634] Loading model from scratch...
+INFO 12-03 13:21:55 [cuda.py:366] Using Flash Attention backend on V1 engine.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:02<00:02,  2.48s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:02<00:00,  1.27s/it]
+
+INFO 12-03 13:21:58 [default_loader.py:267] Loading weights took 2.61 seconds
+INFO 12-03 13:21:59 [gpu_model_runner.py:2653] Model loading took 3.2152 GiB and 2.975762 seconds
+INFO 12-03 13:22:12 [backends.py:548] Using cache directory: /home/user/.cache/vllm/torch_compile_cache/51a92c5751/rank_0_0/backbone for vLLM's torch.compile
+INFO 12-03 13:22:12 [backends.py:559] Dynamo bytecode transform time: 13.14 s
+INFO 12-03 13:22:20 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 6.725 s
+INFO 12-03 13:22:21 [monitor.py:34] torch.compile takes 13.14 s in total
+INFO 12-03 13:22:22 [gpu_worker.py:298] Available KV cache memory: 54.55 GiB
+INFO 12-03 13:22:23 [kv_cache_utils.py:1087] GPU KV cache size: 510,720 tokens
+INFO 12-03 13:22:23 [kv_cache_utils.py:1091] Maximum concurrency for 1,024 tokens per request: 498.75x
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/11 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   9%|▉         | 1/11 [00:00<00:01,  5.16it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 2/11 [00:00<00:01,  5.84it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  27%|██▋       | 3/11 [00:00<00:01,  6.11it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  36%|███▋      | 4/11 [00:00<00:01,  6.31it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 5/11 [00:00<00:00,  6.42it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  55%|█████▍    | 6/11 [00:00<00:00,  6.53it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  64%|██████▎   | 7/11 [00:01<00:00,  6.45it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  73%|███████▎  | 8/11 [00:01<00:00,  6.06it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 9/11 [00:01<00:00,  6.19it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  91%|█████████ | 10/11 [00:01<00:00,  6.26it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 11/11 [00:01<00:00,  5.65it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 11/11 [00:01<00:00,  6.03it/s]
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  14%|█▍        | 1/7 [00:00<00:00,  6.56it/s]Capturing CUDA graphs (decode, FULL):  29%|██▊       | 2/7 [00:00<00:00,  7.11it/s]Capturing CUDA graphs (decode, FULL):  43%|████▎     | 3/7 [00:00<00:00,  7.12it/s]Capturing CUDA graphs (decode, FULL):  57%|█████▋    | 4/7 [00:00<00:00,  7.29it/s]Capturing CUDA graphs (decode, FULL):  71%|███████▏  | 5/7 [00:00<00:00,  7.27it/s]Capturing CUDA graphs (decode, FULL):  86%|████████▌ | 6/7 [00:00<00:00,  7.32it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 7/7 [00:00<00:00,  7.40it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 7/7 [00:00<00:00,  7.27it/s]
+INFO 12-03 13:22:26 [gpu_model_runner.py:3480] Graph capturing finished in 4 secs, took 0.13 GiB
+INFO 12-03 13:22:26 [core.py:210] init engine (profile, create kv cache, warmup model) took 27.67 seconds
+INFO 12-03 13:22:26 [llm.py:306] Supported_tasks: ('generate',)
+WARNING 12-03 13:22:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+round/20261203-cache0:   0%|          | 0/38054 [00:00<?, ?tok/s]WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+round/20261203-cache0:  22%|██▏       | 8192/38054 [00:03<00:10, 2728.42tok/s]WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+round/20261203-cache0:  54%|█████▎    | 20444/38054 [00:06<00:04, 3524.90tok/s]WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+round/20261203-cache0:  86%|████████▌ | 32672/38054 [00:09<00:01, 3773.58tok/s]WARNING 12-03 13:22:39 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:40 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:40 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:41 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+round/20261203-cache0: 100%|██████████| 38054/38054 [00:12<00:00, 2942.52tok/s]
+{"generated_tokens": 38054, "requests": 151, "mixed_groups": 4, "abandoned": 135, "funded_groups": 4, "unused_tokens": 602, "truncated": 0, "parsed": 151, "correct": 7, "cache_hit_requests": 0, "process_seconds": 12.842343577000065, "policy_seconds": 0.03913984499786238, "mean_inflight": 18.571614907393304, "underfilled_slot_fraction": 0.4196370341439592, "wave_idle_slot_fraction": 0.4196370341439592, "engine_steps": 2228, "method": "round", "cache": false, "seed": 20261203, "parity_pass": true, "cached_prompt_tokens": 0, "submitted_prompt_tokens": 16466, "uncached_prompt_tokens": 16466, "peak_board_bytes": 63345524736}
+event/20261203-cache0:   0%|          | 0/38054 [00:00<?, ?tok/s]WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+event/20261203-cache0:  22%|██▏       | 8192/38054 [00:03<00:10, 2729.99tok/s]WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:47 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+event/20261203-cache0:  54%|█████▎    | 20444/38054 [00:06<00:04, 3526.12tok/s]WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:50 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:52 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:52 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+event/20261203-cache0:  87%|████████▋ | 32928/38054 [00:09<00:01, 3813.29tok/s]WARNING 12-03 13:22:52 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:22:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+event/20261203-cache0: 100%|██████████| 38054/38054 [00:11<00:00, 3402.27tok/s]
+{"generated_tokens": 38054, "requests": 151, "mixed_groups": 4, "abandoned": 135, "funded_groups": 4, "unused_tokens": 602, "truncated": 0, "parsed": 151, "correct": 7, "cache_hit_requests": 0, "process_seconds": 11.099409536000167, "policy_seconds": 0.0666515229934248, "mean_inflight": 22.03242638128561, "underfilled_slot_fraction": 0.3114866755848246, "wave_idle_slot_fraction": null, "engine_steps": 1817, "method": "event", "cache": false, "seed": 20261203, "parity_pass": true, "cached_prompt_tokens": 0, "submitted_prompt_tokens": 16466, "uncached_prompt_tokens": 16466, "peak_board_bytes": 63345524736}
+[rank0]:[W1203 13:22:55.564215939 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+INFO 12-03 13:23:05 [__init__.py:216] Automatically detected platform cuda.
+INFO 12-03 13:23:09 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary] to model_path [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary]
+INFO 12-03 13:23:09 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary] to model_path [/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary]
+INFO 12-03 13:23:09 [utils.py:233] non-default args: {'skip_tokenizer_init': True, 'load_format': 'safetensors', 'dtype': 'float16', 'max_model_len': 1024, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.75, 'max_num_batched_tokens': 32768, 'max_num_seqs': 32, 'disable_log_stats': True, 'enable_chunked_prefill': False, 'generation_config': 'vllm', 'model': '/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary'}
+WARNING 12-03 13:23:09 [model.py:371] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 12-03 13:23:09 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+WARNING 12-03 13:23:09 [model.py:1733] Casting torch.bfloat16 to torch.float16.
+INFO 12-03 13:23:09 [model.py:1510] Using max model len 1024
+`torch_dtype` is deprecated! Use `dtype` instead!
+INFO 12-03 13:23:09 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=32768.
+INFO 12-03 13:23:09 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary', speculative_config=None, tokenizer='/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary', skip_tokenizer_init=True, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=safetensors, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":64,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-03 13:23:13 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+WARNING 12-03 13:23:14 [topk_topp_sampler.py:66] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 12-03 13:23:14 [gpu_model_runner.py:2602] Starting to load model /jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/qualia-phase2a/inputs/primary...
+INFO 12-03 13:23:14 [gpu_model_runner.py:2634] Loading model from scratch...
+INFO 12-03 13:23:14 [cuda.py:366] Using Flash Attention backend on V1 engine.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:02<00:02,  2.31s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:02<00:00,  1.20s/it]
+
+INFO 12-03 13:23:17 [default_loader.py:267] Loading weights took 2.46 seconds
+INFO 12-03 13:23:17 [gpu_model_runner.py:2653] Model loading took 3.2152 GiB and 2.849364 seconds
+INFO 12-03 13:23:31 [backends.py:548] Using cache directory: /home/user/.cache/vllm/torch_compile_cache/51a92c5751/rank_0_0/backbone for vLLM's torch.compile
+INFO 12-03 13:23:31 [backends.py:559] Dynamo bytecode transform time: 13.19 s
+INFO 12-03 13:23:38 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 6.627 s
+INFO 12-03 13:23:39 [monitor.py:34] torch.compile takes 13.19 s in total
+INFO 12-03 13:23:41 [gpu_worker.py:298] Available KV cache memory: 54.55 GiB
+INFO 12-03 13:23:41 [kv_cache_utils.py:1087] GPU KV cache size: 510,720 tokens
+INFO 12-03 13:23:41 [kv_cache_utils.py:1091] Maximum concurrency for 1,024 tokens per request: 498.75x
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/11 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   9%|▉         | 1/11 [00:00<00:01,  5.48it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 2/11 [00:00<00:01,  6.15it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  27%|██▋       | 3/11 [00:00<00:01,  6.44it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  36%|███▋      | 4/11 [00:00<00:01,  6.54it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 5/11 [00:00<00:00,  6.61it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  55%|█████▍    | 6/11 [00:00<00:00,  6.76it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  64%|██████▎   | 7/11 [00:01<00:00,  6.71it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  73%|███████▎  | 8/11 [00:01<00:00,  6.26it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 9/11 [00:01<00:00,  6.39it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  91%|█████████ | 10/11 [00:01<00:00,  6.53it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 11/11 [00:01<00:00,  5.82it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 11/11 [00:01<00:00,  6.25it/s]
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  14%|█▍        | 1/7 [00:00<00:00,  6.56it/s]Capturing CUDA graphs (decode, FULL):  29%|██▊       | 2/7 [00:00<00:00,  7.12it/s]Capturing CUDA graphs (decode, FULL):  43%|████▎     | 3/7 [00:00<00:00,  7.33it/s]Capturing CUDA graphs (decode, FULL):  57%|█████▋    | 4/7 [00:00<00:00,  7.40it/s]Capturing CUDA graphs (decode, FULL):  71%|███████▏  | 5/7 [00:00<00:00,  7.48it/s]Capturing CUDA graphs (decode, FULL):  86%|████████▌ | 6/7 [00:00<00:00,  7.51it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 7/7 [00:00<00:00,  7.60it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 7/7 [00:00<00:00,  7.44it/s]
+INFO 12-03 13:23:45 [gpu_model_runner.py:3480] Graph capturing finished in 3 secs, took 0.13 GiB
+INFO 12-03 13:23:45 [core.py:210] init engine (profile, create kv cache, warmup model) took 27.28 seconds
+INFO 12-03 13:23:45 [llm.py:306] Supported_tasks: ('generate',)
+INFO 12-03 13:23:45 [block_pool.py:378] Successfully reset prefix cache
+WARNING 12-03 13:23:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 12-03 13:23:47 [block_pool.py:378] Successfully reset prefix cache
+INFO 12-03 13:23:48 [block_pool.py:378] Successfully reset prefix cache
+event/20261203-cache1:   0%|          | 0/38054 [00:00<?, ?tok/s]WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+event/20261203-cache1:  22%|██▏       | 8192/38054 [00:03<00:10, 2729.24tok/s]WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:52 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:52 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+event/20261203-cache1:  54%|█████▎    | 20444/38054 [00:06<00:04, 3523.26tok/s]WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:55 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:23:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+event/20261203-cache1:  87%|████████▋ | 32928/38054 [00:11<00:01, 2648.76tok/s]WARNING 12-03 13:24:00 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-03 13:24:01 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+event/20261203-cache1: 100%|██████████| 38054/38054 [00:14<00:00, 2677.48tok/s]
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/cache_trace/benchmark_trace.py", line 264, in <module>
+[rank0]:     main()
+[rank0]:   File "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/cache_trace/benchmark_trace.py", line 260, in main
+[rank0]:     worker(args, trace)
+[rank0]:   File "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/cache_trace/benchmark_trace.py", line 165, in worker
+[rank0]:     with tqdm(total=tokens, desc=f'{method}/{label}', mininterval=3, unit='tok') as bar, mem:
+[rank0]:   File "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/scheduler/benchmark.py", line 118, in __exit__
+[rank0]:     raise self.error
+[rank0]:   File "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/scheduler/benchmark.py", line 105, in sample
+[rank0]:     self.peak = max(self.peak, self.usage())
+[rank0]:                                ^^^^^^^^^^^^
+[rank0]:   File "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/scheduler/benchmark.py", line 95, in usage
+[rank0]:     return int(self.query('memory.used')) * 2**20
+[rank0]:                ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/scheduler/benchmark.py", line 91, in query
+[rank0]:     return check_output(['nvidia-smi', '-i', '0', f'--query-gpu={fields}',
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/user/.local/share/v2-python/cpython-3.11.17-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 466, in check_output
+[rank0]:     return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/user/.local/share/v2-python/cpython-3.11.17-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 550, in run
+[rank0]:     stdout, stderr = process.communicate(input, timeout=timeout)
+[rank0]:                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/user/.local/share/v2-python/cpython-3.11.17-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 1209, in communicate
+[rank0]:     stdout, stderr = self._communicate(input, endtime, timeout)
+[rank0]:                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/user/.local/share/v2-python/cpython-3.11.17-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 2116, in _communicate
+[rank0]:     self._check_timeout(endtime, orig_timeout, stdout, stderr)
+[rank0]:   File "/home/user/.local/share/v2-python/cpython-3.11.17-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 1253, in _check_timeout
+[rank0]:     raise TimeoutExpired(
+[rank0]: subprocess.TimeoutExpired: Command '['nvidia-smi', '-i', '0', '--query-gpu=memory.used', '--format=csv,noheader,nounits']' timed out after 5 seconds
+[rank0]:[W1203 13:24:03.170092919 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+{'table_id': 'C-f09ecefae1ee', 'claim_id': 'C-f09ecefae1ee', 'batch_id': 'b6be17a5-bea0-4196-abbd-5b01bab7b572', 'revision': 1, 'row_count': 2, 'appended_rows': 2, 'row_ids': ['event/cache0/20261203', 'round/cache0/20261203'], 'deduplicated': False, 'writer_id': None, 'batch_no': None, 'flush_interval_seconds': 10.0}
+Traceback (most recent call last):
+  File "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/cache_trace/benchmark_trace.py", line 264, in <module>
+    main()
+  File "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/cache_trace/benchmark_trace.py", line 258, in main
+    orchestrate(args, trace, actual, started)
+  File "/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/cache_trace/benchmark_trace.py", line 216, in orchestrate
+    subprocess_run(cmd, timeout=remaining, check=True)
+  File "/home/user/.local/share/v2-python/cpython-3.11.17-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/user/v2-frozen-runtime/bin/python', '-B', '/jfs/workspaces/workspace-68e4bee6-4733-453a-81ba-aaf7fff7bedd/phase2a-repo/research/rollout-infra-v2/phase2b/cache_trace/benchmark_trace.py', 'full', '--out', 'qualia-phase2a/results/cache-trace-full', '--seed', '20261203', '--cache', '--methods', 'event', 'round']' returned non-zero exit status 1.

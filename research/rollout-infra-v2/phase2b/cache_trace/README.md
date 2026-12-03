@@ -42,3 +42,7 @@ bash "$C/run_trace_gpu.sh" full 1140 qualia-phase2a/results/cache-trace-full --c
 ```
 
 These are maximum example allocations, not observed costs. Budget target is under $2 including setup and idle; the hard study ceiling is $5. At $2.87/h, 1,500 active seconds plus up to 30 s timeout grace and 900 s idle would cost about $1.94, before any other charged time. Subtract previous allocation, setup outside the launcher, intervening idle, and any actual node-rate difference before choosing deadlines. Start the invocations consecutively only if smoke succeeds and time remains; otherwise report the stop and avoid billable idle. No new GPU is part of CPU preparation.
+
+### Labeled infrastructure retry
+
+The first full run stopped when an ancillary `nvidia-smi` memory poll timed out. Its partial cache-off cells remain unchanged. For one retry only, use `--telemetry nvml` with the CPU-staged `nvidia-ml-py==13.580.82` wheel (SHA-256 `4361db337b0c551e2d101936dae2e9a60f957af26818e8c0c3a1f32b8db8d0a7`). NVML reads the same board memory counter in process, with the existing polling cadence and A100 identity check. No scheduling, trace, timing-boundary, cache, quality, or pairing rule changes. Run a fresh smoke and all paired cells in new output directories without pooling the failed attempt's rows. Publish the retry only to `v2-cache-trace-nvml-20261203`. If native telemetry or another gate fails, preserve the partial evidence without a further retry.

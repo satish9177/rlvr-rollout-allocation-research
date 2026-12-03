@@ -1,0 +1,13 @@
+{
+  "cache": true,
+  "seed": 20261203,
+  "probe": [
+    0,
+    80
+  ],
+  "block_size": 16,
+  "gpu_blocks": 31920,
+  "startup_probe_seconds": 49.39190076600016,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "board_bytes": 85899345920
+}

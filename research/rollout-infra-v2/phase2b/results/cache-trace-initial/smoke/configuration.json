@@ -1,0 +1,37 @@
+{
+  "mode": "smoke",
+  "seconds": 360,
+  "trace_sha256": "1f40a356dc3aaebe2d1ca12d646ba5491254005825012e17523fcfd3593742b4",
+  "versions": {
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.2.6",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "torchaudio": "2.8.0",
+    "transformers": "4.57.1",
+    "vllm": "0.11.0"
+  },
+  "order": [
+    [
+      20261203,
+      [
+        [
+          false,
+          [
+            "round",
+            "event"
+          ]
+        ],
+        [
+          true,
+          [
+            "event",
+            "round"
+          ]
+        ]
+      ]
+    ]
+  ]
+}
