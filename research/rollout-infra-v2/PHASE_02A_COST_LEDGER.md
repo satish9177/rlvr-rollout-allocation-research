@@ -35,7 +35,7 @@ Active job time is 1.27 GPU-hours, about $3.64.
 
 ## Provisioned time (the likely billed basis)
 
-Four A100 hosts were running from about 11:19 UTC. A machine is billed while running, including environment builds and the 15-minute idle timeout after the last work. Approximate provisioned windows: the HF lane host to about 12:30 (1.2 h), the numerics host to about 12:19 (1.0 h), the vLLM-lane host to about 11:48 (0.5 h), and the SGLang-lane host, which never ran a benchmark, to about 11:55 (0.6 h). That is about 3.3 GPU-hours, roughly **$9.5 as a planning upper bound** for Phase 2A, below the $25 cap. Setup and idle time were therefore about two thirds of the provisioned cost.
+Four A100 hosts were running from about 11:19 UTC. A machine is billed while running, including environment builds and the 15-minute idle timeout after the last work. Approximate provisioned windows: the HF lane host to about 12:30 (1.2 h), the numerics host to about 12:19 (1.0 h), the vLLM-lane host to about 11:48 (0.5 h), and the SGLang-lane host, which never ran a benchmark, to about 11:55 (0.6 h). That is about 3.3 GPU-hours, roughly **$9.5 as an approximate planning figure** for Phase 2A (the idle-timeout and start times are estimates, so it is not a verified upper bound), below the $25 cap. Setup and idle time were therefore about two thirds of the provisioned cost.
 
 ## Spend from earlier work (not part of this ledger)
 

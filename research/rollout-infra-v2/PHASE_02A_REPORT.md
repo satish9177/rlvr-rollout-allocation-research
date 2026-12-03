@@ -45,7 +45,7 @@ Completion tokens per second, median of three trials. Speedup is the median of t
 
 Table: Offline throughput on one A100, Qwen3-1.7B. HF is Hugging Face Transformers. vLLM wins all three trials in every profile and precision. [live] [[claim:C-9df20f0545e6]]
 
-The frozen performance triage rule asks for at least 1.20x at `fixed-128` with 8 and 32 requests per wave, at least two of three trial wins each, and sampled board memory at or below 90 percent of capacity. vLLM meets it in BF16 and FP16. The speed gap is largest where a wave is small (Hugging Face cost is dominated by per-step Python and kernel launch overhead at one request) and narrows at 32 requests per wave. vLLM's per-wave latency is about 0.9 s for 128 tokens at 32 requests versus about 7.1 s for Hugging Face. The speed advantage is not specific to sampled generation: sampled profiles show the same ratios as fixed profiles. These ratios compare one tuned engine with the Transformers `generate` path and say nothing about a re-engineered Transformers loop.
+The frozen performance triage rule asks for at least 1.20x at `fixed-128` with 8 and 32 requests per wave, at least two of three trial wins each, and sampled board memory at or below 90 percent of capacity. vLLM meets it in BF16 and FP16. The paired speedup is largest at 8 requests per wave (9.3x to 9.7x) and smaller at 1 request (7.2x to 7.3x) and 32 requests (7.3x to 7.8x). We did not measure why. In BF16 `fixed-128` at 32 requests per wave, the single wave took about 0.93 s at p95 on vLLM and about 7.06 s on Hugging Face. The speed advantage is not specific to sampled generation: sampled profiles show the same ratios as fixed profiles. These ratios compare one tuned engine with the Transformers `generate` path and say nothing about a re-engineered Transformers loop.
 
 ## Numerical agreement
 
@@ -89,7 +89,7 @@ An independent CPU recomputation reproduced all 16 BF16 trajectory scores. [[cla
 - Host CPU identity is "unknown" in the hardware records for all lanes; GPU, driver, and kernel keys matched where recorded.
 - The score audit is small (8 trajectories, 8 tokens). It supports the BF16 conclusion more strongly than the FP16 one.
 - All results are single frozen-model, single-hardware measurements of offline waves. They do not show a learning benefit and say nothing about weight-update synchronization.
-- Credit balances, expiry and consumption order could not be verified. See [[file:research/rollout-infra-v2/PHASE_02A_COST_LEDGER.md]]. Estimated Phase 2A spend is about $3.6 of active job time and at most about $9.5 of provisioned GPU time, below the $25 cap.
+- Credit balances, expiry and consumption order could not be verified. See [[file:research/rollout-infra-v2/PHASE_02A_COST_LEDGER.md]]. Estimated Phase 2A spend is about $3.6 of active job time and roughly $9.5 of provisioned GPU time (an approximation from recorded windows, not a verified bound), below the $25 cap.
 
 ## Artifacts
 
