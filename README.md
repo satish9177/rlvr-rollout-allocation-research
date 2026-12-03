@@ -22,4 +22,4 @@ Empirical investigation of cost-aware versus cost-blind adaptive rollout allocat
 - `research/sara-grpo-training/` — separate live GRPO LoRA training study (protocol, untouched 500-train/100-eval MATH Level 3–5 split, trainer, mechanical verification, Seed 0 runs/logs/figures, and final report)
 - `research/figures/` — exported SVG figures
 
-> Note: Cached model weights (`research/models/`), large LoRA checkpoint weight tensors (`research/sara-grpo-training/runs/*/ckpt_*/adapter_model.safetensors`, kept locally in the workspace), temporary logs (`.bg-logs/`), and local reproduction scratch directories (`research/reproduction/`) are excluded via `.gitignore`.
+> Note: Cached base model weights (`research/models/`), temporary logs (`.bg-logs/`), and local reproduction scratch directories (`research/reproduction/`) are excluded via `.gitignore`. All six Seed 0 LoRA checkpoints (`ckpt_mid` and `ckpt_final` for `fixed_grpo`, `dapo_ds_grpo`, and `sara_n23_grpo`) are tracked under `research/sara-grpo-training/runs/`.
