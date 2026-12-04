@@ -1,0 +1,15 @@
+# Phase 3 cache-trace operations protocol v1
+
+This execution revision retains the [Phase 2B frozen trace protocol](../phase2b/cache_trace/README.md), including its archived workload and labels, parity rules, per-block engine lifecycle and three interleaved repeats. It changes startup admission, operational receipts and memory sampling. Inference settings remain Qwen3-1.7B FP16, vLLM 0.11.0 V1, one full A100 80 GB, context 1,024, 32 slots, greedy forced lengths and a cold reset for each timed cache-on trial. The controller validates the checked-in canonical trace digest. The original reconstruction can still be rerun when its external archives are available.
+
+## Admission and timing
+
+- Smoke requires two fresh engines and four cells, with an isolated cold-to-hot probe for both cache settings. Full execution requires a passing smoke on the same GPU and runtime. It creates six fresh engines in the original interleaved order. The estimate allocates 200 seconds per worker for startup and probes, 12 seconds per smoke block or 32 seconds per full block for both steady-state trials, five seconds for subprocess teardown and writes, 45 seconds for controller preflight and 15 seconds for finalization. A full plan raises the startup estimate to at least 1.3 times the slowest smoke worker startup and probe. The controller rechecks that the remaining blocks fit before each launch and raises the future reserve if an observed block startup exceeds it.
+- Time each cell from admission through drain with the frozen scheduler and replay checks. Record worker startup, probe, reset, controller preflight, subprocess wall time and process wall time outside that timed cell. Read the assigned board through NVML at trial boundaries and once per second during a cell. Report the sampled board peak and sample count. Keep earlier telemetry variants as historical diagnostics.
+- Charge all provisioned time, including staging performed on a GPU host, startup, probes, timed replay, shutdown allowance, unfinished work and idle. The process estimate is a component of that bill, and observed setup plus steady-state timings alone omit time spent in failed or interrupted work.
+
+## Acceptance and scope
+
+Smoke passes only with four parity-passing cells, both exact cold-to-hot probes, and matched KV block size and count. Full results require all 12 parity-passing cells, exact archived request keys, prompts, lengths, decisions and labels, valid native cache counters, successful cold resets, and matched KV block size and count across all six engines. Pair the three repeats only after all gates pass. Report per-cell hits, cached and submitted tokens, sampled memory and timing plus within-repeat ratios and their median and range. Cached tokens are a prefill-work proxy. Output token hashes are diagnostics under the original trace protocol.
+
+An incomplete or failed execution keeps raw artifacts and contains no full comparison ratios. Smoke alone cannot qualify a cache effect. This trace diagnostic carries no claim about sampled continuation parity, reward or live training.

@@ -62,7 +62,7 @@ def run_trace(groups, trace, method, backend, on_progress=lambda _: None):
 
 
 class NativeBackend:
-    def __init__(self, trace, cache):
+    def __init__(self, trace, cache, *, model=MODEL):
         os.environ['VLLM_USE_V1'] = '1'
         os.environ['VLLM_ENABLE_V1_MULTIPROCESSING'] = '0'
         from vllm import LLM, SamplingParams
@@ -70,7 +70,7 @@ class NativeBackend:
 
         self.cache = cache
         self.params, self.kind = SamplingParams, RequestOutputKind.FINAL_ONLY
-        self.llm = LLM(model=str(MODEL), dtype=trace['dtype'], tensor_parallel_size=1,
+        self.llm = LLM(model=str(model), dtype=trace['dtype'], tensor_parallel_size=1,
                        trust_remote_code=False, load_format='safetensors', skip_tokenizer_init=True,
                        generation_config='vllm', max_model_len=trace['context'], max_num_seqs=trace['width'],
                        max_num_batched_tokens=32768, gpu_memory_utilization=trace['memory_fraction'],

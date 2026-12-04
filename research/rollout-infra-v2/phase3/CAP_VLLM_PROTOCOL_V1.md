@@ -1,0 +1,16 @@
+# Phase 3 batched vLLM cap calibration protocol v1
+
+This protocol measures the effect of truncating frozen-policy continuations on a six-question development workload. It reuses the budget-amended Hugging Face prompt set and verifier. The backend, per-request seed namespace and batch geometry are newly frozen. The interrupted Hugging Face banks stay separate and provide runtime evidence only.
+
+## Frozen conditions
+
+- Use Qwen3-1.7B revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e` on one A100 80 GB. Use vLLM 0.11.0 V1 with BF16 weights, one GPU, no prefix cache, and no online updates. Temperature is 0.7, top-p is 0.8, top-k is 20 and min-p is zero. Use the original non-thinking chat template and answer instruction. The staged token packet digest is `41c5d8a0afd8566d65f62949e8fdff7a23c31782c20890264ecd02a6737efa86`.
+- The longest rendered prompt is 130 tokens. Set the engine limit to 2,178 so every request can decode up to 2,048 tokens. Use three sequential batches of eight in manifest order, with four separately seeded draws per question. Use the first four bytes of SHA-256 of `phase3-cap-vllm-v1:prompt_id:sample_index` as a big-endian seed. The disjoint eight-token smoke uses `smoke` as its sample index and is repeated once per process start.
+- Submit one natural-EOS, maximum-cap draw per request. Capture the raw emitted IDs including EOS and both native completion reasons. At each cap of 256, 512, 1,024 and 2,048, decode the exact saved prefix with special tokens skipped. Count EOS exactly on the boundary as natural termination, including when the engine reports a length stop at the maximum. Use the checked-in exact numeric verifier. Record parsing, correctness, tokens, prefix hash, right-censoring and per-question mixed-reward counts.
+- Stop on a timeout or contract failure. A committed batch is immutable. Resume only with the same snapshot, packet, source, runtime packages, environment and GPU identity. Replay an uncommitted batch in its entirety in the original order, and charge any discarded GPU work and fresh startup. A request seed controls RNG. It does not establish bitwise replay equivalence across prior attempts or other backends.
+
+## Acceptance and scope
+
+The bank must contain exactly 24 distinct planned requests in the three expected batches. Every row must match the frozen prompt and seed with valid IDs and terminal semantics. Publish a descriptive comparison only after the CPU verifier produces all 96 paired cap-by-response rows. Keep every response and report sample counts at each cap, parsed and correct counts, total emitted tokens, truncations, any-correct groups and mixed groups. Report the six-question and two-per-level denominators and repeated draws on the same questions. There is no cap-selection threshold or throughput superiority gate in this exploratory protocol.
+
+Report engine startup, smoke, each batch's generation time and process elapsed time. GPU generation is a separate measurement from later CPU scoring. Compare caps within this bank. A cross-backend accuracy or speed comparison would require a completed, separately specified matched experiment. BF16 here is a frozen inference workload and carries the existing live-training NO-GO.

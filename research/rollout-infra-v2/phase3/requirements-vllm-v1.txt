@@ -1,0 +1,8 @@
+# Linux x86-64, Python 3.11. Use the CUDA 12.8 PyTorch wheel index alongside PyPI.
+-r ../phase2a/requirements/common.txt
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+torchaudio==2.8.0+cu128
+transformers==4.57.1
+vllm==0.11.0
+nvidia-ml-py==13.580.82
