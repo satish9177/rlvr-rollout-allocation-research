@@ -3,6 +3,7 @@
 # Usage: bash jobs.sh JOB RUN_ROOT MODEL [WORKLOAD b|c] [SEED]
 #   infra                      rank-8 Q/V LoRA infrastructure qualification at cap 64   -> a-infra
 #   confirm W                  fresh development confirmation of workload W             -> W-confirm
+#   qualify W                  v0 and synthetic qualification at W's admitted cap       -> W-qualify
 #   pilot W                    seed-84121 eight-update feasibility pilot and gate        -> train-84121
 #   seed W S                   seed S to 24 qualified updates (84121 resumes the pilot)  -> train-S
 #   evaluate W                 frozen control and qualified endpoints, held-out          -> evaluate-W
@@ -15,6 +16,7 @@ export CUDA_VISIBLE_DEVICES=0 CUDA_DEVICE_ORDER=PCI_BUS_ID OMP_NUM_THREADS=2 MKL
 case $w in
     b) workload=(--workload "$here/workload_b_verifier_v2.json") ;;
     c) workload=(--workload "$here/workload_c_easy_v1.json") ;;
+    d) workload=(--workload "$here/../phase5d/workload_c_v2.json") ;;
     '') workload=() ;;
     *) echo "Unknown workload $w" >&2; exit 2 ;;
 esac
@@ -44,6 +46,10 @@ case $job in
     confirm)
         s=$root/$w-confirm
         run "$s" confirm 3600 confirm "${workload[@]}" --model "$model" --out "$s/calibration" ;;
+    qualify)
+        s=$root/$w-qualify
+        run "$s" qualify-v0 1800 qualify --kind v0 "${workload[@]}" "${cal[@]}" --model "$model"             --out "$s/qualify-v0" || exit $?
+        run "$s" qualify-synthetic 1800 qualify --kind synthetic "${workload[@]}" "${cal[@]}" --model "$model"             --out "$s/qualify-synthetic" ;;
     pilot)
         s=$root/train-84121
         run "$s" pilot 5400 train --seed 84121 --max-updates 8 --max-groups 32 "${workload[@]}" "${cal[@]}" \

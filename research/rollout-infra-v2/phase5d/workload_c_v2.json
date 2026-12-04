@@ -1,0 +1,27 @@
+{
+  "version": "hf-arithmetic-easy-v2-verifier",
+  "job": "Phase 5D",
+  "status": "Frozen before any generation. Verifier V2 frozen at phase5c/arithmetic_v2.py; no verifier or prompt change after this confirmation.",
+  "bank": "phase5d/bank_c_v2.json",
+  "bank_sha256": "1a95339cef916c962a30d62a5b24bc757afbb14847f2b0001f7c27dace315b4b",
+  "verifier": "arithmetic_v2",
+  "verifier_source": {
+    "file": "phase5c/arithmetic_v2.py",
+    "sha256": "995ad55ff409a73411b2200a0730480038bdf7e0ef94dfe5d65f02efe0cbdbf2",
+    "tests": "phase5c/test_arithmetic_v2.py"
+  },
+  "prompt_rule": "user content = question + suffix, exactly as the Phase 4D answer-only runner concatenated them",
+  "suffix": " Reply with one short line in this format: Answer: <number>. An exact fraction is allowed. Do not include any explanation.",
+  "suffix_source": {
+    "file": "phase4d/learning_manifest_answer_v2.json",
+    "field": "prompt_suffix",
+    "sha256": "8fdaa31563cb67264ff657aa483f35580b782c2af7dd0f73fa27679f79eb900b"
+  },
+  "caps": [
+    32,
+    48,
+    64
+  ],
+  "admission": ">= 8/32 informative groups, >= 96/128 parseable, <= 32/128 cap stops; shortest passing cap; unchanged",
+  "unchanged": "adapter placement, optimizer, numerical gates, budgets, pilot and stop rules of HF_FP32_BASELINE_PROTOCOL_V1"
+}

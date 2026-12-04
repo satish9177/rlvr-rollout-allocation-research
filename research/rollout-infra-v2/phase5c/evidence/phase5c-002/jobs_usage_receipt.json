@@ -1,0 +1,72 @@
+{
+  "queried_utc": "2026-12-04T17:50:27.704582+00:00",
+  "jobs_usage": {
+    "usage": {
+      "totalMinutes": 12,
+      "jobDetails": [
+        {
+          "jobId": "6b12f695dccc34da944e636e",
+          "hardwareFlavor": "a100-large",
+          "totalMinutes": 5,
+          "totalCostMicroUsd": 208335,
+          "startedAt": "2026-12-04T17:21:31.000Z",
+          "completedAt": "2026-12-04T17:25:10.000Z"
+        },
+        {
+          "jobId": "6b12fb685f905d9800566130",
+          "hardwareFlavor": "a100-large",
+          "totalMinutes": 2,
+          "totalCostMicroUsd": 83334,
+          "startedAt": "2026-12-04T17:42:05.000Z",
+          "completedAt": "2026-12-04T17:43:30.000Z"
+        },
+        {
+          "jobId": "6b12fb6adccc34da944e71b5",
+          "hardwareFlavor": "a100-large",
+          "totalMinutes": 1,
+          "totalCostMicroUsd": 41667,
+          "startedAt": "2026-12-04T17:42:07.000Z",
+          "completedAt": "2026-12-04T17:42:41.000Z"
+        },
+        {
+          "jobId": "6b12fb6c5f905d980056613b",
+          "hardwareFlavor": "a100-large",
+          "totalMinutes": 2,
+          "totalCostMicroUsd": 83334,
+          "startedAt": "2026-12-04T17:42:08.000Z",
+          "completedAt": "2026-12-04T17:43:48.000Z"
+        },
+        {
+          "jobId": "6b12fbe45f905d9800566344",
+          "hardwareFlavor": "a100-large",
+          "totalMinutes": 2,
+          "totalCostMicroUsd": 83334,
+          "startedAt": "2026-12-04T17:44:08.000Z",
+          "completedAt": "2026-12-04T17:45:42.000Z"
+        }
+      ],
+      "usedMicroUsd": 500004,
+      "periodStart": "2026-12-01T00:00:00.000Z",
+      "periodEnd": "2026-12-04T17:50:28.419Z"
+    },
+    "hasAccess": true
+  },
+  "credits": {
+    "balanceUsd": 12.499996000000001,
+    "billingMode": "prepaid",
+    "balances": [
+      {
+        "name": "Free coupon hfxlexsi-hackathon-2026-participants",
+        "type": "granted",
+        "balanceUsd": 11,
+        "expiresAt": "2026-12-04T18:00:00.000Z"
+      },
+      {
+        "name": "PRO Included Credits (monthly)",
+        "type": "granted",
+        "balanceUsd": 1.4999959999999999,
+        "expiresAt": "2027-01-01T00:00:00.000Z"
+      }
+    ]
+  }
+}

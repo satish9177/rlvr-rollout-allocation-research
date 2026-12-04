@@ -1,0 +1,257 @@
+{
+  "note": "Diagnostic regrade of archived Job C (phase5c-002) development responses under frozen verifier V2. Not admission evidence.",
+  "verifier": "phase5c-exact-arithmetic-statements-v2",
+  "cells": {
+    "32": {
+      "groups": 32,
+      "responses": 128,
+      "cap_stops": 8,
+      "v1_parseable": 92,
+      "v1_correct": 62,
+      "v1_informative": 18,
+      "v1_status": {
+        "parsed": 92,
+        "invalid": 36
+      },
+      "v2_parseable": 104,
+      "v2_correct": 67,
+      "v2_informative": 20,
+      "v2_status": {
+        "parsed": 104,
+        "invalid": 24
+      }
+    },
+    "48": {
+      "groups": 32,
+      "responses": 128,
+      "cap_stops": 2,
+      "v1_parseable": 92,
+      "v1_correct": 62,
+      "v1_informative": 18,
+      "v1_status": {
+        "parsed": 92,
+        "invalid": 36
+      },
+      "v2_parseable": 104,
+      "v2_correct": 67,
+      "v2_informative": 20,
+      "v2_status": {
+        "parsed": 104,
+        "invalid": 24
+      }
+    },
+    "64": {
+      "groups": 32,
+      "responses": 128,
+      "cap_stops": 0,
+      "v1_parseable": 92,
+      "v1_correct": 62,
+      "v1_informative": 18,
+      "v1_status": {
+        "parsed": 92,
+        "invalid": 36
+      },
+      "v2_parseable": 104,
+      "v2_correct": 67,
+      "v2_informative": 20,
+      "v2_status": {
+        "parsed": 104,
+        "invalid": 24
+      }
+    }
+  },
+  "changed_at_cap_64": [
+    {
+      "id": "development-addsub-2-01",
+      "question": "Compute 214 − 125.",
+      "expected": "89",
+      "text": "Answer: <214>",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": false,
+        "value": "214"
+      }
+    },
+    {
+      "id": "development-addsub-2-03",
+      "question": "Compute 477 − 90.",
+      "expected": "387",
+      "text": "Answer: 477 − 90 = 387. An exact fraction is allowed.",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": true,
+        "value": "387"
+      }
+    },
+    {
+      "id": "development-word-1-00",
+      "question": "Rina collected 46 shells in the morning and 27 more in the afternoon. How many shells did she collect altogether?",
+      "expected": "73",
+      "text": "Answer: <173>",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": false,
+        "value": "173"
+      }
+    },
+    {
+      "id": "development-word-1-00",
+      "question": "Rina collected 46 shells in the morning and 27 more in the afternoon. How many shells did she collect altogether?",
+      "expected": "73",
+      "text": "Answer: <46 + 27>",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": true,
+        "value": "73"
+      }
+    },
+    {
+      "id": "development-word-1-01",
+      "question": "Rina collected 40 shells in the morning and 36 more in the afternoon. How many shells did she collect altogether?",
+      "expected": "76",
+      "text": "Answer: <336>.",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": false,
+        "value": "336"
+      }
+    },
+    {
+      "id": "development-word-1-01",
+      "question": "Rina collected 40 shells in the morning and 36 more in the afternoon. How many shells did she collect altogether?",
+      "expected": "76",
+      "text": "Answer: <40 + 36> = <76>",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": true,
+        "value": "76"
+      }
+    },
+    {
+      "id": "development-word-1-01",
+      "question": "Rina collected 40 shells in the morning and 36 more in the afternoon. How many shells did she collect altogether?",
+      "expected": "76",
+      "text": "Answer: <308>",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": false,
+        "value": "308"
+      }
+    },
+    {
+      "id": "development-word-1-02",
+      "question": "Rina collected 26 shells in the morning and 15 more in the afternoon. How many shells did she collect altogether?",
+      "expected": "41",
+      "text": "Answer: <71>",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": false,
+        "value": "71"
+      }
+    },
+    {
+      "id": "development-word-1-02",
+      "question": "Rina collected 26 shells in the morning and 15 more in the afternoon. How many shells did she collect altogether?",
+      "expected": "41",
+      "text": "Answer: <26 + 15>",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": true,
+        "value": "41"
+      }
+    },
+    {
+      "id": "development-word-2-01",
+      "question": "A librarian puts 6 bookmarks in each of 6 envelopes. She then gives away 33 bookmarks from those envelopes. How many bookmarks does she have left?",
+      "expected": "3",
+      "text": "Answer: <101/12>",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": false,
+        "value": "101/12"
+      }
+    },
+    {
+      "id": "development-word-2-01",
+      "question": "A librarian puts 6 bookmarks in each of 6 envelopes. She then gives away 33 bookmarks from those envelopes. How many bookmarks does she have left?",
+      "expected": "3",
+      "text": "Answer: <3>",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": true,
+        "value": "3"
+      }
+    },
+    {
+      "id": "development-word-2-01",
+      "question": "A librarian puts 6 bookmarks in each of 6 envelopes. She then gives away 33 bookmarks from those envelopes. How many bookmarks does she have left?",
+      "expected": "3",
+      "text": "Answer: <117/2>.",
+      "v1": {
+        "status": "invalid",
+        "correct": false,
+        "value": null
+      },
+      "v2": {
+        "status": "parsed",
+        "correct": false,
+        "value": "117/2"
+      }
+    }
+  ]
+}
