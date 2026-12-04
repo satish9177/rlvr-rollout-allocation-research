@@ -1,0 +1,12 @@
+{
+  "block": {
+    "seed": 20261203,
+    "cache": false,
+    "methods": [
+      "round",
+      "event"
+    ]
+  },
+  "worker_preflight_seconds": 146.96278107600006,
+  "board_used_before_engine_bytes": 808976384
+}

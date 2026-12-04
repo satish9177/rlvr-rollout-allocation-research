@@ -1,0 +1,38 @@
+[
+  {
+    "attempt_id": "cap-vllm-v1-a100",
+    "lane": "cap",
+    "phase": "calibration",
+    "status": "incomplete_timeout",
+    "started_utc": "2026-12-04T06:52:26Z",
+    "finished_utc": "2026-12-04T07:01:26Z",
+    "wall_limit_seconds": 540,
+    "launcher_seconds": 540.0,
+    "rate_usd_per_hour": 2.87,
+    "estimated_process_window_usd": 0.4305,
+    "gpu_uuid": "GPU-fbea71c4-a563-a84e-4ba5-af8cd9028de2",
+    "runner_exit_code": 124,
+    "summary_present": false,
+    "accepted_complete": false,
+    "durable_result_count": 0,
+    "durable_result_unit": "committed_waves"
+  },
+  {
+    "attempt_id": "cache-trace-ops-v1-smoke",
+    "lane": "cache_trace",
+    "phase": "smoke",
+    "status": "incomplete_timeout",
+    "started_utc": "2026-12-04T07:03:58Z",
+    "finished_utc": "2026-12-04T07:12:38Z",
+    "wall_limit_seconds": 520,
+    "launcher_seconds": 520.0,
+    "rate_usd_per_hour": 2.87,
+    "estimated_process_window_usd": 0.414556,
+    "gpu_uuid": "GPU-fbea71c4-a563-a84e-4ba5-af8cd9028de2",
+    "runner_exit_code": 124,
+    "summary_present": false,
+    "accepted_complete": false,
+    "durable_result_count": 0,
+    "durable_result_unit": "summary_files"
+  }
+]

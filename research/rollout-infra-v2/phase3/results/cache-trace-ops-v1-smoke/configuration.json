@@ -1,0 +1,76 @@
+{
+  "protocol": "phase3-cache-trace-ops-v1",
+  "mode": "smoke",
+  "order": [
+    {
+      "seed": 20261203,
+      "cache": false,
+      "methods": [
+        "round",
+        "event"
+      ]
+    },
+    {
+      "seed": 20261203,
+      "cache": true,
+      "methods": [
+        "event",
+        "round"
+      ]
+    }
+  ],
+  "trace_sha256": "1f40a356dc3aaebe2d1ca12d646ba5491254005825012e17523fcfd3593742b4",
+  "wall_limit_seconds": 520.0,
+  "rate_usd_per_hour": 2.87,
+  "model_files": {
+    "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+    "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+    "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+  },
+  "telemetry_interval_seconds": 1.0,
+  "forecast": {
+    "blocks": 2,
+    "startup_and_probes_seconds": 400,
+    "steady_state_seconds": 24,
+    "overhead_seconds": 70,
+    "launch_estimate_seconds": 494,
+    "estimated_active_usd": 0.393828
+  },
+  "source_sha256": {
+    "cache_trace_ops_v1.py": "387852ced8b07613c1b98ca7ead0a34a63aa54671504f412371785438ca7e8b4",
+    "infra_v1.py": "2d4c5f10b2cbd8a86317c1eeb9f8fbc69fb1ca87c68090235cebdb87d599da19",
+    "benchmark_trace.py": "5bd27b037293969253d3be82f550dc10c10a5321b3f2b226e5736f3556c77595",
+    "policy.py": "16e2abce42913215d780d9b1aa7678a3f1998d18909bf2a7bf514c46075ec0b1"
+  },
+  "environment": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "uuid": "GPU-fbea71c4-a563-a84e-4ba5-af8cd9028de2",
+    "board_bytes": 85899345920,
+    "driver": "580.178.04",
+    "python": "3.11.17",
+    "system": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "machine": "qualia-sandbox",
+    "packages_sha256": "49fe1cf13e496d7338b27ffd9b88c33eb9786e3d52aa4694a9a3302dbe6fcd10",
+    "pins": {
+      "vllm": "0.11.0",
+      "torch": "2.8.0",
+      "transformers": "4.57.1",
+      "nvidia-ml-py": "13.580.82",
+      "tokenizers": "0.22.2",
+      "huggingface-hub": "0.36.2",
+      "safetensors": "0.8.0",
+      "numpy": "2.2.6"
+    },
+    "torch_distribution": "2.8.0",
+    "required_cuda": "12.8",
+    "environment_sha256": "4060a930ec81988909bf9ca6928430ebe621e48b520cb3409b25676142c659e5"
+  },
+  "startup_probe_reserve_seconds": 200,
+  "preflight_seconds": 44.61634436700001
+}

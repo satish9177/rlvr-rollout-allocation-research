@@ -1,0 +1,11 @@
+[
+  {
+    "seed": 20261203,
+    "cache": false,
+    "worker_preflight_seconds": 146.96278107600006,
+    "controller_preflight_seconds": 44.61634436700001,
+    "board_used_before_engine_bytes": 808976384,
+    "engine_receipt_present": false,
+    "summary_present": false
+  }
+]
