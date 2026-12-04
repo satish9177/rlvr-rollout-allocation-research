@@ -1,0 +1,21 @@
+{
+  "version": "hf-arithmetic-answer-only-v1",
+  "status": "Candidate frozen before the Phase 5C screen. Admitted for training only if the screen rule and the unchanged Phase 5B development admission both pass.",
+  "bank": "phase5a/hf_arithmetic_bank_v3.json",
+  "bank_sha256": "919a0d1b8a3d3b6c82a22bedb6e1710ff374577e856dcddcf93a0360fd8b9b70",
+  "prompt_rule": "user content = question + suffix, exactly as the Phase 4D answer-only runner concatenated them",
+  "suffix": " Reply with one short line in this format: Answer: <number>. An exact fraction is allowed. Do not include any explanation.",
+  "suffix_source": {
+    "file": "phase4d/learning_manifest_answer_v2.json",
+    "field": "prompt_suffix",
+    "sha256": "8fdaa31563cb67264ff657aa483f35580b782c2af7dd0f73fa27679f79eb900b"
+  },
+  "unchanged": "questions, answers, splits, request seeds, training schedules, evaluation seeds, verifier, caps (32, 48, 64), admission thresholds (>= 8/32 informative, >= 75% parseable, <= 25% cap stops), optimizer, adapter placement, numerical gates, budgets",
+  "screen": {
+    "questions": "lowest development ID per family and level (8)",
+    "draws": "the frozen four development calibration seeds per question, shared by both instructions",
+    "generation_cap": 128,
+    "derived_caps": [32, 64, 128],
+    "promising_rule": "answer-only instruction meets the unchanged thresholds scaled to 8 groups (>= 2/8 informative, >= 24/32 parseable, <= 8/32 cap stops) at derived cap 32 or 64"
+  }
+}

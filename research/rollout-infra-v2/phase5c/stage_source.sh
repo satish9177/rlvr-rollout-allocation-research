@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Build the job's source archive from checkout files verified against the committed Git blob IDs.
+# Usage: bash stage_source.sh OUTPUT.tar.gz
+set -euo pipefail
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+repo=$(git -C "$here" rev-parse --show-toplevel)
+archive=$(realpath -m "$1")
+v2=research/rollout-infra-v2
+inputs=(
+    "$v2/phase5c/run.py" "$v2/phase5c/adapter8.py" "$v2/phase5c/pipeline.sh" "$v2/phase5c/cloud_entry.sh"
+    "$v2/phase5c/sync.py" "$v2/phase5c/workload_answer_only_v1.json"
+    "$v2/phase5b/design.py" "$v2/phase5a/hf_arithmetic_bank_v3.json" "$v2/phase5a/freeze_hf_bank.py"
+    "$v2/phase4d/arithmetic_v1.py" "$v2/phase4d/learning_manifest_answer_v2.json"
+    "$v2/phase4c/common.py" "$v2/phase4c/reference.py" "$v2/phase4b/adapter.py" "$v2/phase4b/contract.py"
+    "$v2/phase3/infra_v1.py" "$v2/phase3/startup_timing.py" "$v2/phase2a/protocol.json"
+    "$v2/grpo_update.py" "$v2/collector.py" "$v2/rollout_policy.py" "$v2/sampling_contract.py"
+    research/experiments/verifier.py research/sara-grpo-training/grpo_core.py
+)
+revision=$(git -C "$repo" rev-parse HEAD)
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+export GIT_NO_LAZY_FETCH=1
+for path in "${inputs[@]}"; do
+    expected=$(git -C "$repo" rev-parse "$revision:$path")
+    actual=$(git -C "$repo" -c core.autocrlf=true hash-object --path="$path" "$repo/$path")
+    [[ $actual == "$expected" ]] || { echo "Git identity mismatch for $path" >&2; exit 1; }
+    mkdir -p "$stage/src/$(dirname "$path")"
+    # Normalize to LF so shell scripts and hashes match the committed blobs on Linux.
+    tr -d '\r' < "$repo/$path" > "$stage/src/$path"
+    [[ $(git -C "$repo" hash-object --no-filters "$stage/src/$path") == "$expected" ]] \
+        || { echo "Staged bytes differ from the Git blob for $path" >&2; exit 1; }
+done
+printf '%s\n' "$revision" > "$stage/src/REVISION"
+(cd "$stage/src" && sha256sum "${inputs[@]}") > "$stage/src/SOURCE.sha256"
+tar -C "$stage" -czf "$archive" src
+echo "$revision $archive"

@@ -1,0 +1,635 @@
+"""Phase 5C recovered HF FP32 learning campaign: screen, confirm, qualify, train, evaluate."""
+
+import argparse
+from dataclasses import asdict
+from fractions import Fraction
+from importlib.metadata import PackageNotFoundError, version
+import os
+from pathlib import Path
+import platform
+import sys
+from time import monotonic, perf_counter
+
+HERE = Path(__file__).resolve().parent
+V2 = HERE.parent
+sys.path[:0] = [str(V2 / 'phase4c'), str(V2 / 'phase5b'), str(V2 / 'phase5a'), str(V2 / 'phase4d'), str(HERE)]
+from common import GIB, STARTED, append, digest, file_sha, memory, read_json, write_json  # noqa: E402
+from infra_v1 import verify_snapshot  # noqa: E402
+from startup_timing import StartupLog  # noqa: E402
+from contract import Admission, Policy  # noqa: E402
+from reference import compare, draw, step, validate_row  # noqa: E402
+from grpo_core import compute_group_advantages  # noqa: E402
+from grpo_update import assert_deterministic_forward  # noqa: E402
+from rollout_policy import generate_batch, score_response  # noqa: E402
+from arithmetic_v1 import VERSION as VERIFIER, grade  # noqa: E402
+from freeze_hf_bank import FAMILIES, derived_seed  # noqa: E402
+import design  # noqa: E402
+import adapter8  # noqa: E402
+
+import torch  # noqa: E402
+from transformers import AutoTokenizer  # noqa: E402
+
+VERSION = 'phase5c-hf-fp32-recovered-learning-v1'
+WORKLOAD = HERE / 'workload_answer_only_v1.json'
+ANSWER_V2 = V2 / 'phase4d' / 'learning_manifest_answer_v2.json'
+PINS = {'torch': '2.8.0+cu128', 'transformers': '4.57.1', 'triton': '3.4.0', 'safetensors': '0.8.0'}
+DEVICES = {(8, 0): 'cloud A100', (12, 0): 'local RTX 5050'}
+GROUP = 4
+SEEDS = (84121, 84143, 84163)
+LR, BETAS, EPS = 5e-5, (0.9, 0.999), 1e-8
+PILOT_UPDATES, PILOT_GROUPS = 8, 32
+SEED_UPDATES, SEED_GROUPS = 24, 96
+EVAL_CAP = 64
+SCREEN_CAP, SCREEN_DERIVED = 128, (32, 64, 128)
+# Frozen cap-64 token ceilings from the V1 protocol, divided per seed where the protocol pools seeds.
+TOKENS = dict(screen=2 * 8 * GROUP * SCREEN_CAP, confirm=design.CALIBRATION_TOKENS, synthetic=4096,
+              train=SEED_GROUPS * GROUP * 64, qualification=19_200 // 3, curve=5_120, held_out=40_960)
+WALL = dict(screen=1800, confirm=3600, qualify=1800, train=90 * 60, evaluate=90 * 60)
+SMOKE = os.environ.get('PHASE5C_SMOKE') == '1'
+
+
+class Ledger:
+    """Atomic worst-case admission of each complete group against a stage ceiling."""
+
+    def __init__(self, name, ceiling, charged=0):
+        self.name, self.ceiling, self.charged = name, ceiling, charged
+
+    def admit(self, worst_case):
+        design.token_admission(self.charged, worst_case, self.ceiling)
+
+    def charge(self, rows):
+        self.charged += sum(len(r['generated_ids']) for r in rows)
+
+
+def snapshot():
+    report = memory(torch)
+    with open('/proc/meminfo', encoding='ascii') as source:
+        report['guest_available_kib'] = next(int(line.split()[1]) for line in source
+                                             if line.startswith('MemAvailable:'))
+    return report
+
+
+def boundary(started, limit, offset=0.):
+    report = snapshot()
+    if offset + monotonic() - started >= limit:
+        raise TimeoutError('Stage wall budget exhausted')
+    if report['free'] < 1.25 * GIB or report['guest_available_kib'] < 4 * GIB // 1024:
+        raise MemoryError(f'Frozen memory boundary failed: {report}')
+    return report
+
+
+def setup(args, stage):
+    log = StartupLog(VERSION, args.out / 'startup', started=STARTED)
+    spec = read_json(V2 / 'phase2a/protocol.json')['models']['control']
+    verify_snapshot(args.model, spec['files'], log=log)
+    installed = {name: version(name) for name in PINS}
+    if installed != PINS:
+        raise RuntimeError(f'Unexpected packages {installed}')
+    try:
+        vllm = version('vllm')
+    except PackageNotFoundError:
+        vllm = None
+    with log.span('cuda.initialize'):
+        capability = torch.cuda.get_device_capability()
+        if torch.cuda.device_count() != 1 or capability not in DEVICES:
+            raise RuntimeError(f'Expected one qualified device class, found {capability}')
+        torch.cuda.set_per_process_memory_fraction(.65)
+        torch.set_float32_matmul_precision('highest')
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+        torch.ones(1, device='cuda').sum().item()
+        if torch.cuda.mem_get_info()[0] < 5.75 * GIB:
+            raise MemoryError('CUDA startup requires at least 5.75 GiB free')
+    write_json(args.out / 'identity.json', dict(
+        protocol=VERSION, stage=stage, smoke=SMOKE, packages=installed, vllm_installed=vllm,
+        python=platform.python_version(), system=platform.platform(), gpu=torch.cuda.get_device_name(),
+        capability=list(capability), device_class=DEVICES[capability], model=spec, memory=memory(torch),
+        source_sha256={p.relative_to(V2).as_posix(): file_sha(p) for p in sorted(V2.glob('phase5c/*.py'))},
+        verifier=VERIFIER, tf32_matmul=torch.backends.cuda.matmul.allow_tf32,
+        tf32_cudnn=torch.backends.cudnn.allow_tf32, revision=os.environ.get('PHASE5C_REVISION')))
+    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, trust_remote_code=False)
+    with log.span('hf.load_weights'):
+        from transformers import AutoModelForCausalLM
+        model = AutoModelForCausalLM.from_pretrained(
+            args.model, dtype=torch.float32, local_files_only=True, trust_remote_code=False,
+            use_safetensors=True, attn_implementation='sdpa').eval().to('cuda')
+        model.requires_grad_(False)
+        torch.cuda.synchronize()
+    assert_deterministic_forward(model)
+    eos = model.generation_config.eos_token_id
+    return log, digest(spec), tokenizer, model, set(eos if isinstance(eos, list) else [eos])
+
+
+def workload():
+    data = design.manifest()
+    frozen = read_json(WORKLOAD)
+    answer = read_json(ANSWER_V2)
+    if (file_sha(ANSWER_V2) != frozen['suffix_source']['sha256'] or answer['prompt_suffix'] != frozen['suffix']
+            or frozen['bank_sha256'] != design.MANIFEST_SHA):
+        raise ValueError('Corrected workload no longer matches its frozen sources')
+    raw = read_json(design.MANIFEST)
+    data.update(frozen=frozen, workload_sha256=file_sha(WORKLOAD), held_out={r['id']: r for r in raw['banks']['held_out']},
+                evaluation=raw['evaluation'], schedules={str(s): raw['training'][str(s)] for s in SEEDS})
+    return data
+
+
+def prompt(tokenizer, task, data, arm='answer_only'):
+    if arm == 'answer_only':
+        text = task['question'] + data['frozen']['suffix']
+    elif arm == 'phase5b':
+        text = f"{task['question']}\n{data['instruction']}"
+    else:
+        raise ValueError(arm)
+    ids = tokenizer.apply_chat_template([dict(role='user', content=text)], tokenize=True, return_dict=False,
+                                        add_generation_prompt=True, enable_thinking=False)
+    if not 0 < len(ids) <= 192:
+        raise ValueError('Prefill exceeds the fixed envelope')
+    return list(ids)
+
+
+def answer(task):
+    return Fraction(task['answer_numerator'], task['answer_denominator'])
+
+
+def award(rows, task):
+    if len(rows) != GROUP:
+        raise ValueError('Expected a complete four-response group')
+    for row in rows:
+        row.update(grading=asdict(grade(row['text'], answer(task))))
+        row['reward'] = int(row['grading']['correct'])
+    rewards = [row['reward'] for row in rows]
+    for row, advantage in zip(rows, compute_group_advantages(rewards), strict=True):
+        row['advantage'] = advantage
+    return len(set(rewards)) > 1
+
+
+def at_cap(row, cap, tokenizer, eos):
+    """The outcome a draw would have had at a smaller cap, from its exact token prefix."""
+    ids = row['generated_ids']
+    if len(ids) <= cap and (cap == row['cap'] or ids[-1] in eos):
+        return dict(row, cap=cap)
+    ids = ids[:cap]
+    return dict(row, cap=cap, generated_ids=ids, text=tokenizer.decode(ids, skip_special_tokens=True),
+                truncated=ids[-1] not in eos, behavior_logp=row['behavior_logp'][:cap],
+                phase1_logp=row['phase1_logp'][:cap], derived_from_cap=row['cap'])
+
+
+def probe_ids(data):
+    """Lowest development ID per family and level, in frozen family order."""
+    ids = [f'development-{family}-{level}-00' for family in FAMILIES for level in (1, 2)]
+    if any(i not in data['development'] for i in ids):
+        raise ValueError('Frozen probe IDs are missing')
+    return ids[:2] if SMOKE else ids
+
+
+def passes(cell):
+    n = cell['responses']
+    return dict(informative=4 * cell['informative'] >= cell['groups'], parseable=4 * cell['parseable'] >= 3 * n,
+                cap_stops=4 * cell['cap_stops'] <= n)
+
+
+class Stage:
+    def __init__(self, args, name):
+        self.args, self.name, self.out = args, name, args.out
+        self.started = monotonic()
+        self.limit = WALL[name]
+        self.log, self.base, self.tok, self.model, self.eos = setup(args, name)
+        self.data = workload()
+
+    def boundary(self, offset=0.):
+        return boundary(self.started, self.limit, offset)
+
+    def sample(self, policy, admission, name, ids, seed, cap, sink, ledger, *, greedy=False):
+        admission.submit(name, policy)
+        if greedy:
+            r, = generate_batch(self.model, self.tok, [ids], cap, seed, greedy=True)
+            row = dict(seed=seed, prompt_ids=ids, generated_ids=list(r.token_ids), text=r.text,
+                       truncated=r.truncated, policy=policy.receipt())
+        else:
+            row = draw(self.model, self.tok, ids, seed, policy, cap)
+        row.update(request_id=name, cap=cap, finish_reason='cap' if row['truncated'] else 'eos')
+        ledger.charged += len(row['generated_ids'])
+        append(sink, row)
+        if not greedy:
+            validate_row(row, policy, self.eos, cap)
+            if not row['capture']['passed']:
+                raise RuntimeError('Actual FP32 multinomial capture failed')
+        admission.finish(name)
+        return row
+
+    def group(self, policy, admission, label, ids, seeds, cap, ledger, sink):
+        ledger.admit(len(seeds) * cap)
+        self.boundary()
+        start = perf_counter()
+        rows = [self.sample(policy, admission, f'{label}/{i}', ids, seed, cap, sink, ledger)
+                for i, seed in enumerate(seeds)]
+        return rows, perf_counter() - start
+
+
+def base_policy(stage):
+    policy = Policy(0, stage.base, digest({'placement': 'base_only'}))
+    admission = Admission()
+    admission.activate(policy)
+    return policy, admission
+
+
+def screen(args):
+    stage = Stage(args, 'screen')
+    data, policy, (admission) = stage.data, *base_policy(stage)
+    ledger = Ledger('screen', TOKENS['screen'])
+    seeds = {item['id']: item['seeds'] for item in data['calibration']}
+    groups = {arm: [] for arm in ('phase5b', 'answer_only')}
+    prompts = {}
+    for ident in probe_ids(data):
+        task = data['development'][ident]
+        for arm in groups:
+            ids = prompts.setdefault(f'{arm}/{ident}', prompt(stage.tok, task, data, arm))
+            rows, seconds = stage.group(policy, admission, f'screen-{arm}/{ident}', ids, seeds[ident],
+                                        SCREEN_CAP, ledger, args.out / 'draws.jsonl')
+            groups[arm].append(dict(task=task, arm=arm, rows=rows, generation_s=seconds))
+    cells = []
+    for arm, entries in groups.items():
+        for cap in SCREEN_DERIVED:
+            derived = []
+            for entry in entries:
+                rows = [at_cap(r, cap, stage.tok, stage.eos) for r in entry['rows']]
+                mixed = award(rows, entry['task'])
+                derived.append(dict(task=entry['task']['id'], arm=arm, cap=cap, mixed=mixed, rows=rows))
+                append(args.out / 'graded.jsonl', derived[-1])
+            cell = dict(arm=arm, cap=cap, **design.summarize_groups(derived))
+            cell['criteria'] = passes(cell)
+            cell['passed'] = all(cell['criteria'].values())
+            cells.append(cell)
+    promising = any(c['passed'] for c in cells if c['arm'] == 'answer_only' and c['cap'] in (32, 64))
+    write_json(args.out / 'screen.json', dict(
+        version=VERSION, workload=data['frozen']['version'], workload_sha256=data['workload_sha256'],
+        promising=promising, cells=cells, generated_tokens=ledger.charged, prompts=prompts,
+        prompt_digest=digest(prompts), policy=policy.receipt(), elapsed_s=monotonic() - stage.started,
+        memory=stage.boundary()))
+    print(f'Screen promising: {promising}', flush=True)
+    return 0 if promising or SMOKE else 43
+
+
+def confirm(args):
+    stage = Stage(args, 'confirm')
+    data, policy, admission = stage.data, *base_policy(stage)
+    ledger = Ledger('confirm', TOKENS['confirm'])
+    calibration = data['calibration'][:4] if SMOKE else data['calibration']
+    prompts = {item['id']: prompt(stage.tok, data['development'][item['id']], data) for item in calibration}
+    write_json(args.out / 'development_prompts.json', prompts)
+    top = design.CAPS[-1]
+    by_cap = {cap: [] for cap in design.CAPS}
+    for item in calibration:
+        task = data['development'][item['id']]
+        rows, seconds = stage.group(policy, admission, f'confirm-{top}/{item["id"]}', prompts[item['id']],
+                                    item['seeds'], top, ledger, args.out / 'draws.jsonl')
+        for cap in design.CAPS:
+            derived = [at_cap(r, cap, stage.tok, stage.eos) for r in rows]
+            mixed = award(derived, task)
+            receipt = dict(cap=cap, task=task, mixed=mixed, rows=derived, generation_s=seconds,
+                           memory=snapshot())
+            append(args.out / 'development.jsonl', receipt)
+            by_cap[cap].append(receipt)
+    # Re-verify the exact-prefix property on this device with actual cap-32 generations.
+    prefix_checks = []
+    for item in calibration[:2 if SMOKE else 8]:
+        rows, _ = stage.group(policy, admission, f'confirm-prefix-32/{item["id"]}', prompts[item['id']],
+                              item['seeds'], design.CAPS[0], ledger, args.out / 'prefix_draws.jsonl')
+        derived = next(r for r in by_cap[design.CAPS[0]] if r['task']['id'] == item['id'])['rows']
+        prefix_checks += [dict(id=item['id'], draw=i, equal_ids=a['generated_ids'] == b['generated_ids'],
+                               equal_truncated=a['truncated'] == b['truncated'],
+                               max_logp_diff=max(abs(x-y) for x, y in zip(a['behavior_logp'], b['behavior_logp'],
+                                                                         strict=True)))
+                          for i, (a, b) in enumerate(zip(rows, derived, strict=True))]
+    if not all(c['equal_ids'] and c['equal_truncated'] for c in prefix_checks):
+        raise RuntimeError('Exact-prefix cap derivation does not hold on this device')
+    cells = [dict(cap=cap, **design.summarize_groups(groups)) for cap, groups in by_cap.items()]
+    if SMOKE:
+        for cell in cells:
+            cell['criteria'] = passes(cell)
+            cell['passed'] = all(cell['criteria'].values())
+        selected = min((c['cap'] for c in cells if c['passed']), default=design.CAPS[0])
+    else:
+        selected = design.select_cap(cells)
+    write_json(args.out / 'calibration.json', dict(
+        version=VERSION, workload=data['frozen']['version'], workload_sha256=data['workload_sha256'],
+        selected_cap=selected, cells=cells, prefix_checks=prefix_checks, policy=policy.receipt(),
+        generated_tokens=ledger.charged, prompt_digest=digest(prompts), elapsed_s=monotonic() - stage.started,
+        memory=stage.boundary()))
+    print(f'Selected cap: {selected}', flush=True)
+    return 0 if selected is not None else 42
+
+
+def selected_cap(args):
+    calibration = read_json(args.calibration / 'calibration.json')
+    if calibration['selected_cap'] not in design.CAPS or calibration['workload_sha256'] != file_sha(WORKLOAD):
+        raise ValueError('No admitted calibration for the frozen corrected workload')
+    return calibration['selected_cap']
+
+
+def first_logits(model, ids):
+    with torch.no_grad():
+        tensor = torch.tensor([ids], device='cuda')
+        return model(input_ids=tensor, attention_mask=torch.ones_like(tensor), use_cache=False).logits[0, -1].double().cpu()
+
+
+def qualification_rows(stage, policy, admission, cap, seed, label, ledger, sink):
+    """Four fresh draws on the first four development IDs, one per draw."""
+    rows = []
+    ledger.admit(GROUP * cap)
+    stage.boundary()
+    for index, item in enumerate(stage.data['calibration'][:GROUP]):
+        ids = prompt(stage.tok, stage.data['development'][item['id']], stage.data)
+        rows.append(stage.sample(policy, admission, f'{label}/{index}', ids,
+                                 derived_seed('qualification', seed, label, index), cap, sink, ledger))
+    compare(stage.model, rows)
+    return rows
+
+
+def qualify(args):
+    """Fresh-process qualification of v0 or the synthetic adapter, plus a maximum-shape warmup."""
+    stage = Stage(args, 'qualify')
+    cap = selected_cap(args)
+    root = args.out / 'policies'
+    root.mkdir()
+    path, policy = adapter8.publish(torch, root, stage.base, int(args.kind == 'synthetic'),
+                                    adapter8.fixture(torch, 'synthetic' if args.kind == 'synthetic' else 'zero'))
+    probe = prompt(stage.tok, stage.data['development'][stage.data['calibration'][0]['id']], stage.data)
+    base_logits = first_logits(stage.model, probe)
+    attached, parameters = adapter8.attach(torch, stage.model, path, stage.base, trainable=True)
+    if attached != policy:
+        raise RuntimeError('Attached adapter identity differs')
+    adapter8.reload(torch, path, policy, parameters)
+    admission = Admission()
+    admission.activate(policy)
+    ledger = Ledger('synthetic', TOKENS['synthetic'])
+    rows = qualification_rows(stage, policy, admission, cap, SEEDS[0], args.kind, ledger, args.out / 'draws.jsonl')
+    adapter_logits = first_logits(stage.model, probe)
+    change = (adapter_logits.log_softmax(-1) - base_logits.log_softmax(-1)).abs().max().item()
+    if args.kind == 'synthetic' and not (change > 1e-3 and torch.isfinite(adapter_logits).all()):
+        raise RuntimeError('Synthetic adapter did not change the fixed development distribution')
+    if args.kind == 'v0' and change != 0:
+        raise RuntimeError('Zero adapter changed the base distribution')
+    # Differentiable warmup at the maximum configured shape: the longest training prompt plus a full cap.
+    longest = max((prompt(stage.tok, task, stage.data) for task in stage.data['training'].values()), key=len)
+    responses = [(stage.tok(digit, add_special_tokens=False).input_ids * cap)[:cap] for digit in '7319']
+    torch.cuda.reset_peak_memory_stats()
+    tick = perf_counter()
+    for p in parameters:
+        p.grad = None
+    for advantage, response in zip(compute_group_advantages([1, 0, 0, 0]), responses, strict=True):
+        current, _ = score_response(stage.model, longest, response)
+        (-(advantage * current).sum() / (GROUP * cap)).backward()
+    torch.cuda.synchronize()
+    norms = [p.grad.double().norm().item() if p.grad is not None else None for p in parameters]
+    frozen_grads = [n for n, p in stage.model.named_parameters() if not p.requires_grad and p.grad is not None]
+    warmup = dict(prompt_tokens=len(longest), response_tokens=cap, seconds=perf_counter() - tick,
+                  gradient_l2=norms, frozen_gradients=frozen_grads, memory=stage.boundary())
+    for p in parameters:
+        p.grad = None
+    finite = all(n is not None and n == n and n != float('inf') for n in norms)
+    nonzero = any(n for n in norms[1::2]) and (args.kind == 'v0' or any(n for n in norms[0::2]))
+    passed = all(r['numerics']['passed'] for r in rows) and finite and nonzero and not frozen_grads
+    write_json(args.out / 'qualification.json', dict(
+        kind=args.kind, cap=cap, passed=passed, policy=policy.receipt(), rows=rows, max_logp_change=change,
+        warmup=warmup, trainable=sum(p.numel() for p in parameters), keys=list(adapter8.KEYS),
+        generated_tokens=ledger.charged, elapsed_s=monotonic() - stage.started))
+    if not passed:
+        raise RuntimeError(f'{args.kind} qualification failed')
+    return 0
+
+
+def save_optimizer(optimizer, path):
+    torch.save(optimizer.state_dict(), path)
+    with path.open('rb') as stream:
+        os.fsync(stream.fileno())
+    return file_sha(path)
+
+
+def train(args):
+    stage = Stage(args, 'train')
+    cap = selected_cap(args)
+    seed = args.seed
+    out = args.out
+    schedule = stage.data['schedules'][str(seed)]
+    tasks = stage.data['training']
+    state_path = out / 'state.json'
+    root = out / 'policies'
+    if state_path.exists():
+        state = read_json(state_path)
+        if state['seed'] != seed or state['cap'] != cap:
+            raise ValueError('Resume state belongs to a different run')
+        path = root / f'v{state["version"]:03}'
+        policy, parameters = adapter8.attach(torch, stage.model, path, stage.base, trainable=True)
+        if policy.receipt() != state['policy']:
+            raise ValueError('Resume checkpoint identity differs')
+        optimizer = torch.optim.AdamW(parameters, lr=LR, betas=BETAS, eps=EPS, weight_decay=0.)
+        saved = out / 'optimizer' / f'v{state["version"]:03}.pt'
+        if file_sha(saved) != state['optimizer_sha256']:
+            raise ValueError('Optimizer state differs from its checkpoint receipt')
+        optimizer.load_state_dict(torch.load(saved, map_location='cuda'))
+        append(out / 'resumes.jsonl', dict(state=state, memory=snapshot()))
+    else:
+        root.mkdir()
+        (out / 'optimizer').mkdir()
+        path, policy = adapter8.publish(torch, root, stage.base, 0, adapter8.fixture(torch, 'zero'))
+        attached, parameters = adapter8.attach(torch, stage.model, path, stage.base, trainable=True)
+        if attached != policy:
+            raise RuntimeError('Attached adapter identity differs')
+        optimizer = torch.optim.AdamW(parameters, lr=LR, betas=BETAS, eps=EPS, weight_decay=0.)
+        state = dict(seed=seed, cap=cap, version=0, policy=policy.receipt(), next_group=0, groups=0, informative=0,
+                     train_tokens=0, qualification_tokens=0, elapsed_s=0., optimizer_sha256=None)
+    admission = Admission()
+    admission.activate(policy)
+    train_ledger = Ledger('train', TOKENS['train'], state['train_tokens'])
+    qual_ledger = Ledger('qualification', TOKENS['qualification'], state['qualification_tokens'])
+    offset = state['elapsed_s']
+    if state['version'] == 0 and state['groups'] == 0:
+        rows = qualification_rows(stage, policy, admission, cap, seed, 0, qual_ledger, out / 'draws.jsonl')
+        write_json(out / 'qualified-v000.json', dict(passed=all(r['numerics']['passed'] for r in rows),
+                   policy=policy.receipt(), rows=rows, memory=snapshot()))
+        if not all(r['numerics']['passed'] for r in rows):
+            raise RuntimeError('Historical FP32 numerical gate failed at v0')
+    max_updates, max_groups = args.max_updates, args.max_groups
+    status = 'group_budget_exhausted'
+    while state['next_group'] < len(schedule):
+        if state['version'] >= max_updates:
+            status = 'update_target_reached'
+            break
+        if state['groups'] >= max_groups:
+            break
+        index = state['next_group']
+        item = schedule[index]
+        task = tasks[item['id']]
+        begin = perf_counter()
+        torch.cuda.reset_peak_memory_stats()
+        ids = prompt(stage.tok, task, stage.data)
+        train_ledger.admit(GROUP * cap)
+        stage.boundary(offset)
+        rows = [stage.sample(policy, admission, f'train-{index}/{i}', ids, s, cap, out / 'draws.jsonl', train_ledger)
+                for i, s in enumerate(item['seeds'])]
+        generated = perf_counter()
+        mixed = award(rows, task)
+        rewarded = perf_counter()
+        compare(stage.model, rows)
+        forward = perf_counter()
+        receipt = dict(group=index, task=task, rows=rows, mixed=mixed, policy=policy.receipt(),
+                       generated=sum(len(r['generated_ids']) for r in rows), generation_s=generated - begin,
+                       reward_s=rewarded - generated, forward_s=forward - rewarded)
+        append(out / 'groups.jsonl', receipt)
+        if not all(r['numerics']['passed'] for r in rows):
+            raise RuntimeError('FP32 agreement failed on a training group')
+        state.update(groups=state['groups'] + 1, informative=state['informative'] + int(mixed),
+                     next_group=index + 1, train_tokens=train_ledger.charged)
+        update = None
+        if mixed:
+            update = step(stage.model, optimizer, parameters, rows, policy, stage.eos, cap)
+            tick = perf_counter()
+            path, new = adapter8.publish(torch, root, stage.base, policy.version + 1, parameters)
+            adapter8.reload(torch, path, new, parameters)
+            optimizer_sha = save_optimizer(optimizer, out / 'optimizer' / f'v{new.version:03}.pt')
+            update['publication_and_reload_s'] = perf_counter() - tick
+            append(out / 'updates.jsonl', dict(group=index, source=policy.receipt(), target=new.receipt(),
+                                               optimizer_sha256=optimizer_sha, **update))
+            admission.activate(new)
+            policy = new
+            tick = perf_counter()
+            check = qualification_rows(stage, policy, admission, cap, seed, policy.version, qual_ledger,
+                                       out / 'draws.jsonl')
+            passed = all(r['numerics']['passed'] for r in check)
+            write_json(out / f'qualified-v{policy.version:03}.json', dict(passed=passed, policy=policy.receipt(),
+                       rows=check, memory=snapshot()))
+            if not passed:
+                raise RuntimeError(f'Historical FP32 numerical gate failed at v{policy.version}')
+            update['post_qualification_s'] = perf_counter() - tick
+            state.update(version=policy.version, policy=policy.receipt(), optimizer_sha256=optimizer_sha,
+                         qualification_tokens=qual_ledger.charged)
+            write_json(out / f'checkpoint-{policy.version:03}.json', dict(policy=policy.receipt(), group=index,
+                       training_seed=seed, update=update, state=state))
+        state['elapsed_s'] = offset + monotonic() - stage.started
+        append(out / 'iterations.jsonl', dict(group=index, mixed=mixed, iteration_s=perf_counter() - begin,
+                                              memory=snapshot(), update=update, state=state))
+        if update is not None:
+            # A resume always restarts from the latest qualified checkpoint and the following schedule row.
+            write_json(state_path, state)
+    state['elapsed_s'] = offset + monotonic() - stage.started
+    write_json(out / 'result.json', dict(status=status, state=state, max_updates=max_updates, max_groups=max_groups,
+                                         memory=snapshot()))
+    return 0
+
+
+def pilot_gate(args):
+    result = read_json(args.out / 'result.json')
+    state = result['state']
+    target = 2 if SMOKE else PILOT_UPDATES
+    projected = state['elapsed_s'] * SEED_UPDATES / max(state['version'], 1)
+    gate = dict(qualified_updates=state['version'] >= target, groups_within_pilot=state['groups'] <= PILOT_GROUPS,
+                projected_seed_seconds=projected, time=projected <= WALL['train'],
+                train_tokens_within=state['train_tokens'] <= TOKENS['train'])
+    gate['passed'] = all(v for k, v in gate.items() if k != 'projected_seed_seconds')
+    write_json(args.out / 'pilot_gate.json', gate)
+    print(f'Pilot gate: {gate}', flush=True)
+    return 0 if gate['passed'] else 44
+
+
+def evaluate(args):
+    stage = Stage(args, 'evaluate')
+    data = stage.data
+    root = args.out / 'policies'
+    root.mkdir()
+    control_path, control = adapter8.publish(torch, root, stage.base, 0, adapter8.fixture(torch, 'zero'))
+    _, parameters = adapter8.attach(torch, stage.model, control_path, stage.base)
+    probe = prompt(stage.tok, data['development'][probe_ids(data)[0]], data)
+    reference = first_logits(stage.model, probe)
+    targets = [('control', control_path, control, None)]
+    initial = []
+    for seed in SEEDS:
+        home = args.runs / f'train-{seed}'
+        state = read_json(home / 'state.json')
+        v0 = adapter8.inspect(home / 'policies/v000', stage.base)
+        adapter8.reload(torch, home / 'policies/v000', v0, parameters)
+        logits = first_logits(stage.model, probe)
+        initial.append(dict(seed=seed, policy=v0.receipt(), identical_to_control=bool(torch.equal(logits, reference))))
+        for version in sorted({0, 8, 16, 24, state['version']}):
+            if version > state['version'] or version == 0:
+                continue
+            path = home / f'policies/v{version:03}'
+            policy = adapter8.inspect(path, stage.base)
+            checkpoint = read_json(home / f'checkpoint-{version:03}.json')
+            qualified = read_json(home / f'qualified-v{version:03}.json')
+            if checkpoint['policy'] != policy.receipt() or not qualified['passed']:
+                raise ValueError('Evaluation checkpoint identity or qualification differs')
+            targets.append((f'{seed}-v{version:03}', path, policy, seed))
+    write_json(args.out / 'zero_adapter_check.json', dict(control=control.receipt(), initial=initial))
+    if not all(row['identical_to_control'] and row['policy'] == control.receipt() for row in initial):
+        raise RuntimeError('Zero-adapter initializations differ from the frozen control')
+    curve_ledger = Ledger('curve', TOKENS['curve'])
+    held_ledger = Ledger('held_out', TOKENS['held_out'])
+    endpoints = {seed: max((t for t in targets if t[3] == seed), key=lambda t: t[2].version) for seed in SEEDS}
+    greedy = data['evaluation']['greedy'][:4] if SMOKE else data['evaluation']['greedy']
+    sampled = data['evaluation']['sampled'][:2] if SMOKE else data['evaluation']['sampled']
+    for name, path, policy, seed in targets:
+        start = perf_counter()
+        adapter8.reload(torch, path, policy, parameters)
+        admission = Admission()
+        admission.activate(policy)
+        sink = args.out / f'{name}.jsonl'
+        version = policy.version
+        if version in (0, 8, 16, 24):
+            for ident in probe_ids(data):
+                task = data['development'][ident]
+                curve_ledger.admit(EVAL_CAP)
+                stage.boundary()
+                row = stage.sample(policy, admission, f'{name}/curve/{ident}', prompt(stage.tok, task, data),
+                                   derived_seed('curve', ident), EVAL_CAP, args.out / f'{name}.curve.jsonl',
+                                   curve_ledger, greedy=True)
+                append(args.out / 'curve.jsonl', dict(target=name, seed=seed, version=version, id=ident,
+                       family=task['family'], level=task['level'], grading=asdict(grade(row['text'], answer(task))),
+                       truncated=row['truncated'], tokens=len(row['generated_ids'])))
+        is_endpoint = seed is None or endpoints[seed][0] == name
+        if not is_endpoint:
+            continue
+        plan = [('greedy', r['id'], r['seed'], 0) for r in greedy]
+        plan += [('sampled', r['id'], s, d) for r in sampled for d, s in enumerate(r['seeds'])]
+        for mode, ident, draw_seed, index in plan:
+            task = data['held_out'][ident]
+            held_ledger.admit(EVAL_CAP)
+            stage.boundary()
+            row = stage.sample(policy, admission, f'{name}/{mode}/{ident}/{index}', prompt(stage.tok, task, data),
+                               draw_seed, EVAL_CAP, args.out / f'{name}.draws.jsonl', held_ledger,
+                               greedy=mode == 'greedy')
+            append(sink, dict(target=name, training_seed=seed, version=version, mode=mode, id=ident, draw=index,
+                              family=task['family'], level=task['level'], text=row['text'],
+                              tokens=len(row['generated_ids']), truncated=row['truncated'],
+                              grading=asdict(grade(row['text'], answer(task)))))
+        write_json(args.out / f'{name}.json', dict(policy=policy.receipt(), training_seed=seed, version=version,
+                   endpoint=is_endpoint, seconds=perf_counter() - start, memory=snapshot()))
+    write_json(args.out / 'result.json', dict(status='evaluated', curve_tokens=curve_ledger.charged,
+               held_out_tokens=held_ledger.charged, endpoints={s: t[0] for s, t in endpoints.items()},
+               elapsed_s=monotonic() - stage.started))
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('screen', 'confirm', 'qualify', 'train', 'pilot-gate', 'evaluate'))
+    parser.add_argument('--model', type=Path)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--calibration', type=Path)
+    parser.add_argument('--runs', type=Path)
+    parser.add_argument('--kind', choices=('v0', 'synthetic'))
+    parser.add_argument('--seed', type=int, choices=SEEDS)
+    parser.add_argument('--max-updates', type=int, choices=range(1, SEED_UPDATES + 1))
+    parser.add_argument('--max-groups', type=int, choices=range(1, SEED_GROUPS + 1))
+    args = parser.parse_args()
+    if args.action == 'pilot-gate':
+        return pilot_gate(args)
+    if args.action == 'train':
+        args.out.mkdir(exist_ok=True)
+    else:
+        args.out.mkdir(exist_ok=False)
+    return dict(screen=screen, confirm=confirm, qualify=qualify, train=train, evaluate=evaluate)[args.action](args)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
