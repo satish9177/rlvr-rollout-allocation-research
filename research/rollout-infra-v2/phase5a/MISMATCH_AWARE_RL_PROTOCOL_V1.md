@@ -1,0 +1,35 @@
+# Mismatch-aware gradient qualification V1
+
+**Proposed.** This protocol qualifies a finite-support off-policy gradient and its cost. It starts with a frozen Hugging Face FP32 model and controlled behavior distributions. Phase 4E stays closed as NO-GO under its own `0.05` maximum and `0.02` mean per-response gates. Any live vLLM-backed update needs a later protocol, verified policy synchronization and its own approval.
+
+## Target and behavior
+
+Use the pinned Qwen3-0.6B checkpoint, adapter v000 and one fixed trainer geometry from the HF reference path. Select eight development prompts, one per family and level, using the lowest ID in the [frozen bank](hf_arithmetic_bank_v3.json). For gold rational `r`, use answer choices `[r−1, r, r+1, r+2]` rotated left by `derived_seed("choices", prompt_id) % 4`. Assign the rotated list to `AA, AB, BA, BB` in that order, rendered as two space-prefixed labels. Before scoring, verify that appending ` A` or ` B` produces exactly one new, distinct token at each reached prefix in the pinned tokenizer and leaves the previous IDs intact. The two-decision grammar decodes to four outcomes. Append the pinned EOS at probability one under both distributions after the second decision, record the EOS position with log probability zero, and cap responses at three tokens. Freeze and hash the rendered IDs, choice construction, label map and EOS rule before generation. The exact-rational verifier assigns binary rewards.
+
+Define `p0` using FP32 trainer logits normalized over the legal choices at each prefix. Define the near and stress behaviors as a normalized logit tilt on the higher-ID legal token, adding respectively `+0.125` and `+2.0` before normalization at both decisions, then mixing each probability vector with 1% uniform mass. Sample the resulting `q` with an instrumented categorical draw. Log both entries of the vector passed to the sampler, selected `log q`, exact IDs, prompt and policy hashes, draw seed and EOS rule. Independently reconstruct `q` from saved source logits, the tilt and the mixing rule. The stress lane exposes failure modes and is excluded from promotion on the basis of the near lane.
+
+Each group consists of four independent draws under one frozen distribution conditional on the prompt. Preserve homogeneous groups as zero estimator contributions and count them in denominators. If a backend uses shared stochastic state or admission-dependent distributions, the product of independent trajectory probabilities is a different measure. In that case record the correct joint conditional law or stop. For every target-positive path check that behavior mass is positive. Censoring, hard-filtered support and dropping sampled EOS violate the stated comparison unless the finite target and behavior are defined over the same resulting outcomes.
+
+## Estimand and comparison
+
+For group `g`, let `A_i(g)` be the reward minus group mean divided by population standard deviation plus `1e-8`. Let `T(g)` be the total sampled length. Freeze the advantages, lengths, behavior probabilities and weights. Evaluate the gradient at `θ0` of the surrogate with on-policy group measure `p0^4` and integrand `Σ_i A_i(g) log pθ(y_i) / T(g)`. Differentiate the log probabilities only. This is a group-relative surrogate at the reference policy. PPO clipping, KL penalties, multiple epochs, sample-conditioned group admission and adaptive budgets would define different comparisons.
+
+Enumerate all `4^4 = 256` groups per prompt and compute the on-policy gradient. Evaluate:
+
+- Uncorrected, exact joint weighting `∏ᵢ p0(yᵢ)/q(yᵢ)`, per-member exact path ratios and upper-capped joint or sequence ratios at 2.
+- Token TIS at 2 and calibrated IS with `λ=1` and `κ=0.005` using the trainer's selected-token probability after the same support restriction.
+- Conditional reference that exactly integrates `A_i(g)/T(g)` over the other three target draws and uses the exact path ratio for member `i`. Its computational cost is acceptable only because the candidate space is small. Record enumeration cost separately and charge it to any efficiency comparison.
+
+Use path probabilities including every sampled action. Derive a finite vector over legal trainer logits and verify it against autodiff or central finite differences. Follow with eight independent Monte Carlo replications of 4,096 groups per prompt and lane, using [the frozen CPU seed list](estimators.py) salted by prompt ID and lane. Use shared group draws across methods within a replication. Sampling these groups from the frozen probability tables is CPU work. A future HF GPU dry run may use at most 128 actual short sampled trajectories (384 generated tokens), one process of at most 240 seconds, and a 1.25 GiB minimum measured free VRAM. Compare empirical draws with the instrumented probability path. Keep zeros and stop on any unsupported action, nonfinite probability or identity mismatch. Save enumerated gradients, empirical results by seed and prompt, likelihood-ratio quantiles and concentration, policy identity and all terminal events.
+
+## Independent acceptance
+
+| Check | Criterion |
+| --- | --- |
+| Probability fidelity | Capture/reconstruction selected-log-probability error ≤ `1e-5` at every exercised decision. Complete legal-support coverage and sampler identity. |
+| Reference math | Exact joint and conditional gradients agree with the finite on-policy oracle to absolute L2 ≤ `1e-8` in FP64. The differentiable trainer implementation agrees with the independently enumerated reference-gradient vector to relative L2 ≤ `0.005` on nonzero reference vectors. Report absolute L2 for any zero reference vector, with a `1e-8` bound. |
+| Near-lane screening | Evaluate every prespecified prompt. For a candidate to advance, require exact relative gradient error ≤ 0.10, cosine ≥ 0.99 and same-unit ESS fraction ≥ 0.50 in each nonzero-reference prompt. Report gradient norm error and require the Monte Carlo RMSE from the candidate's enumerated mean ≤ 1.5 times its predicted RMS. Keep group ESS as an independent diagnostic even for methods using token or path weights. |
+| Efficiency | Report variance trace, MSE at 4,096 groups, sampler and scorer cost, wall time and peak memory. A correction is worth an expanded test only if it improves near-lane MSE over the uncorrected estimator at the same draw and compute budget. Report matched-draw and matched-wall estimates separately. |
+| Stress behavior | Publish the actual bias, cosine, ESS and weight tails. Exclude a stress configuration from subsequent optimization when the near-lane bounds fail there. An exact gradient in expectation with collapsed ESS is a failed practical configuration. |
+
+This phase authorizes no optimizer step. Any future test of still-frozen vLLM as the behavior engine needs a separate versioned sampler and raw-score protocol, the same auditable support and the same independent reference. Numerical batch invariance, accurate behavior probabilities and a usable off-policy gradient are three separate measured properties.

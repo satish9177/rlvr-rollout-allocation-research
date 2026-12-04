@@ -1,0 +1,408 @@
+[
+  {
+    "repo": "thinking-machines-lab/batch_invariant_ops",
+    "revision": "f22b1fbe534b1fe045080f44a970a441caaf3c4f",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/thinking-machines-lab/batch_invariant_ops/f22b1fbe534b1fe045080f44a970a441caaf3c4f/README.md",
+    "sha256": "314d09d5122a34e43f02f58f9a5c7407b89e8bd39416a83084c7bdf2c40ebf9d"
+  },
+  {
+    "repo": "thinking-machines-lab/batch_invariant_ops",
+    "revision": "f22b1fbe534b1fe045080f44a970a441caaf3c4f",
+    "path": "batch_invariant_ops/__init__.py",
+    "url": "https://raw.githubusercontent.com/thinking-machines-lab/batch_invariant_ops/f22b1fbe534b1fe045080f44a970a441caaf3c4f/batch_invariant_ops/__init__.py",
+    "sha256": "59d21478b9586d8cce469a51cfb149a29748b25662cbedab52b113d59cf7cc20"
+  },
+  {
+    "repo": "thinking-machines-lab/batch_invariant_ops",
+    "revision": "f22b1fbe534b1fe045080f44a970a441caaf3c4f",
+    "path": "batch_invariant_ops/batch_invariant_ops.py",
+    "url": "https://raw.githubusercontent.com/thinking-machines-lab/batch_invariant_ops/f22b1fbe534b1fe045080f44a970a441caaf3c4f/batch_invariant_ops/batch_invariant_ops.py",
+    "sha256": "dec3895a6d8ebdde31a1007f68d8f6fa562f3af2f96fee94c647075078811ddb"
+  },
+  {
+    "repo": "thinking-machines-lab/batch_invariant_ops",
+    "revision": "f22b1fbe534b1fe045080f44a970a441caaf3c4f",
+    "path": "deterministic_vllm_inference.py",
+    "url": "https://raw.githubusercontent.com/thinking-machines-lab/batch_invariant_ops/f22b1fbe534b1fe045080f44a970a441caaf3c4f/deterministic_vllm_inference.py",
+    "sha256": "fef1b7b5d3bb74009918fda9eddb2c6a0cf08cc03d79a300e16c575473fc7d97"
+  },
+  {
+    "repo": "thinking-machines-lab/batch_invariant_ops",
+    "revision": "f22b1fbe534b1fe045080f44a970a441caaf3c4f",
+    "path": "pyproject.toml",
+    "url": "https://raw.githubusercontent.com/thinking-machines-lab/batch_invariant_ops/f22b1fbe534b1fe045080f44a970a441caaf3c4f/pyproject.toml",
+    "sha256": "029e7197d4ff7ff5675fcea1d5022ba8a90622fba80469025eba7a3000fa36ea"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "benchmarks/benchmark_batch_invariance.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/benchmarks/benchmark_batch_invariance.py",
+    "sha256": "6c5f2fdfbdeb0c9356aeb1de3d829a9215811c1e7b45d4bdbbcd13a89e613bcd"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "docs/features/batch_invariance.md",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/docs/features/batch_invariance.md",
+    "sha256": "b8b6e02b85866a8b507cc8f5430e3c62a00659e4795a04981ad27a96119bdf27"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "examples/rl/batch_invariance/reproducibility_offline.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/examples/rl/batch_invariance/reproducibility_offline.py",
+    "sha256": "c08b022eb0ce763bf307b84e4a594fac419c52fc893c25252e48f703141b38f5"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "pyproject.toml",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/pyproject.toml",
+    "sha256": "f6a0a40cec7a97a2eaeac89256d39036cb94081aad1b6e05ebda9071ec10b3d9"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "requirements/build/cuda.txt",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/requirements/build/cuda.txt",
+    "sha256": "2b2d207d44b03d409a6c09eee0df5bc01782d93ccf1f48deb9af361cef6d9aa1"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "requirements/cuda.txt",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/requirements/cuda.txt",
+    "sha256": "bb71463bce8c9544726c246b9e45ebbcf1e538f87436fc9c9e5224f3a624a2a7"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "setup.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/setup.py",
+    "sha256": "9455687555cf12f7513723fecaa3a3e13bc75fd02f9ae9d9906529c4288276ac"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/lora/test_lora_shrink_batch_invariant.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/lora/test_lora_shrink_batch_invariant.py",
+    "sha256": "37d2dc395e6d4d94af435b82d841ac13c918efa1b70ce73f293988d1130f8b0f"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/v1/determinism/test_batch_invariance.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/v1/determinism/test_batch_invariance.py",
+    "sha256": "90d603db83c7a6a43fe0ecb4361034e17a6575c235b59d521a825e8ced008e63"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/v1/determinism/test_batch_invariance_vlm.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/v1/determinism/test_batch_invariance_vlm.py",
+    "sha256": "ab247d18a27b17007d0afc4ac050daa20ec55590b7932c8aaadae28073ba6767"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/v1/determinism/test_cutlass_batch_invariance.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/v1/determinism/test_cutlass_batch_invariance.py",
+    "sha256": "1a1a902c47d88680603e5ccd063ac500cb31a12e694c16ae66154e91ca4e7cae"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/v1/determinism/test_fused_allreduce_rms_norm_batch_invariant.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/v1/determinism/test_fused_allreduce_rms_norm_batch_invariant.py",
+    "sha256": "11cd23144f64bda617c97226e6161a1c241f495b8cedfd3017fdc0ee47b30a5d"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/v1/determinism/test_matmul_batch_invariant.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/v1/determinism/test_matmul_batch_invariant.py",
+    "sha256": "cddc4595dbb67cdbf662ef9a0ccc880afc528d493a4a0537fb0830f7b98c2159"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/v1/determinism/test_mx_linear_batch_invariant.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/v1/determinism/test_mx_linear_batch_invariant.py",
+    "sha256": "5034025ce3b54d510ebff16f44559227f9a05f54dd5d75186b11e19fa06f3c3d"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/v1/determinism/test_nvfp4_batch_invariant.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/v1/determinism/test_nvfp4_batch_invariant.py",
+    "sha256": "449f65397a4e136a1948436fdf48739bac43476c454f15344e4f1fdca3d56e7f"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/v1/determinism/test_online_batch_invariance.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/v1/determinism/test_online_batch_invariance.py",
+    "sha256": "21e2a86027fd037401903be98ff0e00e71cfcea5817717516dd84c11d97c0d66"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/v1/determinism/test_rms_norm_batch_invariant.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/v1/determinism/test_rms_norm_batch_invariant.py",
+    "sha256": "593ded9611c4bbc3dd1867460ca124be61fe87461384fb78e9bdac7ecf86f989"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "tests/v1/determinism/test_xpu_batch_invariant_ut.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/tests/v1/determinism/test_xpu_batch_invariant_ut.py",
+    "sha256": "6024c5e20c4678ff7afe5fa69cd636b84034d25e8bd08e1ea21dfabff28471b7"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "vllm/config/attention.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/vllm/config/attention.py",
+    "sha256": "28d17a8bf2223645b8cf13f11900e7d27564298e86aafe3878f3b6c37551db23"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "vllm/config/kernel.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/vllm/config/kernel.py",
+    "sha256": "1c47212f6d176a7837dbccbdfb34ee5f070932aaa5f7cbceee2ca5c548e9ef0a"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "vllm/envs.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/vllm/envs.py",
+    "sha256": "1ed849ce93b5fc396f2ecfa86773710a3bee339c5b305884ba62f3a7587bd32f"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "vllm/model_executor/determinism/batch_invariant.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/vllm/model_executor/determinism/batch_invariant.py",
+    "sha256": "94d52b1461bfb8982cc9fa7f1b7fb33b5b97cba4d033c52d534a138af79fa85c"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "vllm/model_executor/determinism/batch_invariant_configs.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/vllm/model_executor/determinism/batch_invariant_configs.py",
+    "sha256": "c76c3f24aaab067a72b869c73e5c767c08418e162508290a41ee79217abc4bb3"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "vllm/platforms/cuda.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/vllm/platforms/cuda.py",
+    "sha256": "1d712bb004d3a44c8745ccc73c7b28c13258441b84f02daceee77db85eb40916"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "vllm/sampling_params.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/vllm/sampling_params.py",
+    "sha256": "020e2efad55eb5d24453356ab6e7af830f878243f13ca4a925a40bce0384dd34"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "vllm/v1/attention/backends/flash_attn.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/vllm/v1/attention/backends/flash_attn.py",
+    "sha256": "f565d562cb6f894ef404908b29d5dbaed93e35b437b31efacbe26a668fadb205"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "436f5d674a70b9194e7188c3d0d65a26d9a09f61",
+    "path": "vllm/v1/attention/backends/utils.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/436f5d674a70b9194e7188c3d0d65a26d9a09f61/vllm/v1/attention/backends/utils.py",
+    "sha256": "74e0229dfdb39ecbae45c766ff620086bf4ee727cead68f93d8dc6a9a480f1ab"
+  },
+  {
+    "repo": "verl-project/verl",
+    "revision": "acaee214fc1a9af4802718effb02e6995a30dfab",
+    "path": "docs/algo/rollout_corr.md",
+    "url": "https://raw.githubusercontent.com/verl-project/verl/acaee214fc1a9af4802718effb02e6995a30dfab/docs/algo/rollout_corr.md",
+    "sha256": "8f5d1da7d294b143e407225a7bfdd973ae8519a503539a99711a1dba732635c4"
+  },
+  {
+    "repo": "verl-project/verl",
+    "revision": "acaee214fc1a9af4802718effb02e6995a30dfab",
+    "path": "docs/algo/rollout_corr_math.md",
+    "url": "https://raw.githubusercontent.com/verl-project/verl/acaee214fc1a9af4802718effb02e6995a30dfab/docs/algo/rollout_corr_math.md",
+    "sha256": "da6b8d6b7d2c872f9dcb983f29de3f906b1eef625f6af4d4b8ad908b0458b2f4"
+  },
+  {
+    "repo": "verl-project/verl",
+    "revision": "acaee214fc1a9af4802718effb02e6995a30dfab",
+    "path": "examples/rollout_correction/run_qwen2_5_0_5b_score_centering_fsdp.sh",
+    "url": "https://raw.githubusercontent.com/verl-project/verl/acaee214fc1a9af4802718effb02e6995a30dfab/examples/rollout_correction/run_qwen2_5_0_5b_score_centering_fsdp.sh",
+    "sha256": "dddee866757386a9632c1e8bfebd74376aaec7035b641c8f4e5406fe446bc3af"
+  },
+  {
+    "repo": "verl-project/verl",
+    "revision": "acaee214fc1a9af4802718effb02e6995a30dfab",
+    "path": "examples/rollout_correction/run_qwen2_5_7b_fsdp.sh",
+    "url": "https://raw.githubusercontent.com/verl-project/verl/acaee214fc1a9af4802718effb02e6995a30dfab/examples/rollout_correction/run_qwen2_5_7b_fsdp.sh",
+    "sha256": "e4dc870c57982aae26cc684f97eb71375e17cc679dd58873f1a0195da41cf348"
+  },
+  {
+    "repo": "verl-project/verl",
+    "revision": "acaee214fc1a9af4802718effb02e6995a30dfab",
+    "path": "examples/rollout_correction/run_qwen2_5_7b_fsdp_multi_rs.sh",
+    "url": "https://raw.githubusercontent.com/verl-project/verl/acaee214fc1a9af4802718effb02e6995a30dfab/examples/rollout_correction/run_qwen2_5_7b_fsdp_multi_rs.sh",
+    "sha256": "f8d158ec412dfa9dd103869164351fb46d8e8a98039fe5e75488df9bcef23731"
+  },
+  {
+    "repo": "verl-project/verl",
+    "revision": "acaee214fc1a9af4802718effb02e6995a30dfab",
+    "path": "examples/rollout_correction/run_qwen3_30b_score_centering_megatron.sh",
+    "url": "https://raw.githubusercontent.com/verl-project/verl/acaee214fc1a9af4802718effb02e6995a30dfab/examples/rollout_correction/run_qwen3_30b_score_centering_megatron.sh",
+    "sha256": "5dc52befadb985e511cbb40e33d3a242ba864b69c26f67dca8afd98fb253ad08"
+  },
+  {
+    "repo": "verl-project/verl",
+    "revision": "acaee214fc1a9af4802718effb02e6995a30dfab",
+    "path": "verl/trainer/config/algorithm/rollout_correction.yaml",
+    "url": "https://raw.githubusercontent.com/verl-project/verl/acaee214fc1a9af4802718effb02e6995a30dfab/verl/trainer/config/algorithm/rollout_correction.yaml",
+    "sha256": "9c0a6a7d1258fb07d2f7006dfa9c1958fb7b08d52995d44fc77a163606cb88fd"
+  },
+  {
+    "repo": "verl-project/verl",
+    "revision": "acaee214fc1a9af4802718effb02e6995a30dfab",
+    "path": "verl/trainer/ppo/core_algos.py",
+    "url": "https://raw.githubusercontent.com/verl-project/verl/acaee214fc1a9af4802718effb02e6995a30dfab/verl/trainer/ppo/core_algos.py",
+    "sha256": "94e3a5afbd0872266b44e31b50ab924705e6a4f901d49117369631902c6930f7"
+  },
+  {
+    "repo": "verl-project/verl",
+    "revision": "acaee214fc1a9af4802718effb02e6995a30dfab",
+    "path": "verl/trainer/ppo/rollout_corr_helper.py",
+    "url": "https://raw.githubusercontent.com/verl-project/verl/acaee214fc1a9af4802718effb02e6995a30dfab/verl/trainer/ppo/rollout_corr_helper.py",
+    "sha256": "b2d39eba4e84675634ee834c9b693a9ede0f15514b84cee24cd25c2fdcf5af25"
+  },
+  {
+    "repo": "verl-project/verl",
+    "revision": "acaee214fc1a9af4802718effb02e6995a30dfab",
+    "path": "verl/workers/config/rollout_correction.py",
+    "url": "https://raw.githubusercontent.com/verl-project/verl/acaee214fc1a9af4802718effb02e6995a30dfab/verl/workers/config/rollout_correction.py",
+    "sha256": "94cccaf1efd9c912e13ce7e03b58ce342dbbef1a0b2f670473d0f3355a1218c9"
+  },
+  {
+    "repo": "THUDM/slime",
+    "revision": "8ec3d9edd9d19ac08e989770dad502f9e3d4db89",
+    "path": "slime/backends/megatron_utils/loss.py",
+    "url": "https://raw.githubusercontent.com/THUDM/slime/8ec3d9edd9d19ac08e989770dad502f9e3d4db89/slime/backends/megatron_utils/loss.py",
+    "sha256": "3d6a9017788a61086e27dab7b931b18aa9defd30994d4a68d8e700e69092cc0a"
+  },
+  {
+    "repo": "THUDM/slime",
+    "revision": "8ec3d9edd9d19ac08e989770dad502f9e3d4db89",
+    "path": "slime/rollout/sglang_rollout.py",
+    "url": "https://raw.githubusercontent.com/THUDM/slime/8ec3d9edd9d19ac08e989770dad502f9e3d4db89/slime/rollout/sglang_rollout.py",
+    "sha256": "ccca29acba0ebbcc759c1e26d80218bba9011d68eca04e3bc404050026f6bee6"
+  },
+  {
+    "repo": "THUDM/slime",
+    "revision": "8ec3d9edd9d19ac08e989770dad502f9e3d4db89",
+    "path": "slime/utils/arguments.py",
+    "url": "https://raw.githubusercontent.com/THUDM/slime/8ec3d9edd9d19ac08e989770dad502f9e3d4db89/slime/utils/arguments.py",
+    "sha256": "046d825b225ebd77594c35ffbc049f2309f65a8cdafc14e9f806d06cb82d100c"
+  },
+  {
+    "repo": "THUDM/slime",
+    "revision": "8ec3d9edd9d19ac08e989770dad502f9e3d4db89",
+    "path": "slime/utils/ppo_utils.py",
+    "url": "https://raw.githubusercontent.com/THUDM/slime/8ec3d9edd9d19ac08e989770dad502f9e3d4db89/slime/utils/ppo_utils.py",
+    "sha256": "fce003ac385badbe6946732ef4137bd968a823b0d51f52cc1903ebd8bb61e0ba"
+  },
+  {
+    "repo": "THUDM/slime",
+    "revision": "8ec3d9edd9d19ac08e989770dad502f9e3d4db89",
+    "path": "slime/utils/score_centering.py",
+    "url": "https://raw.githubusercontent.com/THUDM/slime/8ec3d9edd9d19ac08e989770dad502f9e3d4db89/slime/utils/score_centering.py",
+    "sha256": "ea2aec59446c481f800719e69e566cfe6e0cd777c745819d9a3caacaa0c46358"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "b8b302cde434df8c9289a2b465406b47ebab1c2d",
+    "path": "vllm/envs.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/b8b302cde434df8c9289a2b465406b47ebab1c2d/vllm/envs.py",
+    "sha256": "a70016521a542d7bfa4884c0f9c3efc74df8cd030f5971a58774a87ab35d3803"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "439368496db48d8f992ba8c606a0c0b1eebbfa69",
+    "path": "vllm/envs.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/439368496db48d8f992ba8c606a0c0b1eebbfa69/vllm/envs.py",
+    "sha256": "b0229a9d64628d1b4fa406e81333253107f01b25a2c8b8c4118cb5057d7c6162"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "439368496db48d8f992ba8c606a0c0b1eebbfa69",
+    "path": "requirements/cuda.txt",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/439368496db48d8f992ba8c606a0c0b1eebbfa69/requirements/cuda.txt",
+    "sha256": "e424595c46a0a9b1d126911a89a53e99892f7178cabab6a201750905ec335e7a"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "275de34170654274616082721348b7edd9741d32",
+    "path": "vllm/envs.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/275de34170654274616082721348b7edd9741d32/vllm/envs.py",
+    "sha256": "b0229a9d64628d1b4fa406e81333253107f01b25a2c8b8c4118cb5057d7c6162"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "275de34170654274616082721348b7edd9741d32",
+    "path": "requirements/cuda.txt",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/275de34170654274616082721348b7edd9741d32/requirements/cuda.txt",
+    "sha256": "e424595c46a0a9b1d126911a89a53e99892f7178cabab6a201750905ec335e7a"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "4fd9d6a85c00ac0186aa9abbeff73fc2ac6c721e",
+    "path": "vllm/envs.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/4fd9d6a85c00ac0186aa9abbeff73fc2ac6c721e/vllm/envs.py",
+    "sha256": "c410750a5ef04998d0852a2fac0c632a96f6e935c769d22941c6558b730d5161"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "4fd9d6a85c00ac0186aa9abbeff73fc2ac6c721e",
+    "path": "requirements/cuda.txt",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/4fd9d6a85c00ac0186aa9abbeff73fc2ac6c721e/requirements/cuda.txt",
+    "sha256": "a3f1571e54c4031cf0638f76ee90549b0a2a1a2216a7118cd70a3c6a7f19c158"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "72506c98349d6bcd32b4e33eec7b5513453c1502",
+    "path": "vllm/envs.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/72506c98349d6bcd32b4e33eec7b5513453c1502/vllm/envs.py",
+    "sha256": "a749ba3ee88b088e6ed4c68ad3aa4b334e1fd45ee36d42b2eff62f6d7e65916c"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "72506c98349d6bcd32b4e33eec7b5513453c1502",
+    "path": "requirements/cuda.txt",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/72506c98349d6bcd32b4e33eec7b5513453c1502/requirements/cuda.txt",
+    "sha256": "a3f1571e54c4031cf0638f76ee90549b0a2a1a2216a7118cd70a3c6a7f19c158"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "b17039bccc17b94a2ea107272ad7bc93508708df",
+    "path": "vllm/envs.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/b17039bccc17b94a2ea107272ad7bc93508708df/vllm/envs.py",
+    "sha256": "edbc5a89f456a59f4173caf0eab838b8d3ecc3e590162a385a0939046dccd9d7"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "revision": "b17039bccc17b94a2ea107272ad7bc93508708df",
+    "path": "requirements/cuda.txt",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/b17039bccc17b94a2ea107272ad7bc93508708df/requirements/cuda.txt",
+    "sha256": "a2ff165b20082caefdca54615674c7c654bbb6c7e5d42443d0861a0965922ddc"
+  }
+]
