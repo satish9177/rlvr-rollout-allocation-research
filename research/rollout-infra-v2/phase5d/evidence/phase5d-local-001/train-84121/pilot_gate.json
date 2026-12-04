@@ -1,0 +1,8 @@
+{
+  "qualified_updates": true,
+  "groups_within_pilot": true,
+  "projected_seed_seconds": 233.94402278099997,
+  "time": true,
+  "train_tokens_within": true,
+  "passed": true
+}

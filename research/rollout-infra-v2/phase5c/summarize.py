@@ -99,6 +99,11 @@ def training(run, seed):
                 min_free_gib=min(i['memory']['free'] for i in iterations) / 2**30)
 
 
+def first(run, *names):
+    """The first existing path among the pipeline layout and the per-job layout."""
+    return next((run / n for n in names if (run / n).exists()), run / names[0])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run', type=Path)
@@ -106,16 +111,18 @@ def main():
     args = parser.parse_args()
     run = args.run
     summary = dict(run=run.name)
-    for name, file in (('screen', 'screen/screen.json'), ('confirm', 'confirm/calibration.json')):
-        if (run / file).exists():
-            data = load(run / file)
+    for name, files in (('screen', ('screen/screen.json',)),
+                        ('confirm', ('confirm/calibration.json', 'd-confirm/calibration/calibration.json'))):
+        path = first(run, *files)
+        if path.exists():
+            data = load(path)
             summary[name] = {k: data[k] for k in data if k not in ('prompts', 'policy', 'prefix_checks')}
             if name == 'confirm':
                 checks = data['prefix_checks']
                 summary[name]['prefix_checks'] = dict(n=len(checks), all_equal=all(c['equal_ids'] for c in checks),
                                                       max_logp_diff=max(c['max_logp_diff'] for c in checks))
     for kind in ('v0', 'synthetic'):
-        path = run / f'qualify-{kind}/qualification.json'
+        path = first(run, f'qualify-{kind}/qualification.json', f'd-qualify/qualify-{kind}/qualification.json')
         if path.exists():
             q = load(path)
             summary[f'qualify_{kind}'] = dict(passed=q['passed'], trainable=q['trainable'],
@@ -125,7 +132,7 @@ def main():
     if (run / 'train-84121/pilot_gate.json').exists():
         summary['pilot_gate'] = load(run / 'train-84121/pilot_gate.json')
     summary['training'] = [training(run, s) for s in SEEDS if (run / f'train-{s}/groups.jsonl').exists()]
-    evaluation = run / 'evaluate'
+    evaluation = first(run, 'evaluate', 'evaluate-d/evaluate')
     if (evaluation / 'result.json').exists():
         result = load(evaluation / 'result.json')
         control = outcomes(evaluation / 'control.jsonl')

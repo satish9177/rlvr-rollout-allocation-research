@@ -1,0 +1,4 @@
+qualify-v0 start 2026-12-04T17:54:13Z
+qualify-v0 exit=0 2026-12-04T17:54:27Z
+qualify-synthetic start 2026-12-04T17:54:27Z
+qualify-synthetic exit=0 2026-12-04T17:54:41Z

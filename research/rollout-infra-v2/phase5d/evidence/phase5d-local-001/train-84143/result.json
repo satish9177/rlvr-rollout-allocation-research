@@ -1,0 +1,30 @@
+{
+  "status": "update_target_reached",
+  "state": {
+    "seed": 84143,
+    "cap": 32,
+    "version": 24,
+    "policy": {
+      "version": 24,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "a735b962c3af436a4e5babbc884e6911bcc9694422b5d49d1e10bc332c5dc6dd"
+    },
+    "next_group": 53,
+    "groups": 53,
+    "informative": 24,
+    "train_tokens": 2698,
+    "qualification_tokens": 809,
+    "elapsed_s": 211.20548133900002,
+    "optimizer_sha256": "f31d2b91cd84977e5c02f7d712289d262e3f869c898807feb8697dfc3dc29cc9"
+  },
+  "max_updates": 24,
+  "max_groups": 96,
+  "memory": {
+    "free": 4318035968,
+    "total": 8546484224,
+    "peak_allocated": 2584161792,
+    "peak_reserved": 3049259008,
+    "peak_rss_kib": 5335400,
+    "guest_available_kib": 15550948
+  }
+}

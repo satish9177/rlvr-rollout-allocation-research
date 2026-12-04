@@ -1,0 +1,17 @@
+{
+  "seed": 84121,
+  "cap": 32,
+  "version": 24,
+  "policy": {
+    "version": 24,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "327d4869450b518de39183dbaf776894356244f19cde27100d6c0582ab996211"
+  },
+  "next_group": 60,
+  "groups": 60,
+  "informative": 24,
+  "train_tokens": 3200,
+  "qualification_tokens": 815,
+  "elapsed_s": 245.26741685000002,
+  "optimizer_sha256": "9188e2bf30881d7186bf122e652cc3572e9d1949812814e850d7e97f519da903"
+}

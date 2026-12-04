@@ -1,0 +1,42 @@
+{
+  "control": {
+    "greedy:parsed_correct": 61,
+    "greedy:parsed_wrong": 16,
+    "greedy:semantically_false": 5,
+    "greedy:syntactically_unparseable": 14,
+    "sampled:parsed_correct": 38,
+    "sampled:parsed_wrong": 16,
+    "sampled:semantically_false": 4,
+    "sampled:syntactically_unparseable": 6
+  },
+  "84121-v024": {
+    "greedy:parsed_correct": 66,
+    "greedy:parsed_wrong": 15,
+    "greedy:semantically_false": 4,
+    "greedy:syntactically_unparseable": 11,
+    "sampled:parsed_correct": 43,
+    "sampled:parsed_wrong": 12,
+    "sampled:semantically_false": 4,
+    "sampled:syntactically_unparseable": 5
+  },
+  "84143-v024": {
+    "greedy:parsed_correct": 75,
+    "greedy:parsed_wrong": 10,
+    "greedy:semantically_false": 1,
+    "greedy:syntactically_unparseable": 10,
+    "sampled:parsed_correct": 44,
+    "sampled:parsed_wrong": 15,
+    "sampled:semantically_false": 2,
+    "sampled:syntactically_unparseable": 3
+  },
+  "84163-v024": {
+    "greedy:parsed_correct": 75,
+    "greedy:parsed_wrong": 12,
+    "greedy:semantically_false": 3,
+    "greedy:syntactically_unparseable": 6,
+    "sampled:parsed_correct": 43,
+    "sampled:parsed_wrong": 14,
+    "sampled:semantically_false": 3,
+    "sampled:syntactically_unparseable": 4
+  }
+}
