@@ -34,8 +34,21 @@ inputs=(
 )
 revision=$(git -C "$repo" rev-parse HEAD)
 printf '%s\n' "$revision" > "$out/revision.txt"
-git -C "$repo" archive "$revision" -- "${inputs[@]}" | tar -x -C "$src"
+# The Windows checkout is a partial clone. Resolve object IDs without opening
+# absent blobs, then verify each existing checkout file against its Git identity.
+export GIT_NO_LAZY_FETCH=1
+stage_start=$(date +%s.%N)
+printf 'staging_start_unix=%s\n' "$stage_start" > "$out/staging.txt"
+for path in "${inputs[@]}"; do
+    expected=$(git -C "$repo" rev-parse "$revision:$path")
+    actual=$(git -C "$repo" hash-object --path="$path" "$path")
+    [[ $actual == "$expected" ]]
+    mkdir -p "$src/$(dirname "$path")"
+    cp "$repo/$path" "$src/$path"
+    [[ $(git -C "$repo" hash-object --path="$path" "$src/$path") == "$expected" ]]
+done
 (cd "$src" && sha256sum "${inputs[@]}") > "$out/source.sha256"
+printf 'staging_end_unix=%s\n' "$(date +%s.%N)" >> "$out/staging.txt"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false CUDA_MODULE_LOADING=LAZY TZ=UTC
 export CUDA_VISIBLE_DEVICES=0 CUDA_DEVICE_ORDER=PCI_BUS_ID OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 export CUDA_CACHE_PATH="$cache/cuda" TRITON_CACHE_DIR="$cache/triton" TORCHINDUCTOR_CACHE_DIR="$cache/inductor"
