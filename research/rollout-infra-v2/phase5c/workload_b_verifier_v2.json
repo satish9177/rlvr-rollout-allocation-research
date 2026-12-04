@@ -7,7 +7,7 @@
   "verifier": "arithmetic_v2",
   "verifier_source": {
     "file": "phase5c/arithmetic_v2.py",
-    "sha256": "8d95207f0f057db8396568a9d2dfd69870cf4fe74bc03615c2f6e5adb8e28a36",
+    "sha256": "995ad55ff409a73411b2200a0730480038bdf7e0ef94dfe5d65f02efe0cbdbf2",
     "tests": "phase5c/test_arithmetic_v2.py"
   },
   "prompt_rule": "user content = question + suffix, exactly as the Phase 4D answer-only runner concatenated them",
