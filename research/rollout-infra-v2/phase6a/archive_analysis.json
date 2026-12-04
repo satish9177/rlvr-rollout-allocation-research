@@ -1,0 +1,369 @@
+{
+  "groups": 169,
+  "draws": 676,
+  "per_seed": {
+    "84121": {
+      "groups": 60,
+      "informative": 24,
+      "updates": 24,
+      "training_tokens": 3200,
+      "qualification_tokens": 815,
+      "qualification_versions": 25
+    },
+    "84143": {
+      "groups": 53,
+      "informative": 24,
+      "updates": 24,
+      "training_tokens": 2698,
+      "qualification_tokens": 809,
+      "qualification_versions": 25
+    },
+    "84163": {
+      "groups": 56,
+      "informative": 24,
+      "updates": 24,
+      "training_tokens": 2947,
+      "qualification_tokens": 816,
+      "qualification_versions": 25
+    }
+  },
+  "outcomes": {
+    "all_correct": 53,
+    "all_incorrect": 44,
+    "mixed_1of4": 25,
+    "mixed_2of4": 23,
+    "mixed_3of4": 24
+  },
+  "training_tokens": {
+    "mixed": 3710,
+    "homogeneous_correct": 2366,
+    "homogeneous_incorrect": 2769,
+    "total": 8845,
+    "homogeneous_share": 0.5806
+  },
+  "by_family": {
+    "addsub": {
+      "groups": 44,
+      "informative": 13,
+      "informative_rate": 0.2955,
+      "mean_reward": 0.8125
+    },
+    "fraction": {
+      "groups": 40,
+      "informative": 20,
+      "informative_rate": 0.5,
+      "mean_reward": 0.5188
+    },
+    "precedence": {
+      "groups": 44,
+      "informative": 22,
+      "informative_rate": 0.5,
+      "mean_reward": 0.4205
+    },
+    "word": {
+      "groups": 41,
+      "informative": 17,
+      "informative_rate": 0.4146,
+      "mean_reward": 0.3354
+    }
+  },
+  "by_family_level": {
+    "addsub-1": {
+      "groups": 22,
+      "informative": 7,
+      "informative_rate": 0.3182,
+      "mean_reward": 0.7955
+    },
+    "addsub-2": {
+      "groups": 22,
+      "informative": 6,
+      "informative_rate": 0.2727,
+      "mean_reward": 0.8295
+    },
+    "fraction-1": {
+      "groups": 20,
+      "informative": 9,
+      "informative_rate": 0.45,
+      "mean_reward": 0.7375
+    },
+    "fraction-2": {
+      "groups": 20,
+      "informative": 11,
+      "informative_rate": 0.55,
+      "mean_reward": 0.3
+    },
+    "precedence-1": {
+      "groups": 22,
+      "informative": 13,
+      "informative_rate": 0.5909,
+      "mean_reward": 0.6705
+    },
+    "precedence-2": {
+      "groups": 22,
+      "informative": 9,
+      "informative_rate": 0.4091,
+      "mean_reward": 0.1705
+    },
+    "word-1": {
+      "groups": 21,
+      "informative": 16,
+      "informative_rate": 0.7619,
+      "mean_reward": 0.6429
+    },
+    "word-2": {
+      "groups": 20,
+      "informative": 1,
+      "informative_rate": 0.05,
+      "mean_reward": 0.0125
+    }
+  },
+  "by_policy_version": {
+    "v00-v07": {
+      "groups": 51,
+      "informative": 24,
+      "informative_rate": 0.4706,
+      "mean_reward": 0.5196
+    },
+    "v08-v15": {
+      "groups": 42,
+      "informative": 24,
+      "informative_rate": 0.5714,
+      "mean_reward": 0.4583
+    },
+    "v16-v23": {
+      "groups": 76,
+      "informative": 24,
+      "informative_rate": 0.3158,
+      "mean_reward": 0.5658
+    }
+  },
+  "family_by_version": {
+    "addsub": {
+      "v00-v07": {
+        "groups": 15,
+        "informative": 6,
+        "informative_rate": 0.4,
+        "mean_reward": 0.7667
+      },
+      "v08-v15": {
+        "groups": 10,
+        "informative": 4,
+        "informative_rate": 0.4,
+        "mean_reward": 0.725
+      },
+      "v16-v23": {
+        "groups": 19,
+        "informative": 3,
+        "informative_rate": 0.1579,
+        "mean_reward": 0.8947
+      }
+    },
+    "fraction": {
+      "v00-v07": {
+        "groups": 12,
+        "informative": 7,
+        "informative_rate": 0.5833,
+        "mean_reward": 0.6042
+      },
+      "v08-v15": {
+        "groups": 9,
+        "informative": 6,
+        "informative_rate": 0.6667,
+        "mean_reward": 0.5278
+      },
+      "v16-v23": {
+        "groups": 19,
+        "informative": 7,
+        "informative_rate": 0.3684,
+        "mean_reward": 0.4605
+      }
+    },
+    "precedence": {
+      "v00-v07": {
+        "groups": 12,
+        "informative": 4,
+        "informative_rate": 0.3333,
+        "mean_reward": 0.375
+      },
+      "v08-v15": {
+        "groups": 12,
+        "informative": 9,
+        "informative_rate": 0.75,
+        "mean_reward": 0.3542
+      },
+      "v16-v23": {
+        "groups": 20,
+        "informative": 9,
+        "informative_rate": 0.45,
+        "mean_reward": 0.4875
+      }
+    },
+    "word": {
+      "v00-v07": {
+        "groups": 12,
+        "informative": 7,
+        "informative_rate": 0.5833,
+        "mean_reward": 0.2708
+      },
+      "v08-v15": {
+        "groups": 11,
+        "informative": 5,
+        "informative_rate": 0.4545,
+        "mean_reward": 0.2727
+      },
+      "v16-v23": {
+        "groups": 18,
+        "informative": 5,
+        "informative_rate": 0.2778,
+        "mean_reward": 0.4167
+      }
+    }
+  },
+  "lengths": {
+    "all": {
+      "n": 676,
+      "mean": 13.08,
+      "median": 11.0,
+      "p90": 24,
+      "max": 32,
+      "truncated": 34
+    },
+    "correct": {
+      "n": 355,
+      "mean": 12.01,
+      "median": 11,
+      "p90": 20,
+      "max": 32,
+      "truncated": 1
+    },
+    "incorrect": {
+      "n": 321,
+      "mean": 14.27,
+      "median": 11,
+      "p90": 32,
+      "max": 32,
+      "truncated": 33
+    },
+    "by_family": {
+      "addsub": {
+        "n": 176,
+        "mean": 8.75,
+        "median": 8.0,
+        "p90": 12,
+        "max": 21,
+        "truncated": 0
+      },
+      "fraction": {
+        "n": 160,
+        "mean": 14.36,
+        "median": 12.0,
+        "p90": 28,
+        "max": 32,
+        "truncated": 13
+      },
+      "precedence": {
+        "n": 176,
+        "mean": 13.68,
+        "median": 12.0,
+        "p90": 24,
+        "max": 32,
+        "truncated": 3
+      },
+      "word": {
+        "n": 164,
+        "mean": 15.85,
+        "median": 15.0,
+        "p90": 32,
+        "max": 32,
+        "truncated": 18
+      }
+    }
+  },
+  "ordered_prefixes": {
+    "first2_equal": 127,
+    "first3_equal": 107,
+    "first3_equal_then_differs": 10,
+    "first2_equal_then_mixed": 30
+  },
+  "reward_count_histogram": {
+    "0": 44,
+    "1": 25,
+    "2": 23,
+    "3": 24,
+    "4": 53
+  },
+  "time_s": {
+    "autograd_forward_s": 19.375,
+    "backward_s": 9.157,
+    "forward_s": 43.12,
+    "generation_s": 431.648,
+    "iteration_s": 647.027,
+    "optimizer_s": 0.399,
+    "publication_s": 4.915,
+    "qualification_s": 135.03,
+    "reward_s": 0.075
+  },
+  "generation_model": {
+    "seconds_per_draw": 0.00923,
+    "seconds_per_token": 0.0481,
+    "note": "least squares over 169 groups; sequential single-draw HF sampling"
+  },
+  "per_update_s": {
+    "autograd_forward_s": 0.2691,
+    "backward_s": 0.1272,
+    "optimizer_s": 0.0055,
+    "publication_s": 0.0683,
+    "qualification_s": 1.8754
+  },
+  "per_group_s": {
+    "generation_s": 2.5541,
+    "reward_s": 0.0004,
+    "forward_s": 0.2551
+  },
+  "gradient_l2": {
+    "first8": 2.3589,
+    "last8": 2.7498
+  },
+  "held_out_by_family": {
+    "addsub": {
+      "84121-v024:greedy": "23/24",
+      "84121-v024:sampled": "14/16",
+      "84143-v024:greedy": "23/24",
+      "84143-v024:sampled": "14/16",
+      "84163-v024:greedy": "23/24",
+      "84163-v024:sampled": "14/16",
+      "control:greedy": "22/24",
+      "control:sampled": "13/16"
+    },
+    "fraction": {
+      "84121-v024:greedy": "19/24",
+      "84121-v024:sampled": "12/16",
+      "84143-v024:greedy": "20/24",
+      "84143-v024:sampled": "12/16",
+      "84163-v024:greedy": "19/24",
+      "84163-v024:sampled": "12/16",
+      "control:greedy": "19/24",
+      "control:sampled": "11/16"
+    },
+    "precedence": {
+      "84121-v024:greedy": "11/24",
+      "84121-v024:sampled": "8/16",
+      "84143-v024:greedy": "20/24",
+      "84143-v024:sampled": "9/16",
+      "84163-v024:greedy": "21/24",
+      "84163-v024:sampled": "10/16",
+      "control:greedy": "8/24",
+      "control:sampled": "7/16"
+    },
+    "word": {
+      "84121-v024:greedy": "13/24",
+      "84121-v024:sampled": "9/16",
+      "84143-v024:greedy": "12/24",
+      "84143-v024:sampled": "9/16",
+      "84163-v024:greedy": "12/24",
+      "84163-v024:sampled": "7/16",
+      "control:greedy": "12/24",
+      "control:sampled": "7/16"
+    }
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "weights": {
+    "fixed4": [
+      {
+        "p": 0.05,
+        "W": 1.710005941799835,
+        "draws": 3.9999999999999996,
+        "W_ratio_to_fixed4": 1.0,
+        "W_per_draw_ratio": 1.0
+      },
+      {
+        "p": 0.1,
+        "W": 1.6902816240064806,
+        "draws": 4.000000000000001,
+        "W_ratio_to_fixed4": 1.0,
+        "W_per_draw_ratio": 1.0
+      },
+      {
+        "p": 0.2,
+        "W": 1.657794512346838,
+        "draws": 4.000000000000001,
+        "W_ratio_to_fixed4": 1.0,
+        "W_per_draw_ratio": 1.0
+      },
+      {
+        "p": 0.3,
+        "W": 1.6345894325899493,
+        "draws": 3.999999999999999,
+        "W_ratio_to_fixed4": 1.0,
+        "W_per_draw_ratio": 1.0
+      },
+      {
+        "p": 0.5,
+        "W": 1.6160253687844395,
+        "draws": 4.0,
+        "W_ratio_to_fixed4": 1.0,
+        "W_per_draw_ratio": 1.0
+      },
+      {
+        "p": 0.7,
+        "W": 1.6345894325899497,
+        "draws": 4.0,
+        "W_ratio_to_fixed4": 1.0,
+        "W_per_draw_ratio": 1.0
+      },
+      {
+        "p": 0.8,
+        "W": 1.6577945123468376,
+        "draws": 4.0,
+        "W_ratio_to_fixed4": 1.0,
+        "W_per_draw_ratio": 1.0
+      },
+      {
+        "p": 0.9,
+        "W": 1.6902816240064804,
+        "draws": 4.0,
+        "W_ratio_to_fixed4": 1.0,
+        "W_per_draw_ratio": 1.0
+      },
+      {
+        "p": 0.95,
+        "W": 1.710005941799835,
+        "draws": 4.0,
+        "W_ratio_to_fixed4": 1.0,
+        "W_per_draw_ratio": 1.0
+      }
+    ],
+    "seq23": [
+      {
+        "p": 0.05,
+        "W": 1.3181294556373764,
+        "draws": 3.1424999999999996,
+        "W_ratio_to_fixed4": 0.7708332605265709,
+        "W_per_draw_ratio": 0.9811720102167966
+      },
+      {
+        "p": 0.1,
+        "W": 1.3352112166548604,
+        "draws": 3.2700000000000005,
+        "W_ratio_to_fixed4": 0.7899341729161111,
+        "W_per_draw_ratio": 0.9662803338423379
+      },
+      {
+        "p": 0.2,
+        "W": 1.3633458818601287,
+        "draws": 3.480000000000001,
+        "W_ratio_to_fixed4": 0.8223853268340982,
+        "W_per_draw_ratio": 0.9452704906139059
+      },
+      {
+        "p": 0.3,
+        "W": 1.383442071292462,
+        "draws": 3.6299999999999994,
+        "W_ratio_to_fixed4": 0.846354469024339,
+        "W_per_draw_ratio": 0.9326220044345331
+      },
+      {
+        "p": 0.5,
+        "W": 1.3995190228383296,
+        "draws": 3.75,
+        "W_ratio_to_fixed4": 0.8660254039768175,
+        "W_per_draw_ratio": 0.9237604309086054
+      },
+      {
+        "p": 0.7,
+        "W": 1.3834420712924622,
+        "draws": 3.63,
+        "W_ratio_to_fixed4": 0.8463544690243389,
+        "W_per_draw_ratio": 0.9326220044345332
+      },
+      {
+        "p": 0.8,
+        "W": 1.363345881860128,
+        "draws": 3.48,
+        "W_ratio_to_fixed4": 0.8223853268340979,
+        "W_per_draw_ratio": 0.9452704906139057
+      },
+      {
+        "p": 0.9,
+        "W": 1.3352112166548602,
+        "draws": 3.27,
+        "W_ratio_to_fixed4": 0.7899341729161111,
+        "W_per_draw_ratio": 0.9662803338423378
+      },
+      {
+        "p": 0.95,
+        "W": 1.3181294556373764,
+        "draws": 3.1425,
+        "W_ratio_to_fixed4": 0.7708332605265709,
+        "W_per_draw_ratio": 0.9811720102167966
+      }
+    ],
+    "screen2": [
+      {
+        "p": 0.05,
+        "W": 0.8787529704249175,
+        "draws": 2.1899999999999995,
+        "W_ratio_to_fixed4": 0.5138888403510472,
+        "W_per_draw_ratio": 0.9386097540658398
+      },
+      {
+        "p": 0.1,
+        "W": 0.8901408111032404,
+        "draws": 2.3600000000000003,
+        "W_ratio_to_fixed4": 0.5266227819440742,
+        "W_per_draw_ratio": 0.8925809863458886
+      },
+      {
+        "p": 0.2,
+        "W": 0.9088972545734191,
+        "draws": 2.640000000000001,
+        "W_ratio_to_fixed4": 0.5482568845560654,
+        "W_per_draw_ratio": 0.8306922493273716
+      },
+      {
+        "p": 0.3,
+        "W": 0.9222947141949748,
+        "draws": 2.8399999999999994,
+        "W_ratio_to_fixed4": 0.5642363126828926,
+        "W_per_draw_ratio": 0.7946990319477362
+      },
+      {
+        "p": 0.5,
+        "W": 0.9330126818922198,
+        "draws": 3.0,
+        "W_ratio_to_fixed4": 0.5773502693178784,
+        "W_per_draw_ratio": 0.7698003590905044
+      },
+      {
+        "p": 0.7,
+        "W": 0.9222947141949749,
+        "draws": 2.84,
+        "W_ratio_to_fixed4": 0.5642363126828926,
+        "W_per_draw_ratio": 0.7946990319477362
+      },
+      {
+        "p": 0.8,
+        "W": 0.9088972545734187,
+        "draws": 2.64,
+        "W_ratio_to_fixed4": 0.5482568845560654,
+        "W_per_draw_ratio": 0.8306922493273716
+      },
+      {
+        "p": 0.9,
+        "W": 0.8901408111032402,
+        "draws": 2.3600000000000003,
+        "W_ratio_to_fixed4": 0.5266227819440741,
+        "W_per_draw_ratio": 0.8925809863458882
+      },
+      {
+        "p": 0.95,
+        "W": 0.8787529704249176,
+        "draws": 2.1900000000000004,
+        "W_ratio_to_fixed4": 0.5138888403510472,
+        "W_per_draw_ratio": 0.9386097540658396
+      }
+    ],
+    "until_mixed": [
+      {
+        "p": 0.05,
+        "W": 1.8632809769534908,
+        "draws": 3.7624999999999993,
+        "W_ratio_to_fixed4": 1.0896342120263798,
+        "W_per_draw_ratio": 1.158415109131035
+      },
+      {
+        "p": 0.1,
+        "W": 1.8264748981426526,
+        "draws": 3.5500000000000007,
+        "W_ratio_to_fixed4": 1.0805743091576376,
+        "W_per_draw_ratio": 1.2175485173607186
+      },
+      {
+        "p": 0.2,
+        "W": 1.7658531212777422,
+        "draws": 3.200000000000001,
+        "W_ratio_to_fixed4": 1.0651821490094886,
+        "W_per_draw_ratio": 1.3314776862618607
+      },
+      {
+        "p": 0.3,
+        "W": 1.7225518520885192,
+        "draws": 2.9499999999999993,
+        "W_ratio_to_fixed4": 1.0538131580596337,
+        "W_per_draw_ratio": 1.4288991973689948
+      },
+      {
+        "p": 0.5,
+        "W": 1.687910836737142,
+        "draws": 2.75,
+        "W_ratio_to_fixed4": 1.0444828833391238,
+        "W_per_draw_ratio": 1.5192478303114525
+      },
+      {
+        "p": 0.7,
+        "W": 1.7225518520885195,
+        "draws": 2.9499999999999997,
+        "W_ratio_to_fixed4": 1.0538131580596335,
+        "W_per_draw_ratio": 1.4288991973689948
+      },
+      {
+        "p": 0.8,
+        "W": 1.7658531212777415,
+        "draws": 3.2,
+        "W_ratio_to_fixed4": 1.0651821490094886,
+        "W_per_draw_ratio": 1.3314776862618607
+      },
+      {
+        "p": 0.9,
+        "W": 1.8264748981426524,
+        "draws": 3.5500000000000003,
+        "W_ratio_to_fixed4": 1.0805743091576376,
+        "W_per_draw_ratio": 1.2175485173607183
+      },
+      {
+        "p": 0.95,
+        "W": 1.863280976953491,
+        "draws": 3.7625,
+        "W_ratio_to_fixed4": 1.08963421202638,
+        "W_per_draw_ratio": 1.158415109131035
+      }
+    ]
+  },
+  "toy": {
+    "fixed4/tokens": {
+      "vs_fixed4_tokens": {
+        "cosine": 1.0,
+        "relative_bias_l2": 0.0,
+        "norm_ratio": 1.0
+      },
+      "vs_reward_gradient": {
+        "cosine": 0.998913475197496,
+        "relative_bias_l2": 0.08966264324469662,
+        "norm_ratio": 0.9223137328691796
+      },
+      "moments": {
+        "mean_norm": 0.19619813605738878,
+        "variance_trace": 0.024708695729664165,
+        "expected_draws": 4.000000000000006,
+        "update_probability": 0.8593942522880007,
+        "signal_per_draw": 0.04904953401434712,
+        "snr_per_update": 1.557901275467964
+      }
+    },
+    "fixed4/group": {
+      "vs_fixed4_tokens": {
+        "cosine": 0.9989134751974963,
+        "relative_bias_l2": 0.7572732452153769,
+        "norm_ratio": 1.754751353879272
+      },
+      "vs_reward_gradient": {
+        "cosine": 0.9999999999999998,
+        "relative_bias_l2": 0.6184312714536384,
+        "norm_ratio": 1.6184312714536384
+      },
+      "moments": {
+        "mean_norm": 0.3442789448752922,
+        "variance_trace": 0.07546661385061924,
+        "expected_draws": 4.000000000000006,
+        "update_probability": 0.8593942522880007,
+        "signal_per_draw": 0.08606973621882291,
+        "snr_per_update": 1.570601698375684
+      }
+    },
+    "seq23/tokens": {
+      "vs_fixed4_tokens": {
+        "cosine": 0.999999999978241,
+        "relative_bias_l2": 0.13534822863439122,
+        "norm_ratio": 0.8646517715046135
+      },
+      "vs_reward_gradient": {
+        "cosine": 0.9989133685626391,
+        "relative_bias_l2": 0.20675444926785652,
+        "norm_ratio": 0.7974802030083691
+      },
+      "moments": {
+        "mean_norm": 0.16964306590792458,
+        "variance_trace": 0.02617253338618425,
+        "expected_draws": 3.7344480000000004,
+        "update_probability": 0.7344480000000003,
+        "signal_per_draw": 0.04542654387152387,
+        "snr_per_update": 1.099579065809195
+      }
+    },
+    "seq23/group": {
+      "vs_fixed4_tokens": {
+        "cosine": 0.9989134751974962,
+        "relative_bias_l2": 0.5183269591352637,
+        "norm_ratio": 1.515141106671779
+      },
+      "vs_reward_gradient": {
+        "cosine": 1.0,
+        "relative_bias_l2": 0.3974354499179886,
+        "norm_ratio": 1.3974354499179884
+      },
+      "moments": {
+        "mean_norm": 0.2972678609929324,
+        "variance_trace": 0.07985275801338505,
+        "expected_draws": 3.7344480000000004,
+        "update_probability": 0.7344480000000003,
+        "signal_per_draw": 0.07960155315937786,
+        "snr_per_update": 1.1066390614147723
+      }
+    },
+    "screen2/tokens": {
+      "vs_fixed4_tokens": {
+        "cosine": 0.9999999999782411,
+        "relative_bias_l2": 0.423565485693204,
+        "norm_ratio": 0.5764345143364081
+      },
+      "vs_reward_gradient": {
+        "cosine": 0.9989133685626393,
+        "relative_bias_l2": 0.469578423857423,
+        "norm_ratio": 0.5316534686722453
+      },
+      "moments": {
+        "mean_norm": 0.11309537727194949,
+        "variance_trace": 0.023843637770931868,
+        "expected_draws": 2.9792640000000024,
+        "update_probability": 0.489632,
+        "signal_per_draw": 0.037960844447470714,
+        "snr_per_update": 0.5364351062184712
+      }
+    },
+    "screen2/group": {
+      "vs_fixed4_tokens": {
+        "cosine": 0.9989134751974961,
+        "relative_bias_l2": 0.047925721631718377,
+        "norm_ratio": 1.010094071114519
+      },
+      "vs_reward_gradient": {
+        "cosine": 0.9999999999999999,
+        "relative_bias_l2": 0.0683763667213413,
+        "norm_ratio": 0.9316236332786587
+      },
+      "moments": {
+        "mean_norm": 0.19817857399528835,
+        "variance_trace": 0.07287254560432632,
+        "expected_draws": 2.9792640000000024,
+        "update_probability": 0.489632,
+        "signal_per_draw": 0.06651930610892093,
+        "snr_per_update": 0.5389512177062509
+      }
+    },
+    "until_mixed/tokens": {
+      "vs_fixed4_tokens": {
+        "cosine": 0.9996992676170969,
+        "relative_bias_l2": 0.09143231324391177,
+        "norm_ratio": 1.0877815790041876
+      },
+      "vs_reward_gradient": {
+        "cosine": 0.9974864980583459,
+        "relative_bias_l2": 0.07109291972511007,
+        "norm_ratio": 1.0032758886776827
+      },
+      "moments": {
+        "mean_norm": 0.21342071823818512,
+        "variance_trace": 0.034428953163705166,
+        "expected_draws": 2.7759200000000055,
+        "update_probability": 0.8593942522880007,
+        "signal_per_draw": 0.07688287783444217,
+        "snr_per_update": 1.3229679902472233
+      }
+    },
+    "until_mixed/group": {
+      "vs_fixed4_tokens": {
+        "cosine": 0.9989134751974962,
+        "relative_bias_l2": 0.8373352136584576,
+        "norm_ratio": 1.8349507895343586
+      },
+      "vs_reward_gradient": {
+        "cosine": 0.9999999999999998,
+        "relative_bias_l2": 0.6924003123266828,
+        "norm_ratio": 1.6924003123266829
+      },
+      "moments": {
+        "mean_norm": 0.3600139246636756,
+        "variance_trace": 0.11332715957574496,
+        "expected_draws": 2.7759200000000055,
+        "update_probability": 0.8593942522880007,
+        "signal_per_draw": 0.1296917507218057,
+        "snr_per_update": 1.1436801772580796
+      }
+    }
+  }
+}

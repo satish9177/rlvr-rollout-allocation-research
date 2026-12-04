@@ -1,0 +1,58 @@
+{
+  "measured": {
+    "phase5d_process_walls_s": {
+      "confirm d": 120.0,
+      "qualify d": 28.0,
+      "pilot d": 86.0,
+      "seed d 84121": 171.0,
+      "seed d 84143": 216.0,
+      "seed d 84163": 226.0,
+      "evaluate d": 496.0
+    },
+    "whole_seed_walls_s": [
+      257.0,
+      216.0,
+      226.0
+    ],
+    "estimated_startup_s": 18.5,
+    "evaluation_wall_s": 496.0,
+    "curve_records": 80,
+    "per_endpoint_evaluation_s": 124.0
+  },
+  "cost_model": {
+    "seconds_per_draw": 0.009230036265612324,
+    "seconds_per_token": 0.04809594670609904,
+    "forward_per_draw": 0.06378677263905227,
+    "per_update": 2.345499564319449
+  },
+  "arms": {
+    "fixed4": {
+      "per_seed_loop_s": 214.5,
+      "per_seed_process_s": 233.0,
+      "per_seed_total_tokens_to_v24": 3762,
+      "per_seed_training_tokens_to_v24": 2948,
+      "updates_within_token_budget": 19.1
+    },
+    "until_mixed": {
+      "per_seed_loop_s": 191.6,
+      "per_seed_process_s": 210.1,
+      "per_seed_total_tokens_to_v24": 3337,
+      "per_seed_training_tokens_to_v24": 2524,
+      "updates_within_token_budget": 21.6
+    },
+    "cellskip3": {
+      "per_seed_loop_s": 205.1,
+      "per_seed_process_s": 223.5,
+      "per_seed_total_tokens_to_v24": 3591,
+      "per_seed_training_tokens_to_v24": 2773,
+      "updates_within_token_budget": 20.1
+    }
+  },
+  "token_budget": 3000,
+  "evaluation_endpoints": 19,
+  "estimated_training_minutes": 33.3,
+  "estimated_evaluation_minutes": 39.3,
+  "estimated_total_minutes": 72.6,
+  "hardware": "local RTX 5050 (Ubuntu WSL2), no paid GPU",
+  "note": "Planning estimate from Phase 5D timings and archived-stream replay; not a result."
+}

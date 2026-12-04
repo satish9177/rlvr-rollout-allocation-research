@@ -1,0 +1,571 @@
+{
+  "cost_model": {
+    "seconds_per_draw": 0.009230036265612324,
+    "seconds_per_token": 0.04809594670609904,
+    "forward_per_draw": 0.06378677263905227,
+    "per_update": 2.345499564319449
+  },
+  "summary": {
+    "fixed4": {
+      "draws": 676,
+      "tokens": 8845,
+      "updates": 72,
+      "skipped": 0,
+      "lost_updates": 0,
+      "qualification_tokens": 2440,
+      "total_tokens": 11285,
+      "estimated_loop_minutes": 10.727,
+      "updates_per_1k_training_tokens": 8.14,
+      "updates_per_1k_total_tokens": 6.38,
+      "updates_per_loop_minute": 6.712,
+      "exact_prefix_groups": [
+        60,
+        53,
+        56
+      ],
+      "exact_prefix_updates_per_1k_training_tokens": 8.14
+    },
+    "seq23": {
+      "draws": 569,
+      "tokens": 7416,
+      "updates": 62,
+      "skipped": 0,
+      "lost_updates": 10,
+      "qualification_tokens": 2124,
+      "total_tokens": 9540,
+      "estimated_loop_minutes": 9.061,
+      "updates_per_1k_training_tokens": 8.36,
+      "updates_per_1k_total_tokens": 6.499,
+      "updates_per_loop_minute": 6.843,
+      "exact_prefix_groups": [
+        0,
+        7,
+        0
+      ],
+      "exact_prefix_updates_per_1k_training_tokens": 10.345
+    },
+    "screen2": {
+      "draws": 422,
+      "tokens": 5479,
+      "updates": 42,
+      "skipped": 0,
+      "lost_updates": 30,
+      "qualification_tokens": 1484,
+      "total_tokens": 6963,
+      "estimated_loop_minutes": 6.547,
+      "updates_per_1k_training_tokens": 7.666,
+      "updates_per_1k_total_tokens": 6.032,
+      "updates_per_loop_minute": 6.415,
+      "exact_prefix_groups": [
+        0,
+        4,
+        0
+      ],
+      "exact_prefix_updates_per_1k_training_tokens": 16.0
+    },
+    "until_mixed": {
+      "draws": 572,
+      "tokens": 7572,
+      "updates": 72,
+      "skipped": 0,
+      "lost_updates": 0,
+      "qualification_tokens": 2440,
+      "total_tokens": 10012,
+      "estimated_loop_minutes": 9.58,
+      "updates_per_1k_training_tokens": 9.509,
+      "updates_per_1k_total_tokens": 7.191,
+      "updates_per_loop_minute": 7.516,
+      "exact_prefix_groups": [
+        2,
+        1,
+        1
+      ],
+      "exact_prefix_updates_per_1k_training_tokens": 14.815
+    },
+    "cellskip2": {
+      "draws": 500,
+      "tokens": 6638,
+      "updates": 54,
+      "skipped": 44,
+      "lost_updates": 18,
+      "qualification_tokens": 1854,
+      "total_tokens": 8492,
+      "estimated_loop_minutes": 8.04,
+      "updates_per_1k_training_tokens": 8.135,
+      "updates_per_1k_total_tokens": 6.359,
+      "updates_per_loop_minute": 6.716,
+      "exact_prefix_groups": [
+        17,
+        24,
+        18
+      ],
+      "exact_prefix_updates_per_1k_training_tokens": 8.555
+    },
+    "cellskip3": {
+      "draws": 572,
+      "tokens": 7509,
+      "updates": 65,
+      "skipped": 26,
+      "lost_updates": 7,
+      "qualification_tokens": 2216,
+      "total_tokens": 9725,
+      "estimated_loop_minutes": 9.256,
+      "updates_per_1k_training_tokens": 8.656,
+      "updates_per_1k_total_tokens": 6.684,
+      "updates_per_loop_minute": 7.022,
+      "exact_prefix_groups": [
+        27,
+        24,
+        46
+      ],
+      "exact_prefix_updates_per_1k_training_tokens": 8.549
+    }
+  },
+  "per_seed": {
+    "fixed4": {
+      "84121": {
+        "rule": "fixed4",
+        "groups": 60,
+        "skipped": 0,
+        "draws": 240,
+        "tokens": 3200,
+        "updates": 24,
+        "informative_complete": 24,
+        "lost_updates": 0,
+        "extra_updates": 0,
+        "first_divergence": null,
+        "qualification_tokens": 815,
+        "total_tokens": 4015,
+        "estimated_loop_minutes": 3.795384219005053,
+        "updates_per_1k_training_tokens": 7.5,
+        "updates_per_1k_total_tokens": 5.9775840597758405,
+        "updates_per_loop_minute": 6.323470461784108,
+        "exact_prefix": {
+          "groups": 60,
+          "draws": 240,
+          "tokens": 3200,
+          "updates": 24
+        }
+      },
+      "84143": {
+        "rule": "fixed4",
+        "groups": 53,
+        "skipped": 0,
+        "draws": 212,
+        "tokens": 2698,
+        "updates": 24,
+        "informative_complete": 24,
+        "lost_updates": 0,
+        "extra_updates": 0,
+        "first_divergence": null,
+        "qualification_tokens": 809,
+        "total_tokens": 3507,
+        "estimated_loop_minutes": 3.3589069540751813,
+        "updates_per_1k_training_tokens": 8.895478131949591,
+        "updates_per_1k_total_tokens": 6.8434559452523525,
+        "updates_per_loop_minute": 7.145181551064429,
+        "exact_prefix": {
+          "groups": 53,
+          "draws": 212,
+          "tokens": 2698,
+          "updates": 24
+        }
+      },
+      "84163": {
+        "rule": "fixed4",
+        "groups": 56,
+        "skipped": 0,
+        "draws": 224,
+        "tokens": 2947,
+        "updates": 24,
+        "informative_complete": 24,
+        "lost_updates": 0,
+        "extra_updates": 0,
+        "first_divergence": null,
+        "qualification_tokens": 816,
+        "total_tokens": 3763,
+        "estimated_loop_minutes": 3.573108494686425,
+        "updates_per_1k_training_tokens": 8.143875127248048,
+        "updates_per_1k_total_tokens": 6.3778899813978205,
+        "updates_per_loop_minute": 6.716840542538923,
+        "exact_prefix": {
+          "groups": 56,
+          "draws": 224,
+          "tokens": 2947,
+          "updates": 24
+        }
+      }
+    },
+    "seq23": {
+      "84121": {
+        "rule": "seq23",
+        "groups": 60,
+        "skipped": 0,
+        "draws": 200,
+        "tokens": 2678,
+        "updates": 20,
+        "informative_complete": 20,
+        "lost_updates": 4,
+        "extra_updates": 0,
+        "first_divergence": 0,
+        "qualification_tokens": 691,
+        "total_tokens": 3369,
+        "estimated_loop_minutes": 3.1719049724375856,
+        "updates_per_1k_training_tokens": 7.468259895444361,
+        "updates_per_1k_total_tokens": 5.936479667557139,
+        "updates_per_loop_minute": 6.305359137108748,
+        "exact_prefix": {
+          "groups": 0,
+          "draws": 0,
+          "tokens": 0,
+          "updates": 0
+        }
+      },
+      "84143": {
+        "rule": "seq23",
+        "groups": 53,
+        "skipped": 0,
+        "draws": 180,
+        "tokens": 2293,
+        "updates": 21,
+        "informative_complete": 21,
+        "lost_updates": 3,
+        "extra_updates": 0,
+        "first_divergence": 7,
+        "qualification_tokens": 710,
+        "total_tokens": 3003,
+        "estimated_loop_minutes": 2.8780420375105527,
+        "updates_per_1k_training_tokens": 9.158307893589184,
+        "updates_per_1k_total_tokens": 6.993006993006993,
+        "updates_per_loop_minute": 7.296627264751341,
+        "exact_prefix": {
+          "groups": 7,
+          "draws": 24,
+          "tokens": 290,
+          "updates": 3
+        }
+      },
+      "84163": {
+        "rule": "seq23",
+        "groups": 56,
+        "skipped": 0,
+        "draws": 189,
+        "tokens": 2445,
+        "updates": 21,
+        "informative_complete": 21,
+        "lost_updates": 3,
+        "extra_updates": 0,
+        "first_divergence": 0,
+        "qualification_tokens": 723,
+        "total_tokens": 3168,
+        "estimated_loop_minutes": 3.010837623835037,
+        "updates_per_1k_training_tokens": 8.588957055214724,
+        "updates_per_1k_total_tokens": 6.628787878787879,
+        "updates_per_loop_minute": 6.9748032354037655,
+        "exact_prefix": {
+          "groups": 0,
+          "draws": 0,
+          "tokens": 0,
+          "updates": 0
+        }
+      }
+    },
+    "screen2": {
+      "84121": {
+        "rule": "screen2",
+        "groups": 60,
+        "skipped": 0,
+        "draws": 150,
+        "tokens": 1986,
+        "updates": 15,
+        "informative_complete": 15,
+        "lost_updates": 9,
+        "extra_updates": 0,
+        "first_divergence": 0,
+        "qualification_tokens": 537,
+        "total_tokens": 2523,
+        "estimated_loop_minutes": 2.3608927493134018,
+        "updates_per_1k_training_tokens": 7.552870090634441,
+        "updates_per_1k_total_tokens": 5.945303210463734,
+        "updates_per_loop_minute": 6.353528767608068,
+        "exact_prefix": {
+          "groups": 0,
+          "draws": 0,
+          "tokens": 0,
+          "updates": 0
+        }
+      },
+      "84143": {
+        "rule": "screen2",
+        "groups": 53,
+        "skipped": 0,
+        "draws": 138,
+        "tokens": 1735,
+        "updates": 16,
+        "informative_complete": 16,
+        "lost_updates": 8,
+        "extra_updates": 0,
+        "first_divergence": 4,
+        "qualification_tokens": 557,
+        "total_tokens": 2292,
+        "estimated_loop_minutes": 2.184179669883946,
+        "updates_per_1k_training_tokens": 9.221902017291066,
+        "updates_per_1k_total_tokens": 6.980802792321117,
+        "updates_per_loop_minute": 7.325404691112313,
+        "exact_prefix": {
+          "groups": 4,
+          "draws": 12,
+          "tokens": 125,
+          "updates": 2
+        }
+      },
+      "84163": {
+        "rule": "screen2",
+        "groups": 56,
+        "skipped": 0,
+        "draws": 134,
+        "tokens": 1758,
+        "updates": 11,
+        "informative_complete": 11,
+        "lost_updates": 13,
+        "extra_updates": 0,
+        "first_divergence": 0,
+        "qualification_tokens": 390,
+        "total_tokens": 2148,
+        "estimated_loop_minutes": 2.0022903651676853,
+        "updates_per_1k_training_tokens": 6.257110352673493,
+        "updates_per_1k_total_tokens": 5.121042830540037,
+        "updates_per_loop_minute": 5.49370870047551,
+        "exact_prefix": {
+          "groups": 0,
+          "draws": 0,
+          "tokens": 0,
+          "updates": 0
+        }
+      }
+    },
+    "until_mixed": {
+      "84121": {
+        "rule": "until_mixed",
+        "groups": 60,
+        "skipped": 0,
+        "draws": 205,
+        "tokens": 2762,
+        "updates": 24,
+        "informative_complete": 24,
+        "lost_updates": 0,
+        "extra_updates": 0,
+        "first_divergence": 2,
+        "qualification_tokens": 815,
+        "total_tokens": 3577,
+        "estimated_loop_minutes": 3.401690669522809,
+        "updates_per_1k_training_tokens": 8.689355539464156,
+        "updates_per_1k_total_tokens": 6.709533128319821,
+        "updates_per_loop_minute": 7.055315233400317,
+        "exact_prefix": {
+          "groups": 2,
+          "draws": 8,
+          "tokens": 66,
+          "updates": 1
+        }
+      },
+      "84143": {
+        "rule": "until_mixed",
+        "groups": 53,
+        "skipped": 0,
+        "draws": 175,
+        "tokens": 2220,
+        "updates": 24,
+        "informative_complete": 24,
+        "lost_updates": 0,
+        "extra_updates": 0,
+        "first_divergence": 1,
+        "qualification_tokens": 809,
+        "total_tokens": 3029,
+        "estimated_loop_minutes": 2.9307155464920496,
+        "updates_per_1k_training_tokens": 10.81081081081081,
+        "updates_per_1k_total_tokens": 7.923407065037966,
+        "updates_per_loop_minute": 8.189126382028801,
+        "exact_prefix": {
+          "groups": 1,
+          "draws": 4,
+          "tokens": 34,
+          "updates": 0
+        }
+      },
+      "84163": {
+        "rule": "until_mixed",
+        "groups": 56,
+        "skipped": 0,
+        "draws": 192,
+        "tokens": 2590,
+        "updates": 24,
+        "informative_complete": 24,
+        "lost_updates": 0,
+        "extra_updates": 0,
+        "first_divergence": 1,
+        "qualification_tokens": 816,
+        "total_tokens": 3406,
+        "estimated_loop_minutes": 3.247995313702648,
+        "updates_per_1k_training_tokens": 9.266409266409266,
+        "updates_per_1k_total_tokens": 7.046388725778039,
+        "updates_per_loop_minute": 7.389173222864196,
+        "exact_prefix": {
+          "groups": 1,
+          "draws": 4,
+          "tokens": 35,
+          "updates": 1
+        }
+      }
+    },
+    "cellskip2": {
+      "84121": {
+        "rule": "cellskip2",
+        "groups": 60,
+        "skipped": 15,
+        "draws": 180,
+        "tokens": 2442,
+        "updates": 22,
+        "informative_complete": 22,
+        "lost_updates": 2,
+        "extra_updates": 0,
+        "first_divergence": 17,
+        "qualification_tokens": 753,
+        "total_tokens": 3195,
+        "estimated_loop_minutes": 3.036571964569356,
+        "updates_per_1k_training_tokens": 9.00900900900901,
+        "updates_per_1k_total_tokens": 6.885758998435055,
+        "updates_per_loop_minute": 7.245011893903862,
+        "exact_prefix": {
+          "groups": 17,
+          "draws": 68,
+          "tokens": 911,
+          "updates": 8
+        }
+      },
+      "84143": {
+        "rule": "cellskip2",
+        "groups": 53,
+        "skipped": 9,
+        "draws": 176,
+        "tokens": 2197,
+        "updates": 20,
+        "informative_complete": 20,
+        "lost_updates": 4,
+        "extra_updates": 0,
+        "first_divergence": 24,
+        "qualification_tokens": 680,
+        "total_tokens": 2877,
+        "estimated_loop_minutes": 2.757129076115159,
+        "updates_per_1k_training_tokens": 9.103322712790169,
+        "updates_per_1k_total_tokens": 6.9516857838025725,
+        "updates_per_loop_minute": 7.2539222676438255,
+        "exact_prefix": {
+          "groups": 24,
+          "draws": 88,
+          "tokens": 1146,
+          "updates": 10
+        }
+      },
+      "84163": {
+        "rule": "cellskip2",
+        "groups": 56,
+        "skipped": 20,
+        "draws": 144,
+        "tokens": 1999,
+        "updates": 12,
+        "informative_complete": 12,
+        "lost_updates": 12,
+        "extra_updates": 0,
+        "first_divergence": 18,
+        "qualification_tokens": 421,
+        "total_tokens": 2420,
+        "estimated_loop_minutes": 2.2467368786599513,
+        "updates_per_1k_training_tokens": 6.003001500750375,
+        "updates_per_1k_total_tokens": 4.958677685950414,
+        "updates_per_loop_minute": 5.341079373369839,
+        "exact_prefix": {
+          "groups": 18,
+          "draws": 72,
+          "tokens": 982,
+          "updates": 8
+        }
+      }
+    },
+    "cellskip3": {
+      "84121": {
+        "rule": "cellskip3",
+        "groups": 60,
+        "skipped": 11,
+        "draws": 196,
+        "tokens": 2657,
+        "updates": 22,
+        "informative_complete": 22,
+        "lost_updates": 2,
+        "extra_updates": 0,
+        "first_divergence": 27,
+        "qualification_tokens": 753,
+        "total_tokens": 3410,
+        "estimated_loop_minutes": 3.2283869226407877,
+        "updates_per_1k_training_tokens": 8.280015054572827,
+        "updates_per_1k_total_tokens": 6.451612903225806,
+        "updates_per_loop_minute": 6.814548728875479,
+        "exact_prefix": {
+          "groups": 27,
+          "draws": 108,
+          "tokens": 1395,
+          "updates": 13
+        }
+      },
+      "84143": {
+        "rule": "cellskip3",
+        "groups": 53,
+        "skipped": 9,
+        "draws": 176,
+        "tokens": 2258,
+        "updates": 20,
+        "informative_complete": 20,
+        "lost_updates": 4,
+        "extra_updates": 0,
+        "first_divergence": 24,
+        "qualification_tokens": 680,
+        "total_tokens": 2938,
+        "estimated_loop_minutes": 2.8060266219330265,
+        "updates_per_1k_training_tokens": 8.857395925597874,
+        "updates_per_1k_total_tokens": 6.807351940095303,
+        "updates_per_loop_minute": 7.127516126779411,
+        "exact_prefix": {
+          "groups": 24,
+          "draws": 96,
+          "tokens": 1240,
+          "updates": 10
+        }
+      },
+      "84163": {
+        "rule": "cellskip3",
+        "groups": 56,
+        "skipped": 6,
+        "draws": 200,
+        "tokens": 2594,
+        "updates": 23,
+        "informative_complete": 23,
+        "lost_updates": 1,
+        "extra_updates": 0,
+        "first_divergence": 46,
+        "qualification_tokens": 783,
+        "total_tokens": 3377,
+        "estimated_loop_minutes": 3.2218456252650194,
+        "updates_per_1k_training_tokens": 8.866615265998458,
+        "updates_per_1k_total_tokens": 6.810778797749482,
+        "updates_per_loop_minute": 7.1387653770990624,
+        "exact_prefix": {
+          "groups": 46,
+          "draws": 176,
+          "tokens": 2278,
+          "updates": 19
+        }
+      }
+    }
+  },
+  "note": "Replay predictions over archived draws; exact only up to each first divergence; not learning."
+}
