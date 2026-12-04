@@ -1,0 +1,92 @@
+{
+  "policy": {
+    "version": 17,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "be41a43682787eaa23391c2e91353935319d40f984aeef6990d4b25243c4c7c6"
+  },
+  "group": 34,
+  "training_seed": 84121,
+  "update": {
+    "gradient_l2_preclip": 1.3263213634490967,
+    "parameter_delta_l2": 0.00999821389502424,
+    "group_size": 2,
+    "group_tokens": 42,
+    "autograd_forward_s": 0.10377066099999865,
+    "backward_s": 0.048670770999933666,
+    "optimizer_s": 0.0006270690000746981,
+    "publication_and_reload_s": 0.03988553800002137,
+    "post_qualification_s": 1.0946751349999886
+  },
+  "state": {
+    "seed": 84121,
+    "cap": 32,
+    "version": 17,
+    "policy": {
+      "version": 17,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "be41a43682787eaa23391c2e91353935319d40f984aeef6990d4b25243c4c7c6"
+    },
+    "next_group": 35,
+    "groups": 35,
+    "informative": 17,
+    "train_tokens": 1602,
+    "qualification_tokens": 601,
+    "elapsed_s": 84.65060641999997,
+    "optimizer_sha256": "4920150b86175152911d59c3b7561eb8529c5209e5edcc282ea83568c835bfa1",
+    "allocation": "until_mixed",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "addsub-2": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "precedence-1": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "word-1": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "fraction-2": [
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}

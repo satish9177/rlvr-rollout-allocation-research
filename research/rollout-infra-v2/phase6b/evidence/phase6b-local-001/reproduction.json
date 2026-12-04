@@ -1,0 +1,60 @@
+{
+  "84121": {
+    "groups_new": 60,
+    "groups_archived": 60,
+    "token_mismatches": [],
+    "decision_mismatches": [],
+    "update_groups_equal": true,
+    "policy_identities_equal": true,
+    "adapter_tensors_equal": {
+      "0": true,
+      "8": true,
+      "16": true,
+      "24": true
+    },
+    "optimizer_states_equal": {
+      "8": true,
+      "24": true
+    },
+    "passed": true
+  },
+  "84143": {
+    "groups_new": 53,
+    "groups_archived": 53,
+    "token_mismatches": [],
+    "decision_mismatches": [],
+    "update_groups_equal": true,
+    "policy_identities_equal": true,
+    "adapter_tensors_equal": {
+      "0": true,
+      "8": true,
+      "16": true,
+      "24": true
+    },
+    "optimizer_states_equal": {
+      "8": true,
+      "24": true
+    },
+    "passed": true
+  },
+  "84163": {
+    "groups_new": 56,
+    "groups_archived": 56,
+    "token_mismatches": [],
+    "decision_mismatches": [],
+    "update_groups_equal": true,
+    "policy_identities_equal": true,
+    "adapter_tensors_equal": {
+      "0": true,
+      "8": true,
+      "16": true,
+      "24": true
+    },
+    "optimizer_states_equal": {
+      "8": true,
+      "24": true
+    },
+    "passed": true
+  },
+  "passed": true
+}

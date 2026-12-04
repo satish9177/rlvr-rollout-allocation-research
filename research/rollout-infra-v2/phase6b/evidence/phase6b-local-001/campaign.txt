@@ -1,0 +1,27 @@
+fixed4-84121 start 2026-12-04T19:15:29Z
+fixed4-84121 exit=0 2026-12-04T19:17:59Z
+fixed4-84143 start 2026-12-04T19:17:59Z
+fixed4-84143 exit=0 2026-12-04T19:20:17Z
+fixed4-84163 start 2026-12-04T19:20:17Z
+fixed4-84163 exit=0 2026-12-04T19:22:46Z
+reproduction start 2026-12-04T19:22:46Z
+reproduction exit=0 2026-12-04T19:22:48Z
+until_mixed-84121 start 2026-12-04T19:22:48Z
+until_mixed-84121 exit=0 2026-12-04T19:25:00Z
+until_mixed-84143 start 2026-12-04T19:25:00Z
+until_mixed-84143 exit=0 2026-12-04T19:27:10Z
+until_mixed-84163 start 2026-12-04T19:27:10Z
+until_mixed-84163 exit=0 2026-12-04T19:29:19Z
+cellskip3-84121 start 2026-12-04T19:29:19Z
+cellskip3-84121 exit=0 2026-12-04T19:31:38Z
+cellskip3-84143 start 2026-12-04T19:31:38Z
+cellskip3-84143 exit=0 2026-12-04T19:33:57Z
+cellskip3-84163 start 2026-12-04T19:33:57Z
+cellskip3-84163 exit=0 2026-12-04T19:36:20Z
+endpoints start 2026-12-04T19:36:20Z
+endpoints exit=0 2026-12-04T19:36:20Z
+evaluate start 2026-12-04T19:36:20Z
+evaluate exit=0 2026-12-04T20:04:47Z
+analyze start 2026-12-04T20:04:47Z
+analyze exit=0 2026-12-04T20:04:54Z
+COMPLETED 2026-12-04T20:04:54Z

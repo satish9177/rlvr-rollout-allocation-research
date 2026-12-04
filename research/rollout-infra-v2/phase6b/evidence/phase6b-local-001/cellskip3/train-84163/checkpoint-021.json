@@ -1,0 +1,106 @@
+{
+  "policy": {
+    "version": 21,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "bc0548ac6060ff2824dcfa0ed3c2578403679d3a7e94889962d0caa8dc5881f8"
+  },
+  "group": 50,
+  "training_seed": 84163,
+  "update": {
+    "gradient_l2_preclip": 1.9780733585357666,
+    "parameter_delta_l2": 0.009629538974204058,
+    "autograd_forward_s": 0.2098507820001032,
+    "backward_s": 0.09492530000034094,
+    "optimizer_s": 0.0010440260000450508,
+    "publication_and_reload_s": 0.043541400000094654,
+    "post_qualification_s": 1.1593575210001745
+  },
+  "state": {
+    "seed": 84163,
+    "cap": 32,
+    "version": 21,
+    "policy": {
+      "version": 21,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "bc0548ac6060ff2824dcfa0ed3c2578403679d3a7e94889962d0caa8dc5881f8"
+    },
+    "next_group": 51,
+    "groups": 47,
+    "informative": 21,
+    "train_tokens": 2474,
+    "qualification_tokens": 716,
+    "elapsed_s": 121.713808836,
+    "optimizer_sha256": "cebefb40aa836384249814e1549cb444a27d2cb52f9adefaa3d9b06fe7e7511b",
+    "allocation": "cellskip3",
+    "skipped": 4,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "addsub-2": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        "skipped"
+      ],
+      "precedence-1": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "word-2": [
+        true,
+        false,
+        false,
+        false,
+        "skipped",
+        "skipped"
+      ],
+      "fraction-1": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        "skipped"
+      ],
+      "fraction-2": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    }
+  }
+}

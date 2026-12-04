@@ -1,0 +1,26 @@
+{
+  "status": "evaluated",
+  "targets": [
+    "control",
+    "fixed4-84121-v019",
+    "fixed4-84121-v024",
+    "fixed4-84143-v021",
+    "fixed4-84143-v024",
+    "fixed4-84163-v019",
+    "fixed4-84163-v024",
+    "until_mixed-84121-v023",
+    "until_mixed-84121-v024",
+    "until_mixed-84143-v023",
+    "until_mixed-84143-v024",
+    "until_mixed-84163-v021",
+    "until_mixed-84163-v024",
+    "cellskip3-84121-v021",
+    "cellskip3-84121-v024",
+    "cellskip3-84143-v021",
+    "cellskip3-84143-v024",
+    "cellskip3-84163-v019",
+    "cellskip3-84163-v024"
+  ],
+  "held_out_tokens": 40214,
+  "elapsed_s": 1702.6928530819998
+}

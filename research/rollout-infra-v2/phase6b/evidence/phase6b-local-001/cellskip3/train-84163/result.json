@@ -1,0 +1,111 @@
+{
+  "status": "update_target_reached",
+  "state": {
+    "seed": 84163,
+    "cap": 32,
+    "version": 24,
+    "policy": {
+      "version": 24,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "4944104f289bb7b285431cc422d7691aedf06218acdb9a67097a47860df08eef"
+    },
+    "next_group": 61,
+    "groups": 54,
+    "informative": 24,
+    "train_tokens": 2756,
+    "qualification_tokens": 809,
+    "elapsed_s": 139.41593182499992,
+    "optimizer_sha256": "f2a6e6f6c8619dbe3b2ff5d8c93556293a0c9e31843ba37e794929068b1ecfb0",
+    "allocation": "cellskip3",
+    "skipped": 7,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "addsub-2": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        "skipped",
+        "skipped"
+      ],
+      "precedence-1": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "precedence-2": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "word-2": [
+        true,
+        false,
+        false,
+        false,
+        "skipped",
+        "skipped",
+        "skipped"
+      ],
+      "fraction-1": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        "skipped",
+        "skipped"
+      ],
+      "fraction-2": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  "max_updates": 24,
+  "max_groups": 96,
+  "memory": {
+    "free": 4439670784,
+    "total": 8546484224,
+    "peak_allocated": 2565086720,
+    "peak_reserved": 2927624192,
+    "peak_rss_kib": 5339792,
+    "guest_available_kib": 15613904
+  }
+}

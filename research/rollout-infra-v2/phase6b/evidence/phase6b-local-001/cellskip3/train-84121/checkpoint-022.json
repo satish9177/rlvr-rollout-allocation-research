@@ -1,0 +1,110 @@
+{
+  "policy": {
+    "version": 22,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "d590da33163d96f4c63e75dd997660cb3c712f996a599cb0d8b119aeb7b2c7c2"
+  },
+  "group": 54,
+  "training_seed": 84121,
+  "update": {
+    "gradient_l2_preclip": 3.5266237258911133,
+    "parameter_delta_l2": 0.010078736651966604,
+    "autograd_forward_s": 0.16559178499994687,
+    "backward_s": 0.07963391299995237,
+    "optimizer_s": 0.0008847709999599829,
+    "publication_and_reload_s": 0.0460949979999441,
+    "post_qualification_s": 1.1367076500000621
+  },
+  "state": {
+    "seed": 84121,
+    "cap": 32,
+    "version": 22,
+    "policy": {
+      "version": 22,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "d590da33163d96f4c63e75dd997660cb3c712f996a599cb0d8b119aeb7b2c7c2"
+    },
+    "next_group": 55,
+    "groups": 47,
+    "informative": 22,
+    "train_tokens": 2527,
+    "qualification_tokens": 753,
+    "elapsed_s": 121.91981754099993,
+    "optimizer_sha256": "cb06418aa1c449d2bc1bb339a143f3c1ac26915d512f1a0629f9bcf642582257",
+    "allocation": "cellskip3",
+    "skipped": 8,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        "skipped"
+      ],
+      "addsub-2": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        "skipped"
+      ],
+      "precedence-1": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "precedence-2": [
+        false,
+        false,
+        false,
+        "skipped",
+        "skipped",
+        "skipped",
+        false
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        "skipped",
+        "skipped",
+        "skipped",
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "fraction-2": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    }
+  }
+}

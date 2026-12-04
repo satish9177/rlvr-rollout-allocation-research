@@ -1,0 +1,272 @@
+{
+ "decisions": {
+  "until_mixed": {
+   "P1": {
+    "holm_rank": 1,
+    "lower_percentile": 2.5,
+    "lower_bound": -2.430555555555556,
+    "holm_rejected": false,
+    "estimate": 0.6944444444444444,
+    "per_seed": [
+     2.083333333333333,
+     -1.0416666666666665,
+     1.0416666666666665
+    ],
+    "p_one_sided": 0.34926507349265073,
+    "seeds_positive": 2,
+    "passed": false
+   },
+   "P2": {
+    "reached_all": true,
+    "token_saving_each_seed": [
+     true,
+     false,
+     true
+    ],
+    "loop_saving_each_seed": [
+     true,
+     false,
+     true
+    ],
+    "token_ratio": [
+     0.8281444582814446,
+     0.9341317365269461,
+     0.8758968907786341
+    ],
+    "loop_ratio": [
+     0.8540117627165855,
+     0.9443932044022322,
+     0.8572348738190739
+    ],
+    "ni_estimate": -1.3888888888888888,
+    "ni_lower_bound": -5.208333333333334,
+    "non_inferior": false,
+    "cost_passed": false,
+    "passed": false
+   },
+   "outcome": "4: no demonstrated efficiency improvement"
+  },
+  "cellskip3": {
+   "P1": {
+    "holm_rank": 0,
+    "lower_percentile": 1.25,
+    "lower_bound": 0.0,
+    "holm_rejected": false,
+    "estimate": 2.430555555555556,
+    "per_seed": [
+     2.083333333333333,
+     5.208333333333334,
+     0.0
+    ],
+    "p_one_sided": 0.0775922407759224,
+    "seeds_positive": 2,
+    "passed": false
+   },
+   "P2": {
+    "reached_all": true,
+    "token_saving_each_seed": [
+     true,
+     false,
+     false
+    ],
+    "loop_saving_each_seed": [
+     false,
+     false,
+     false
+    ],
+    "token_ratio": [
+     0.885678704856787,
+     0.9828913601368692,
+     0.9473824076534679
+    ],
+    "loop_ratio": [
+     0.9142205395885868,
+     1.0095552094658942,
+     0.9607547068000744
+    ],
+    "ni_estimate": 0.6944444444444444,
+    "ni_lower_bound": -1.0416666666666665,
+    "non_inferior": true,
+    "cost_passed": false,
+    "passed": false
+   },
+   "outcome": "4: no demonstrated efficiency improvement"
+  }
+ },
+ "efficiency": {
+  "fixed4": {
+   "live_updates": 72,
+   "live_training_tokens": 8845,
+   "live_total_tokens": 11285,
+   "live_updates_per_1k_training_tokens": 8.140192198982476,
+   "live_updates_per_1k_total_tokens": 6.380150642445725,
+   "live_updates_per_loop_minute": 10.644758470213647,
+   "live_informative_per_1k_training_tokens": 8.140192198982476,
+   "replay_updates_per_1k_training_tokens": 8.14,
+   "replay_updates_per_1k_total_tokens": 6.38,
+   "replay_updates_per_loop_minute": 6.712
+  },
+  "until_mixed": {
+   "live_updates": 72,
+   "live_training_tokens": 7441,
+   "live_total_tokens": 9897,
+   "live_updates_per_1k_training_tokens": 9.676118801236393,
+   "live_updates_per_1k_total_tokens": 7.274931797514398,
+   "live_updates_per_loop_minute": 12.049685689401976,
+   "live_informative_per_1k_training_tokens": 9.676118801236393,
+   "replay_updates_per_1k_training_tokens": 9.509,
+   "replay_updates_per_1k_total_tokens": 7.191,
+   "replay_updates_per_loop_minute": 7.516
+  },
+  "cellskip3": {
+   "live_updates": 72,
+   "live_training_tokens": 8121,
+   "live_total_tokens": 10568,
+   "live_updates_per_1k_training_tokens": 8.865903213889915,
+   "live_updates_per_1k_total_tokens": 6.813020439061317,
+   "live_updates_per_loop_minute": 11.088987823112811,
+   "live_informative_per_1k_training_tokens": 8.865903213889915,
+   "replay_updates_per_1k_training_tokens": 8.656,
+   "replay_updates_per_1k_total_tokens": 6.684,
+   "replay_updates_per_loop_minute": 7.022
+  }
+ },
+ "comparisons": {
+  "until_mixed-vs-fixed4/E_tok/greedy": {
+   "estimate_pp": 0.6944444444444444,
+   "per_seed_pp": [
+    2.083333333333333,
+    -1.0416666666666665,
+    1.0416666666666665
+   ],
+   "joint_95": [
+    -2.430555555555556,
+    3.8194444444444446
+   ],
+   "prompt_only_95": [
+    -1.0416666666666665,
+    2.430555555555556
+   ],
+   "p_one_sided": 0.34926507349265073
+  },
+  "until_mixed-vs-fixed4/E_tok/sampled": {
+   "estimate_pp": -2.083333333333333,
+   "per_seed_pp": [
+    0.0,
+    0.0,
+    -6.25
+   ],
+   "joint_95": [
+    -7.291666666666667,
+    0.0
+   ],
+   "prompt_only_95": [
+    -4.166666666666666,
+    -0.5208333333333333
+   ],
+   "p_one_sided": 1.0
+  },
+  "until_mixed-vs-fixed4/E_upd/greedy": {
+   "estimate_pp": -1.3888888888888888,
+   "per_seed_pp": [
+    0.0,
+    -4.166666666666666,
+    0.0
+   ],
+   "joint_95": [
+    -5.208333333333334,
+    2.430555555555556
+   ],
+   "prompt_only_95": [
+    -3.4722222222222223,
+    1.0416666666666665
+   ],
+   "p_one_sided": 0.8153184681531847
+  },
+  "until_mixed-vs-fixed4/E_upd/sampled": {
+   "estimate_pp": -2.604166666666667,
+   "per_seed_pp": [
+    0.0,
+    -3.125,
+    -4.6875
+   ],
+   "joint_95": [
+    -6.25,
+    0.0
+   ],
+   "prompt_only_95": [
+    -4.6875,
+    -1.0416666666666665
+   ],
+   "p_one_sided": 1.0
+  },
+  "cellskip3-vs-fixed4/E_tok/greedy": {
+   "estimate_pp": 2.430555555555556,
+   "per_seed_pp": [
+    2.083333333333333,
+    5.208333333333334,
+    0.0
+   ],
+   "joint_95": [
+    0.0,
+    6.25
+   ],
+   "prompt_only_95": [
+    0.6944444444444444,
+    4.166666666666666
+   ],
+   "p_one_sided": 0.0775922407759224
+  },
+  "cellskip3-vs-fixed4/E_tok/sampled": {
+   "estimate_pp": 1.0416666666666665,
+   "per_seed_pp": [
+    0.0,
+    3.125,
+    0.0
+   ],
+   "joint_95": [
+    -0.5208333333333333,
+    4.166666666666666
+   ],
+   "prompt_only_95": [
+    -0.5208333333333333,
+    2.604166666666667
+   ],
+   "p_one_sided": 0.41575842415758424
+  },
+  "cellskip3-vs-fixed4/E_upd/greedy": {
+   "estimate_pp": 0.6944444444444444,
+   "per_seed_pp": [
+    0.0,
+    2.083333333333333,
+    0.0
+   ],
+   "joint_95": [
+    -1.0416666666666665,
+    3.4722222222222223
+   ],
+   "prompt_only_95": [
+    -1.0416666666666665,
+    2.430555555555556
+   ],
+   "p_one_sided": 0.48695130486951305
+  },
+  "cellskip3-vs-fixed4/E_upd/sampled": {
+   "estimate_pp": 0.5208333333333333,
+   "per_seed_pp": [
+    0.0,
+    1.5625,
+    0.0
+   ],
+   "joint_95": [
+    0.0,
+    2.083333333333333
+   ],
+   "prompt_only_95": [
+    0.0,
+    1.5625
+   ],
+   "p_one_sided": 0.5192480751924807
+  }
+ }
+}

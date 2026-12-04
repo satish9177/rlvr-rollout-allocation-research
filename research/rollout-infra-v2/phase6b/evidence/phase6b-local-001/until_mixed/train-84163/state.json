@@ -1,0 +1,90 @@
+{
+  "seed": 84163,
+  "cap": 32,
+  "version": 24,
+  "policy": {
+    "version": 24,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "ea0013bf33844a2c896797b71fa8fa10e062738d0c34ba7953d7fbe49d658238"
+  },
+  "next_group": 53,
+  "groups": 53,
+  "informative": 24,
+  "train_tokens": 2463,
+  "qualification_tokens": 833,
+  "elapsed_s": 125.23415367300004,
+  "optimizer_sha256": "230c0ee885c65a048f10b8b2c34402266f1fa71780168f8714159700b65d967a",
+  "allocation": "until_mixed",
+  "skipped": 0,
+  "cell_history": {
+    "addsub-1": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true
+    ],
+    "addsub-2": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "precedence-1": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    "precedence-2": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "word-1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    "word-2": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fraction-1": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    "fraction-2": [
+      true,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  }
+}

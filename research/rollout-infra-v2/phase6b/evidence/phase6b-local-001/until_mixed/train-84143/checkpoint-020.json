@@ -1,0 +1,99 @@
+{
+  "policy": {
+    "version": 20,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "14dd425b8fee15e142f93c1261397145a090a080cd06c4cc20a68ac77dbb55cc"
+  },
+  "group": 41,
+  "training_seed": 84143,
+  "update": {
+    "gradient_l2_preclip": 4.946347236633301,
+    "parameter_delta_l2": 0.011042938673247944,
+    "group_size": 2,
+    "group_tokens": 25,
+    "autograd_forward_s": 0.08877118499992775,
+    "backward_s": 0.040864274000114165,
+    "optimizer_s": 0.0017598340000404278,
+    "publication_and_reload_s": 0.043972639000003255,
+    "post_qualification_s": 1.0597949929999686
+  },
+  "state": {
+    "seed": 84143,
+    "cap": 32,
+    "version": 20,
+    "policy": {
+      "version": 20,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "14dd425b8fee15e142f93c1261397145a090a080cd06c4cc20a68ac77dbb55cc"
+    },
+    "next_group": 42,
+    "groups": 42,
+    "informative": 20,
+    "train_tokens": 1728,
+    "qualification_tokens": 677,
+    "elapsed_s": 93.72836954499996,
+    "optimizer_sha256": "9c714a2a42accfcb0cb6129d136db34ab951b5251eefd0e1d6f6062494b30901",
+    "allocation": "until_mixed",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "addsub-2": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "precedence-1": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "word-1": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "fraction-2": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ]
+    }
+  }
+}

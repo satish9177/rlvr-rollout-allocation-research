@@ -1,0 +1,12 @@
+{"row":27,"id":"training-precedence-2-10","cell":"precedence-2","visits":[false,false,false]}
+{"row":29,"id":"training-word-2-03","cell":"word-2","visits":[false,false,false]}
+{"row":35,"id":"training-precedence-2-09","cell":"precedence-2","visits":[false,false,false,"skipped"]}
+{"row":37,"id":"training-word-2-12","cell":"word-2","visits":[false,false,false,"skipped"]}
+{"row":43,"id":"training-precedence-2-22","cell":"precedence-2","visits":[false,false,false,"skipped","skipped"]}
+{"row":45,"id":"training-word-2-06","cell":"word-2","visits":[false,false,false,"skipped","skipped"]}
+{"row":48,"id":"training-addsub-1-19","cell":"addsub-1","visits":[true,false,true,false,false,false]}
+{"row":49,"id":"training-addsub-2-03","cell":"addsub-2","visits":[false,false,true,false,false,false]}
+{"row":56,"id":"training-addsub-1-17","cell":"addsub-1","visits":[true,false,true,false,false,false,"skipped"]}
+{"row":57,"id":"training-addsub-2-14","cell":"addsub-2","visits":[false,false,true,false,false,false,"skipped"]}
+{"row":59,"id":"training-precedence-2-07","cell":"precedence-2","visits":[false,false,false,"skipped","skipped","skipped",false]}
+{"row":61,"id":"training-word-2-13","cell":"word-2","visits":[false,false,false,"skipped","skipped","skipped",false]}
