@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "failure": "Synthetic adapter did not change the fixed-token probe",
+  "generated": 64,
+  "informative_groups": 0,
+  "optimizer_steps": 0,
+  "qualified_updates": 0,
+  "wall_s": 14.409522456000001,
+  "memory": {
+    "free": 4901044224,
+    "total": 8546484224,
+    "peak_allocated": 2431163904,
+    "peak_reserved": 2476736512,
+    "peak_rss_kib": 5334420
+  }
+}

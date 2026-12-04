@@ -1,0 +1,26 @@
+{
+  "semantic_prefix_ids": [
+    16141,
+    25,
+    220
+  ],
+  "semantic_probes": [
+    {
+      "max_logp_delta": 10.550920486450195,
+      "total_variation": 0.2645461420184845
+    },
+    {
+      "max_logp_delta": 10.039377212524414,
+      "total_variation": 0.14608549408768884
+    }
+  ],
+  "formatting_token": 16141,
+  "formatting_token_logp_delta": 0.1354704424738884,
+  "formatting_total_variation": 0.12383127200735476,
+  "same_token_ids": [
+    false,
+    false,
+    true,
+    true
+  ]
+}

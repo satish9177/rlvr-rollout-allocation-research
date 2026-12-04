@@ -1,0 +1,1 @@
+gemm_probe --model /home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b --out /home/hp/phase3-local-vllm-0110-cu128/phase4c-runs/phase4c-gemm-v1/raw --prior /home/hp/phase3-local-vllm-0110-cu128/src/phase4c/research/rollout-infra-v2/phase4b-replay 

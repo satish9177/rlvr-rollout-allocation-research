@@ -1,0 +1,12 @@
+{
+  "max_first_token_logp_delta": 7.705663681030273,
+  "total_variation": 1.284167963545245e-06,
+  "emitted_token": 16141,
+  "emitted_token_logp_delta": 1.1920916449525976e-06,
+  "same_token_ids": [
+    true,
+    true,
+    true,
+    true
+  ]
+}

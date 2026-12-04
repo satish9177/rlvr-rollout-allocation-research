@@ -1,0 +1,16 @@
+{
+  "status": "group_budget_exhausted",
+  "failure": null,
+  "generated": 1033,
+  "informative_groups": 0,
+  "optimizer_steps": 0,
+  "qualified_updates": 0,
+  "wall_s": 66.446630685,
+  "memory": {
+    "free": 4825546752,
+    "total": 8546484224,
+    "peak_allocated": 2422107648,
+    "peak_reserved": 2552233984,
+    "peak_rss_kib": 5334672
+  }
+}

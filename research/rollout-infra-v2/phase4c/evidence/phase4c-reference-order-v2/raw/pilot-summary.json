@@ -1,0 +1,21 @@
+{
+  "cells": [
+    {
+      "cap": 16,
+      "responses": 32,
+      "truncated": 4,
+      "parsed": 5,
+      "correct": 3,
+      "mixed_groups": 2
+    },
+    {
+      "cap": 32,
+      "responses": 32,
+      "truncated": 0,
+      "parsed": 7,
+      "correct": 5,
+      "mixed_groups": 4
+    }
+  ],
+  "selected_cap": 32
+}

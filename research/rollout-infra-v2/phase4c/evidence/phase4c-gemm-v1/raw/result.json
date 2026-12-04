@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "reduced_precision_reduction": true,
+      "identical_mlp_input": true,
+      "leaves": {
+        "gate_proj": {
+          "max_abs": 0.0,
+          "rms": 0.0,
+          "changed": 0,
+          "elements": 3072
+        },
+        "up_proj": {
+          "max_abs": 0.0,
+          "rms": 0.0,
+          "changed": 0,
+          "elements": 3072
+        },
+        "down_proj": {
+          "max_abs": 0.00048828125,
+          "rms": 7.06856808392331e-05,
+          "changed": 462,
+          "elements": 1024
+        }
+      },
+      "single_logp": -9.224827766418457,
+      "batch_logp": -9.286453247070312,
+      "width_delta": -0.06162548065185547
+    },
+    {
+      "reduced_precision_reduction": false,
+      "identical_mlp_input": true,
+      "leaves": {
+        "gate_proj": {
+          "max_abs": 0.0,
+          "rms": 0.0,
+          "changed": 0,
+          "elements": 3072
+        },
+        "up_proj": {
+          "max_abs": 0.0,
+          "rms": 0.0,
+          "changed": 0,
+          "elements": 3072
+        },
+        "down_proj": {
+          "max_abs": 0.0,
+          "rms": 0.0,
+          "changed": 0,
+          "elements": 1024
+        }
+      },
+      "single_logp": -9.24390697479248,
+      "batch_logp": -9.24390697479248,
+      "width_delta": 0.0
+    }
+  ],
+  "wall_s": 11.88186626199996,
+  "memory": {
+    "free": 5964300288,
+    "total": 8546484224,
+    "peak_allocated": 1335910912,
+    "peak_reserved": 1413480448,
+    "peak_rss_kib": 3808280
+  }
+}
