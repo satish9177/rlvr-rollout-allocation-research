@@ -1,5 +1,7 @@
 # Qualia Phase 3 handoff
 
+**Execution paused.** Both GPU launches timed out before they produced comparison data. The follow-up is a standalone bounded startup diagnostic. [Failure investigation and validation plan](PHASE_03_FAILURE_ROOT_CAUSE.md)
+
 Run the batched cap calibration first if only one experiment fits. The calibration and cache trace can use separate assigned GPUs in parallel. Within the cache lane, smoke and full must run on the same assigned GPU and runtime in that order. This handoff does not allocate hardware or spending. The protocols freeze the settings and acceptance checks. [Cap protocol](phase3/CAP_VLLM_PROTOCOL_V1.md) · [Cache protocol](phase3/CACHE_TRACE_OPERATIONS_PROTOCOL_V1.md) · [CPU objective protocol](phase3/BEHAVIOR_IS_CPU_PROTOCOL_V1.md)
 
 ## Stage on Linux CPU

@@ -1,0 +1,26 @@
+{
+  "process_wall_seconds": 5.782581000006758,
+  "python_importtime": {
+    "numpy": {
+      "self_us": 4696,
+      "cumulative_us": 169223
+    },
+    "torch._C": {
+      "self_us": 28408,
+      "cumulative_us": 197631
+    },
+    "torch": {
+      "self_us": 586398,
+      "cumulative_us": 3157262
+    },
+    "huggingface_hub": {
+      "self_us": 2585,
+      "cumulative_us": 2585
+    },
+    "transformers": {
+      "self_us": 991871,
+      "cumulative_us": 2079377
+    }
+  },
+  "raw_importtime_line_count": 1295
+}

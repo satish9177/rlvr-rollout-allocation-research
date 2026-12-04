@@ -1,5 +1,16 @@
 """Budgeted execution of the archived Phase 2B cache trace with unchanged replay gates."""
 
+import os
+from time import monotonic
+
+_STARTED = monotonic()
+if __name__ == '__main__' and os.getenv('PHASE3_STARTUP_JOURNAL'):
+    print('Phase 3 cache entered Python', flush=True)
+from startup_timing import StartupLog, vllm_init_spans
+
+STARTUP_LOG = StartupLog('cache', started=_STARTED)
+STARTUP_LOG.event('runner.imports', 'begin')
+
 import argparse
 import json
 from pathlib import Path
@@ -7,7 +18,6 @@ from statistics import median
 import subprocess
 import sys
 from threading import Event, Thread
-from time import monotonic
 
 from infra_v1 import HERE, V2, cost, digest, gpu_environment, positive, read_json, source_sha, verify_snapshot, write_json
 
@@ -15,6 +25,8 @@ TRACE_DIR = V2 / 'phase2b' / 'cache_trace'
 PHASE2A = V2 / 'phase2a'
 sys.path[:0] = [str(TRACE_DIR), str(PHASE2A)]
 from benchmark_trace import NativeBackend, ORDER, ratios, run_trace, workload_groups
+
+STARTUP_LOG.event('runner.imports', 'end')
 
 VERSION = 'phase3-cache-trace-ops-v1'
 TRACE_HASH = '1f40a356dc3aaebe2d1ca12d646ba5491254005825012e17523fcfd3593742b4'
@@ -97,22 +109,31 @@ def label(block):
 
 def worker(out, model, trace, configuration, block):
     tick = monotonic()
-    board, environment, _ = gpu_environment()
-    if environment != configuration['environment']:
-        raise ValueError('Worker GPU or runtime differs from the controller preflight')
-    name = label(block)
-    groups = workload_groups(trace, configuration['mode'])
+    board, environment, _ = gpu_environment(log=STARTUP_LOG)
+    with STARTUP_LOG.span('environment.compare_worker_identity'):
+        if environment != configuration['environment']:
+            raise ValueError('Worker GPU or runtime differs from the controller preflight')
+        name = label(block)
+        groups = workload_groups(trace, configuration['mode'])
     before_engine = monotonic()
-    write_json(out / f'startup-{name}.json', dict(block=block, worker_preflight_seconds=before_engine - tick,
-                                                  board_used_before_engine_bytes=board.used()))
-    backend = NativeBackend(trace, block['cache'], model=model)
+    with STARTUP_LOG.span('nvml.read_pre_engine_memory'):
+        board_bytes = board.used()
+    with STARTUP_LOG.span('environment.publish_worker_startup'):
+        write_json(out / f'startup-{name}.json', dict(block=block, worker_preflight_seconds=before_engine - tick,
+                                                      board_used_before_engine_bytes=board_bytes))
+    with STARTUP_LOG.span('vllm.import'):
+        from vllm import LLM, SamplingParams  # Resolve lazy entry points before constructor timing.
+    with vllm_init_spans(STARTUP_LOG), STARTUP_LOG.span('vllm.construct_engine'):
+        backend = NativeBackend(trace, block['cache'], model=model)
     before_probe = monotonic()
     details = dict(**block, block_size=backend.block_size, gpu_blocks=backend.num_gpu_blocks,
                    worker_preflight_seconds=before_engine - tick,
                    engine_startup_seconds=before_probe - before_engine)
     engine_path = out / f'engine-{name}.json'
-    write_json(engine_path, details)
-    details['probe'] = backend.check_cache(groups)
+    with STARTUP_LOG.span('output.publish_engine_identity'):
+        write_json(engine_path, details)
+    with STARTUP_LOG.span('vllm.first_generation_cache_probe'):
+        details['probe'] = backend.check_cache(groups)
     details['probe_seconds'] = monotonic() - before_probe
     details['startup_probe_seconds'] = monotonic() - tick
     write_json(engine_path, details)
@@ -192,31 +213,37 @@ def smoke_reserve(path, identity):
 
 
 def launch(args, trace, model_spec, started):
-    args.out.mkdir(parents=True, exist_ok=False)
-    order = get_order(args.mode)
-    configuration = dict(protocol=VERSION, mode=args.mode, order=order, trace_sha256=TRACE_HASH,
-                         wall_limit_seconds=args.seconds, rate_usd_per_hour=args.rate,
-                         model_files=model_spec['files'], telemetry_interval_seconds=INTERVAL,
-                         forecast=forecast(args.mode, len(order), args.rate),
-                         source_sha256={p.name: source_sha(p) for p in
-                                        [Path(__file__), HERE / 'infra_v1.py', TRACE_DIR / 'benchmark_trace.py',
-                                         V2 / 'phase2b' / 'scheduler' / 'policy.py']})
+    with STARTUP_LOG.span('output.create_run_directory'):
+        args.out.mkdir(parents=True, exist_ok=False)
+    with STARTUP_LOG.span('environment.hash_sources'):
+        order = get_order(args.mode)
+        configuration = dict(protocol=VERSION, mode=args.mode, order=order, trace_sha256=TRACE_HASH,
+                             wall_limit_seconds=args.seconds, rate_usd_per_hour=args.rate,
+                             model_files=model_spec['files'], telemetry_interval_seconds=INTERVAL,
+                             forecast=forecast(args.mode, len(order), args.rate),
+                             source_sha256={p.name: source_sha(p) for p in
+                                            [Path(__file__), HERE / 'infra_v1.py', HERE / 'startup_timing.py',
+                                             TRACE_DIR / 'benchmark_trace.py', V2 / 'phase2b' / 'scheduler' / 'policy.py']})
     config_path = args.out / 'configuration.json'
-    write_json(config_path, configuration)
+    with STARTUP_LOG.span('output.publish_configuration'):
+        write_json(config_path, configuration)
     status = 'failed'
     blocks = []
     try:
         if args.seconds < configuration['forecast']['launch_estimate_seconds']:
             status = 'insufficient_time_before_preflight'
         else:
-            verify_snapshot(args.model, model_spec['files'])
-            _, identity, packages = gpu_environment(check_cuda=False)
+            verify_snapshot(args.model, model_spec['files'], log=STARTUP_LOG)
+            _, identity, packages = gpu_environment(check_cuda=False, log=STARTUP_LOG)
             configuration['environment'] = identity
-            write_json(args.out / 'environment-packages.json', packages)
-            reserve = smoke_reserve(args.smoke_summary, identity) if args.mode == 'full' else STARTUP_PROBE
-            configuration.update(startup_probe_reserve_seconds=reserve,
-                                 preflight_seconds=monotonic() - started)
-            write_json(config_path, configuration)
+            with STARTUP_LOG.span('environment.publish_inventory'):
+                write_json(args.out / 'environment-packages.json', packages)
+            with STARTUP_LOG.span('input.verify_startup_reserve'):
+                reserve = smoke_reserve(args.smoke_summary, identity) if args.mode == 'full' else STARTUP_PROBE
+                configuration.update(startup_probe_reserve_seconds=reserve,
+                                     preflight_seconds=monotonic() - started)
+            with STARTUP_LOG.span('environment.publish_identity'):
+                write_json(config_path, configuration)
             status = 'all_blocks_returned'
             for index, block in enumerate(order):
                 tick = monotonic()
@@ -230,7 +257,8 @@ def launch(args, trace, model_spec, started):
                 cmd = [sys.executable, '-B', __file__, 'worker', '--mode', args.mode, '--out', str(args.out),
                        '--model', str(args.model), '--block', str(index)]
                 try:
-                    subprocess.run(cmd, timeout=remaining - FINALIZE, check=True)
+                    with STARTUP_LOG.span('worker.process', block=label(block)):
+                        subprocess.run(cmd, timeout=remaining - FINALIZE, check=True)
                 except subprocess.TimeoutExpired:
                     block_record['status'] = status = 'worker_timeout'
                     break
@@ -257,7 +285,6 @@ def launch(args, trace, model_spec, started):
 
 
 def main():
-    started = monotonic()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('plan', 'verify-model', 'run', 'worker'))
     parser.add_argument('--mode', choices=('smoke', 'full'), default='smoke')
@@ -268,8 +295,13 @@ def main():
     parser.add_argument('--smoke-summary', type=Path)
     parser.add_argument('--block', type=int)
     args = parser.parse_args()
-    trace = frozen_trace()
-    model_spec = read_json(PHASE2A / 'protocol.json')['models']['primary']
+    if args.action in ('run', 'worker') and args.out:
+        STARTUP_LOG.use_output(args.out)
+        STARTUP_LOG.event('runner.arguments', 'end', action=args.action)
+    with STARTUP_LOG.span('input.verify_frozen_trace'):
+        trace = frozen_trace()
+    with STARTUP_LOG.span('input.read_model_spec'):
+        model_spec = read_json(PHASE2A / 'protocol.json')['models']['primary']
     if args.action == 'plan':
         groups = workload_groups(trace, args.mode)
         order = get_order(args.mode)
@@ -293,12 +325,13 @@ def main():
     if args.out is None:
         parser.error('--out is required')
     if args.action == 'worker':
-        configuration = read_json(args.out / 'configuration.json')
+        with STARTUP_LOG.span('input.read_worker_configuration'):
+            configuration = read_json(args.out / 'configuration.json')
         worker(args.out, args.model, trace, configuration, configuration['order'][args.block])
         return 0
     if args.seconds is None or (args.mode == 'full' and args.smoke_summary is None):
         parser.error('--seconds and, for full, --smoke-summary are required')
-    status = launch(args, trace, model_spec, started)
+    status = launch(args, trace, model_spec, _STARTED)
     return 0 if status in ('smoke_passed', 'complete') else 2
 
 

@@ -25,6 +25,8 @@ log=$(mktemp "${out%/}.runner.XXXXXX")
 printf 'Started UTC %s, wall limit %ss, GPU %s\n' "$(date -u +%FT%TZ)" "$seconds" "$CUDA_VISIBLE_DEVICES" | tee -a "$log"
 started=$SECONDS
 export PYTHONUNBUFFERED=1
+export PHASE3_STARTUP_JOURNAL="$log.startup"
+printf 'Launching interpreter %s with startup journal prefix %s\n' "$PHASE3_PYTHON" "$PHASE3_STARTUP_JOURNAL" | tee -a "$log"
 set +e
 timeout --signal=TERM --kill-after=10s "${seconds}s" "$PHASE3_PYTHON" -B "$here/$runner" \
     run "$@" --out "$out" --seconds "$seconds" 2>&1 | tee -a "$log"

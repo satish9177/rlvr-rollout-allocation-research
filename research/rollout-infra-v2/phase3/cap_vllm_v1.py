@@ -1,5 +1,16 @@
 """Versioned, batched frozen-policy calibration. GPU generation and CPU scoring are separate."""
 
+import os
+from time import monotonic
+
+_STARTED = monotonic()
+if __name__ == '__main__' and os.getenv('PHASE3_STARTUP_JOURNAL'):
+    print('Phase 3 cap entered Python', flush=True)
+from startup_timing import StartupLog, vllm_init_spans
+
+STARTUP_LOG = StartupLog('cap', started=_STARTED)
+STARTUP_LOG.event('runner.imports', 'begin')
+
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -7,10 +18,11 @@ import hashlib
 from importlib.metadata import version
 from pathlib import Path
 import sys
-from time import monotonic
 
 from infra_v1 import (HERE, RUNTIME, V2, cost, digest, gpu_environment, positive, read_json,
                       require_time, source_sha, verify_snapshot, write_json)
+
+STARTUP_LOG.event('runner.imports', 'end')
 
 VERSION = 'phase3-cap-vllm-v1'
 MANIFEST = HERE / 'cap-calibration' / 'manifest-budget-v2.json'
@@ -115,6 +127,13 @@ def terminal_kind(ids, reason, stop_reason, eos, limit, vocab_size):
     raise ValueError(f'Unexpected finish: {reason=}, {stop_reason=}, {limit=}, tokens={len(ids)}')
 
 
+def load_staged_packet(path):
+    packet = read_json(path)
+    if digest(packet) != PACKET_SHA:
+        raise ValueError('CPU-staged token packet differs from the frozen canonical digest')
+    return packet
+
+
 def validate_rows(rows, expected, packet, limit):
     if len(rows) != len(expected):
         raise ValueError('Incomplete or oversized wave')
@@ -200,28 +219,35 @@ def require_output_namespace(output):
 
 def run(args, manifest, start):
     from infra_v1 import ENGINE_ENV
-    import os
 
-    os.environ.update(ENGINE_ENV)
-    args.out.mkdir(parents=True, exist_ok=True)
-    require_output_namespace(args.out)
+    with STARTUP_LOG.span('output.validate_namespace'):
+        os.environ.update(ENGINE_ENV)
+        args.out.mkdir(parents=True, exist_ok=True)
+        require_output_namespace(args.out)
+    STARTUP_LOG.event('output.acquire_lock', 'begin')
     with writer_lock(args.out):
+        STARTUP_LOG.event('output.acquire_lock', 'end')
         attempt = args.out / f"attempt-{datetime.now(timezone.utc):%Y%m%dT%H%M%S%fZ}.json"
         state = dict(status='started', deadline_seconds=args.seconds, rate_usd_per_hour=args.rate)
-        write_json(attempt, state)
+        with STARTUP_LOG.span('output.publish_attempt'):
+            write_json(attempt, state)
         try:
-            verify_snapshot(args.model, manifest['model_file_sha256'])
-            _, packet = tokenizer_and_packet(args.model, manifest)
-            if read_json(args.packet) != packet:
-                raise ValueError('Rendered prompt packet differs from CPU staging')
-            board, environment, packages = gpu_environment()
-            source = {path.name: source_sha(path) for path in [Path(__file__), HERE / 'infra_v1.py', VERIFIER]}
-            identity = dict(protocol=VERSION, packet_sha256=digest(packet), source=source, environment=environment)
+            with STARTUP_LOG.span('input.verify_cpu_staged_packet'):
+                packet = load_staged_packet(args.packet)
+            verify_snapshot(args.model, manifest['model_file_sha256'], log=STARTUP_LOG)
+            board, environment, packages = gpu_environment(log=STARTUP_LOG)
+            with STARTUP_LOG.span('environment.hash_sources'):
+                paths = [Path(__file__), HERE / 'infra_v1.py', HERE / 'startup_timing.py', VERIFIER]
+                source = {path.name: source_sha(path) for path in paths}
+                identity = dict(protocol=VERSION, packet_sha256=PACKET_SHA, source=source, environment=environment)
             state['observed_identity'] = identity
             identity_path = args.out / 'identity.json'
-            admit_identity(identity_path, identity)
-            write_json(args.out / 'environment-packages.json', packages)
-            saved = load_bank(args.out, identity, packet)
+            with STARTUP_LOG.span('environment.publish_identity'):
+                admit_identity(identity_path, identity)
+            with STARTUP_LOG.span('environment.publish_inventory'):
+                write_json(args.out / 'environment-packages.json', packages)
+            with STARTUP_LOG.span('output.validate_saved_waves'):
+                saved = load_bank(args.out, identity, packet)
             waves = packet['waves'][len(saved):]
             state.update(preflight_seconds=monotonic() - start, committed_waves=len(saved),
                          forecast=budget(waves, args.rate))
@@ -236,11 +262,13 @@ def run(args, manifest, start):
             write_json(attempt, state)
 
             tick = monotonic()
-            from vllm import LLM, SamplingParams
+            with STARTUP_LOG.span('vllm.import'):
+                from vllm import LLM, SamplingParams
 
             state['backend_import_seconds'] = monotonic() - tick
             tick = monotonic()
-            llm = LLM(model=str(args.model), dtype=POLICY['dtype'], max_model_len=packet['model_context'], **ENGINE)
+            with vllm_init_spans(STARTUP_LOG), STARTUP_LOG.span('vllm.construct_engine'):
+                llm = LLM(model=str(args.model), dtype=POLICY['dtype'], max_model_len=packet['model_context'], **ENGINE)
             config = llm.llm_engine.vllm_config
             state.update(engine_startup_seconds=monotonic() - tick,
                          actual_context=config.model_config.max_model_len, gpu_blocks=config.cache_config.num_gpu_blocks,
@@ -256,7 +284,8 @@ def run(args, manifest, start):
                 state['status'] = 'insufficient_time_after_engine'
                 return state['status']
             tick = monotonic()
-            smoke = generate(llm, SamplingParams, [packet['smoke']], packet, SMOKE_CAP)
+            with STARTUP_LOG.span('vllm.first_generation'):
+                smoke = generate(llm, SamplingParams, [packet['smoke']], packet, SMOKE_CAP)
             state.update(smoke_seconds=monotonic() - tick, smoke=smoke, board_after_smoke_bytes=board.used())
             write_json(attempt, state)
             for index, wave in enumerate(waves, len(saved)):
@@ -345,7 +374,6 @@ def analyze(args, manifest):
 
 
 def main():
-    start = monotonic()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('plan', 'stage', 'run', 'analyze'))
     parser.add_argument('--model', type=Path)
@@ -354,7 +382,11 @@ def main():
     parser.add_argument('--seconds', type=positive)
     parser.add_argument('--rate', type=positive, default=2.87)
     args = parser.parse_args()
-    manifest = frozen_manifest()
+    if args.action == 'run' and args.out:
+        STARTUP_LOG.use_output(args.out)
+        STARTUP_LOG.event('runner.arguments', 'end')
+    with STARTUP_LOG.span('input.verify_frozen_manifest'):
+        manifest = frozen_manifest()
     if args.action == 'plan':
         import json
         _, waves = requests(manifest)
@@ -375,7 +407,7 @@ def main():
     if args.action == 'analyze':
         analyze(args, manifest)
         return 0
-    return 0 if run(args, manifest, start) == 'bank_complete' else 2
+    return 0 if run(args, manifest, _STARTED) == 'bank_complete' else 2
 
 
 if __name__ == '__main__':
