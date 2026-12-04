@@ -1,0 +1,1 @@
+mode=eager wall_limit_s=180 launcher_seconds=105 exit=0

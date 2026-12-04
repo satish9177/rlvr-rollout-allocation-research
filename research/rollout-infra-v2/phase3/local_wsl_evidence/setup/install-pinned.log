@@ -1,0 +1,60 @@
+2026-12-04T07:52:22+00:00
+Using CPython 3.12.16
+Creating virtual environment at: /home/hp/phase3-local-vllm-0110-cu128/venv
+Activate with: source /home/hp/phase3-local-vllm-0110-cu128/venv/bin/activate
+Using Python 3.12.16 environment at: /home/hp/phase3-local-vllm-0110-cu128/venv
+Resolved 158 packages in 16.81s
+Downloading openai (2.4MiB)
+Downloading aiohttp (1.8MiB)
+Downloading llvmlite (40.4MiB)
+Downloading transformers (11.4MiB)
+Downloading nvidia-nvjitlink-cu12 (37.4MiB)
+Downloading torchvision (8.2MiB)
+Downloading xformers (111.8MiB)
+Downloading nvidia-cublas-cu12 (566.8MiB)
+Downloading opencv-python-headless (60.8MiB)
+Downloading sympy (6.0MiB)
+Downloading tokenizers (3.1MiB)
+Downloading pycountry (7.7MiB)
+Downloading hf-xet (4.1MiB)
+Downloading uvloop (4.3MiB)
+Downloading networkx (2.0MiB)
+Downloading pillow (6.8MiB)
+Downloading scipy (33.7MiB)
+Downloading ray (75.7MiB)
+Downloading sentencepiece (1.6MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading torch (847.9MiB)
+Downloading triton (148.4MiB)
+Downloading torchaudio (3.8MiB)
+Downloading setuptools (1.2MiB)
+Downloading mistral-common (6.3MiB)
+Downloading soundfile (1.3MiB)
+Downloading openai-harmony (2.8MiB)
+Downloading numpy (15.8MiB)
+Downloading numba (3.7MiB)
+Downloading xgrammar (8.3MiB)
+Downloading vllm (417.9MiB)
+Downloading cupy-cuda12x (129.8MiB)
+Downloading llguidance (14.3MiB)
+Downloading outlines-core (2.2MiB)
+Downloading nvidia-cusparselt-cu12 (273.9MiB)
+Downloading nvidia-cufile-cu12 (1.1MiB)
+ Downloaded torchaudio
+Downloading pygments (1.2MiB)
+ Downloaded torchvision
+Downloading tiktoken (1.1MiB)
+ Downloaded nvidia-cufile-cu12
+Downloading nvidia-nccl-cu12 (307.4MiB)
+Downloading nvidia-cusparse-cu12 (274.9MiB)
+Downloading nvidia-cudnn-cu12 (674.0MiB)
+Downloading nvidia-cuda-cupti-cu12 (9.8MiB)
+Downloading nvidia-curand-cu12 (60.7MiB)
+Downloading nvidia-cufft-cu12 (184.2MiB)
+error: Failed to download `nvidia-cuda-nvrtc-cu12==12.8.93`
+  cause: Request failed after 3 retries in 131.7s
+  cause: Failed to fetch: https://pypi.nvidia.com/nvidia-cuda-nvrtc-cu12/nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl
+  cause: error sending request for url (https://pypi.nvidia.com/nvidia-cuda-nvrtc-cu12/nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl)
+  cause: operation timed out
+
+hint: `nvidia-cuda-nvrtc-cu12` (v12.8.93) was included because `torch` (v2.8.0+cu128) depends on `nvidia-cuda-nvrtc-cu12`

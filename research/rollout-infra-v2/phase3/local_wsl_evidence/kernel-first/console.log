@@ -1,0 +1,38 @@
+{"sequence":1,"pid":2183,"scope":"local-kernel","stage":"torch.import","state":"begin","utc":"2026-12-04T08:26:00.360700+00:00","elapsed_s":3.7e-05}
+{"sequence":2,"pid":2183,"scope":"local-kernel","stage":"torch.import","state":"end","utc":"2026-12-04T08:26:03.073343+00:00","elapsed_s":2.712668,"seconds":2.700014}
+{"sequence":3,"pid":2183,"scope":"local-kernel","stage":"cuda.initialize_and_query","state":"begin","utc":"2026-12-04T08:26:03.076808+00:00","elapsed_s":2.716154}
+{"sequence":4,"pid":2183,"scope":"local-kernel","stage":"cuda.initialize_and_query","state":"end","utc":"2026-12-04T08:26:06.182573+00:00","elapsed_s":5.8219,"seconds":3.103987}
+{"sequence":5,"pid":2183,"scope":"local-kernel","stage":"torch.cuda_tensor_kernel","state":"begin","utc":"2026-12-04T08:26:06.184295+00:00","elapsed_s":5.82362}
+{"sequence":6,"pid":2183,"scope":"local-kernel","stage":"torch.cuda_tensor_kernel","state":"end","utc":"2026-12-04T08:26:06.300469+00:00","elapsed_s":5.9398,"seconds":0.114961}
+{"sequence":7,"pid":2183,"scope":"local-kernel","stage":"triton.import","state":"begin","utc":"2026-12-04T08:26:06.302144+00:00","elapsed_s":5.941471}
+{"sequence":8,"pid":2183,"scope":"local-kernel","stage":"triton.import","state":"end","utc":"2026-12-04T08:26:06.399676+00:00","elapsed_s":6.038999,"seconds":0.09631}
+{"sequence":9,"pid":2183,"scope":"local-kernel","stage":"triton.query_compile_target","state":"begin","utc":"2026-12-04T08:26:06.401706+00:00","elapsed_s":6.041031}
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpbbwt0r4b/cuda_utils.c:5:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpbbwt0r4b/cuda_utils.c:1:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+{"sequence":10,"pid":2183,"scope":"local-kernel","stage":"triton.query_compile_target","state":"end","utc":"2026-12-04T08:26:06.996180+00:00","elapsed_s":6.635503,"seconds":0.593068}
+{"sequence":11,"pid":2183,"scope":"local-kernel","stage":"triton.first_launch_and_check","state":"begin","utc":"2026-12-04T08:26:06.998885+00:00","elapsed_s":6.638208}
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpy1p9z_c1/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpy1p9z_c1/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+{"sequence":12,"pid":2183,"scope":"local-kernel","stage":"triton.first_launch_and_check","state":"end","utc":"2026-12-04T08:26:07.687744+00:00","elapsed_s":7.327069,"seconds":0.687441}
+{"sequence":13,"pid":2183,"scope":"local-kernel","stage":"output.publish_result","state":"begin","utc":"2026-12-04T08:26:07.689965+00:00","elapsed_s":7.329293}
+{"sequence":14,"pid":2183,"scope":"local-kernel","stage":"output.publish_result","state":"end","utc":"2026-12-04T08:26:07.697885+00:00","elapsed_s":7.33722,"seconds":0.006681}

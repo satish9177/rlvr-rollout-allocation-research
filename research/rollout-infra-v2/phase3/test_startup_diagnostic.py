@@ -1,6 +1,6 @@
 """CPU checks for timeout evidence, staged files and prompt input identity."""
 
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 import hashlib
 import io
 import json
@@ -9,16 +9,48 @@ from subprocess import DEVNULL, Popen
 import sys
 from tempfile import TemporaryDirectory
 from time import monotonic, sleep
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 import cap_vllm_v1 as cap
 from infra_v1 import digest, verify_snapshot, write_json
-from startup_diagnostic import stage_verified_snapshot
+from startup_diagnostic import stage_verified_snapshot, vllm_generate
 from startup_timing import StartupLog, timed_method
 
 
 class StartupTests(unittest.TestCase):
+    def test_vllm_probe_records_first_and_bounded_warm_requests(self):
+        config = SimpleNamespace(
+            model_config=SimpleNamespace(max_model_len=128),
+            scheduler_config=SimpleNamespace(max_num_seqs=1),
+            cache_config=SimpleNamespace(gpu_memory_utilization=0.55, num_gpu_blocks=4,
+                                         block_size=16, enable_prefix_caching=False),
+            compilation_config=SimpleNamespace(cudagraph_mode='fixture'))
+        calls = []
+
+        def load(**kwargs):
+            calls.append(kwargs)
+            def generate(prompts, params, *, use_tqdm):
+                calls.append(params)
+                response = SimpleNamespace(token_ids=[2] * 8, text='test', finish_reason='length')
+                return [SimpleNamespace(finished=True, prompt_token_ids=[1], outputs=[response])]
+            return SimpleNamespace(llm_engine=SimpleNamespace(vllm_config=config), generate=generate)
+
+        args = SimpleNamespace(model=Path('test-model'), dtype='float16',
+                               engine_mode='compiled', tokens=8, warm_requests=2)
+        module = SimpleNamespace(LLM=load, SamplingParams=dict)
+        with (
+            patch.dict(sys.modules, {'vllm': module}),
+            patch('startup_diagnostic.version', return_value='0.11.0'),
+            patch('startup_diagnostic.vllm_init_spans', return_value=nullcontext()),
+        ):
+            result = vllm_generate(args, StartupLog('test'))
+        self.assertEqual(len(result['warm_requests']), 2)
+        self.assertEqual(result['engine']['max_num_seqs'], 1)
+        self.assertFalse(calls[0]['enforce_eager'])
+        self.assertEqual(calls[1:], [dict(temperature=0, max_tokens=8)] * 3)
+
     def test_unfinished_stage_survives_process_kill(self):
         with TemporaryDirectory() as tmp:
             prefix = Path(tmp) / 'journal'

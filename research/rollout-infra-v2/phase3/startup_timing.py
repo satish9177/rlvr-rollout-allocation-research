@@ -62,11 +62,14 @@ class StartupLog:
             self.event(stage, 'end', seconds=round(monotonic() - started, 6), **details)
 
 
-def timed_method(original, log, label):
+def timed_method(original, log, label, *, cache_lookup=False):
     @wraps(original)
     def timed(*args, **kwargs):
-        with log.span(label):
-            return original(*args, **kwargs)
+        with log.span(label) as details:
+            result = original(*args, **kwargs)
+            if cache_lookup:
+                details['cache_hit'] = result is not None
+            return result
     return timed
 
 
@@ -97,5 +100,7 @@ def vllm_init_spans(log):
     )
     with ExitStack() as stack:
         for cls, method, label in methods:
-            stack.enter_context(patch.object(cls, method, timed_method(getattr(cls, method), log, f'vllm.{label}')))
+            instrumented = timed_method(getattr(cls, method), log, f'vllm.{label}',
+                                        cache_lookup=label == 'compile_cache_lookup')
+            stack.enter_context(patch.object(cls, method, instrumented))
         yield

@@ -19,7 +19,7 @@ from tempfile import mkdtemp
 from infra_v1 import ENGINE_ENV, V2, digest, package_inventory, read_json, verify_snapshot, write_json
 from startup_timing import StartupLog, vllm_init_spans
 
-VERSION = 'phase3-startup-diagnostic-v1'
+VERSION = 'phase3-startup-diagnostic-v2'
 PROMPT = 'Complete the sentence: The sky is'
 PROTOCOL = V2 / 'phase2a' / 'protocol.json'
 BUFFER_SIZE = 8 * 1024 * 1024
@@ -122,7 +122,8 @@ def hf_generate(args, torch, log):
         result = model.generate(**encoded, do_sample=False, max_new_tokens=args.tokens,
                                 pad_token_id=tokenizer.eos_token_id)
         ids = result[0, len(prompt_ids):].tolist()
-    return prompt_ids, ids, tokenizer.decode(ids, skip_special_tokens=True), transformers.__version__
+    return dict(prompt_ids=prompt_ids, generated_ids=ids, decoded=tokenizer.decode(ids, skip_special_tokens=True),
+                backend_version=transformers.__version__)
 
 
 def vllm_generate(args, log):
@@ -136,30 +137,42 @@ def vllm_generate(args, log):
                   max_num_batched_tokens=128, enable_chunked_prefill=True, enable_prefix_caching=False,
                   gpu_memory_utilization=0.55, enforce_eager=eager, generation_config='vllm',
                   trust_remote_code=False, load_format='safetensors')
-    with log.span('vllm.first_generation'):
-        output, = llm.generate([PROMPT], SamplingParams(temperature=0, max_tokens=args.tokens), use_tqdm=False)
-        completion, = output.outputs
-        if not output.finished:
-            raise RuntimeError('Incomplete vLLM smoke output')
-    return list(output.prompt_token_ids), list(completion.token_ids), completion.text, version('vllm')
+    config = llm.llm_engine.vllm_config
+    engine = dict(context=config.model_config.max_model_len, max_num_seqs=config.scheduler_config.max_num_seqs,
+                  memory_fraction=config.cache_config.gpu_memory_utilization, kv_blocks=config.cache_config.num_gpu_blocks,
+                  kv_block_size=config.cache_config.block_size, prefix_cache=config.cache_config.enable_prefix_caching,
+                  cudagraph_mode=str(config.compilation_config.cudagraph_mode))
+    samples = []
+    for index in range(args.warm_requests + 1):
+        stage = 'vllm.first_generation' if index == 0 else 'vllm.warm_generation'
+        with log.span(stage, request_index=index):
+            output, = llm.generate([PROMPT], SamplingParams(temperature=0, max_tokens=args.tokens), use_tqdm=False)
+            completion, = output.outputs
+            ids = list(completion.token_ids)
+            if not output.finished or not 1 <= len(ids) <= args.tokens:
+                raise RuntimeError('Incomplete vLLM smoke output')
+            samples.append(dict(prompt_ids=list(output.prompt_token_ids), generated_ids=ids, decoded=completion.text,
+                                finish_reason=completion.finish_reason))
+    return dict(**samples[0], warm_requests=samples[1:], engine=engine, backend_version=version('vllm'))
 
 
 def smoke(args, spec, log):
     os.environ.update(ENGINE_ENV)
+    os.environ['VLLM_LOGGING_LEVEL'] = args.engine_log_level
     verify_snapshot(args.model, spec['files'], log=log)
     torch, environment = prepare_environment(args, log)
-    if args.backend == 'hf':
-        prompt, ids, decoded, release = hf_generate(args, torch, log)
-    else:
-        prompt, ids, decoded, release = vllm_generate(args, log)
-    if not prompt or not 1 <= len(ids) <= args.tokens or any(type(i) is not int or i < 0 for i in ids):
+    sample = hf_generate(args, torch, log) if args.backend == 'hf' else vllm_generate(args, log)
+    ids = sample['generated_ids']
+    if not sample['prompt_ids'] or not 1 <= len(ids) <= args.tokens or any(type(i) is not int or i < 0 for i in ids):
         raise RuntimeError('Invalid smoke output')
-    peak = torch.cuda.max_memory_allocated() if args.device == 'cuda' else None
-    result = dict(status='complete', protocol=VERSION, backend=args.backend, backend_version=release,
+    memory = dict(pytorch_peak_allocated_bytes=None, pytorch_peak_reserved_bytes=None)
+    if args.device == 'cuda':
+        memory.update(pytorch_peak_allocated_bytes=torch.cuda.max_memory_allocated(),
+                      pytorch_peak_reserved_bytes=torch.cuda.max_memory_reserved())
+    result = dict(status='complete', protocol=VERSION, backend=args.backend,
                   engine_mode=args.engine_mode if args.backend == 'vllm' else None, device=args.device,
                   dtype=args.dtype, model_id=spec['id'], revision=spec['revision'], snapshot_files=spec['files'],
-                  environment_sha256=digest(environment), prompt=PROMPT, prompt_ids=prompt, generated_ids=ids,
-                  decoded=decoded, generated_count=len(ids), pytorch_peak_allocated_bytes=peak)
+                  environment_sha256=digest(environment), prompt=PROMPT, generated_count=len(ids), **sample, **memory)
     with log.span('output.publish_result'):
         write_json(args.out / 'result.json', result)
         if read_json(args.out / 'result.json') != result:
@@ -180,6 +193,8 @@ def main():
     parser.add_argument('--dtype', choices=('float32', 'float16', 'bfloat16'), default='float32')
     parser.add_argument('--tokens', type=int, choices=range(1, 17), default=8)
     parser.add_argument('--engine-mode', choices=('eager', 'compiled'), default='eager')
+    parser.add_argument('--engine-log-level', choices=('ERROR', 'INFO'), default='ERROR')
+    parser.add_argument('--warm-requests', type=int, choices=range(3), default=0)
     args = parser.parse_args()
     if args.action == 'stage' and args.destination is None:
         parser.error('stage needs --destination')
@@ -187,6 +202,8 @@ def main():
         sys.platform != 'linux' or args.device != 'cuda' or args.dtype == 'float32'
     ):
         parser.error('vLLM diagnostic requires Linux CUDA and float16 or bfloat16')
+    if args.warm_requests and (args.action != 'smoke' or args.backend != 'vllm'):
+        parser.error('Warm requests are only supported for a vLLM smoke')
     args.out.mkdir(parents=True, exist_ok=False)
     log = StartupLog('diagnostic', str(args.out / 'startup'), started=STARTED)
     log.event('runner.arguments', 'end', action=args.action)

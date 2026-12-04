@@ -1,0 +1,10 @@
+6.18.58.1-microsoft-standard-WSL2
+Python 3.12.16
+name, driver_version, compute_cap, memory.total [MiB], memory.used [MiB]
+NVIDIA GeForce RTX 5050 Laptop GPU, 592.82, 12.0, 8151 MiB, 0 MiB
+ext4
+               total        used        free      shared  buff/cache   available
+Mem:     18859544576   874524672 17527390208     4362240   682934272 17985019904
+Swap:     5368709120           0  5368709120
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0

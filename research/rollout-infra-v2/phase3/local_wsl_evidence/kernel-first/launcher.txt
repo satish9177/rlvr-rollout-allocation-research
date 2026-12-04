@@ -1,0 +1,1 @@
+mode=kernel wall_limit_s=90 launcher_seconds=8 exit=0

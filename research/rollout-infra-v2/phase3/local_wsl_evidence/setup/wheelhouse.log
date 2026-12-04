@@ -1,0 +1,32 @@
+verified ranged transport plan [('cupy-cuda12x', 136111459), ('nvidia-cublas-cu12', 594346921), ('nvidia-cudnn-cu12', 706758467), ('nvidia-cufft-cu12', 193118695), ('nvidia-cusparse-cu12', 288216466), ('nvidia-nccl-cu12', 322364134), ('triton', 155560068), ('vllm', 438217982), ('xformers', 117199943)]
+32/708 verified ranges in 77.3s
+cupy-cuda12x verified 136111459 bytes at 89.8 s
+64/708 verified ranges in 123.2s
+96/708 verified ranges in 169.7s
+128/708 verified ranges in 224.7s
+160/708 verified ranges in 268.5s
+nvidia-cublas-cu12 verified 594346921 bytes at 292.2 s
+192/708 verified ranges in 305.0s
+224/708 verified ranges in 349.5s
+256/708 verified ranges in 398.7s
+288/708 verified ranges in 451.1s
+320/708 verified ranges in 500.9s
+352/708 verified ranges in 540.7s
+nvidia-cudnn-cu12 verified 706758467 bytes at 544.7 s
+384/708 verified ranges in 580.2s
+nvidia-cufft-cu12 verified 193118695 bytes at 590.2 s
+416/708 verified ranges in 618.4s
+448/708 verified ranges in 661.1s
+nvidia-cusparse-cu12 verified 288216466 bytes at 695.4 s
+480/708 verified ranges in 698.3s
+512/708 verified ranges in 740.6s
+nvidia-nccl-cu12 verified 322364134 bytes at 780.4 s
+544/708 verified ranges in 787.1s
+576/708 verified ranges in 823.6s
+triton verified 155560068 bytes at 830.5 s
+608/708 verified ranges in 866.6s
+640/708 verified ranges in 913.8s
+672/708 verified ranges in 964.9s
+vllm verified 438217982 bytes at 981.8 s
+704/708 verified ranges in 996.1s
+xformers verified 117199943 bytes at 998.4 s

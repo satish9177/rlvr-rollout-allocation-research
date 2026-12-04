@@ -1,0 +1,336 @@
+2026-12-04T08:14:26+00:00
+Using Python 3.12.16 environment at: /home/hp/phase3-local-vllm-0110-cu128/venv
+Resolved 43 packages in 1.43s
+Downloading setuptools (1.2MiB)
+Downloading numpy (15.8MiB)
+Downloading transformers (11.4MiB)
+Downloading hf-xet (4.1MiB)
+Downloading pillow (6.8MiB)
+Downloading nvidia-curand-cu12 (60.7MiB)
+Downloading tokenizers (3.1MiB)
+Downloading networkx (2.0MiB)
+Downloading sympy (6.0MiB)
+Downloading nvidia-nvjitlink-cu12 (37.4MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (84.0MiB)
+Downloading nvidia-cuda-cupti-cu12 (9.8MiB)
+ Downloaded setuptools
+Downloading nvidia-cufile-cu12 (1.1MiB)
+ Downloaded networkx
+ Downloaded nvidia-cufile-cu12
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded sympy
+ Downloaded pillow
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded transformers
+ Downloaded numpy
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded nvidia-curand-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+Prepared 38 packages in 3m 50s
+Installed 43 packages in 391ms
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + filelock==4.3.2
+ + fsspec==2026.9.0
+ + hf-xet==1.8.0
+ + huggingface-hub==0.36.2
+ + idna==3.21
+ + jinja2==3.1.6
+ + markupsafe==3.0.4
+ + mpmath==1.3.0
+ + networkx==3.7
+ + numpy==2.2.6
+ + nvidia-cublas-cu12==12.8.4.1 (from file:///home/hp/phase3-local-vllm-0110-cu128/cache/verified-wheels/nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl)
+ + nvidia-cuda-cupti-cu12==12.8.90
+ + nvidia-cuda-nvrtc-cu12==12.8.93
+ + nvidia-cuda-runtime-cu12==12.8.90
+ + nvidia-cudnn-cu12==9.10.2.21 (from file:///home/hp/phase3-local-vllm-0110-cu128/cache/verified-wheels/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl)
+ + nvidia-cufft-cu12==11.3.3.83 (from file:///home/hp/phase3-local-vllm-0110-cu128/cache/verified-wheels/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl)
+ + nvidia-cufile-cu12==1.13.1.3
+ + nvidia-curand-cu12==10.3.9.90
+ + nvidia-cusolver-cu12==11.7.3.90
+ + nvidia-cusparse-cu12==12.5.8.93 (from file:///home/hp/phase3-local-vllm-0110-cu128/cache/verified-wheels/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl)
+ + nvidia-cusparselt-cu12==0.7.1
+ + nvidia-nccl-cu12==2.27.3 (from file:///home/hp/phase3-local-vllm-0110-cu128/cache/verified-wheels/nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl)
+ + nvidia-nvjitlink-cu12==12.8.93
+ + nvidia-nvtx-cu12==12.8.90
+ + packaging==26.4
+ + pillow==13.0.0
+ + pyyaml==6.0.4
+ + regex==2026.12.2
+ + requests==2.34.2
+ + safetensors==0.8.0
+ + setuptools==79.0.1
+ + sympy==1.14.0
+ + tokenizers==0.22.2
+ + torch==2.8.0+cu128 (from https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl)
+ + torchaudio==2.8.0+cu128 (from https://download.pytorch.org/whl/cu128/torchaudio-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl)
+ + torchvision==0.23.0+cu128 (from https://download.pytorch.org/whl/cu128/torchvision-0.23.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl)
+ + tqdm==4.70.1
+ + transformers==4.57.1
+ + triton==3.4.0 (from file:///home/hp/phase3-local-vllm-0110-cu128/cache/verified-wheels/triton-3.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
+ + typing-extensions==4.16.0
+ + urllib3==2.8.0
+Using Python 3.12.16 environment at: /home/hp/phase3-local-vllm-0110-cu128/venv
+Checked 43 packages in 3ms
+All installed packages are compatible
+Using Python 3.12.16 environment at: /home/hp/phase3-local-vllm-0110-cu128/venv
+2026-12-04T08:25:58+00:00
+{"sequence":1,"pid":2183,"scope":"local-kernel","stage":"torch.import","state":"begin","utc":"2026-12-04T08:26:00.360700+00:00","elapsed_s":3.7e-05}
+{"sequence":2,"pid":2183,"scope":"local-kernel","stage":"torch.import","state":"end","utc":"2026-12-04T08:26:03.073343+00:00","elapsed_s":2.712668,"seconds":2.700014}
+{"sequence":3,"pid":2183,"scope":"local-kernel","stage":"cuda.initialize_and_query","state":"begin","utc":"2026-12-04T08:26:03.076808+00:00","elapsed_s":2.716154}
+{"sequence":4,"pid":2183,"scope":"local-kernel","stage":"cuda.initialize_and_query","state":"end","utc":"2026-12-04T08:26:06.182573+00:00","elapsed_s":5.8219,"seconds":3.103987}
+{"sequence":5,"pid":2183,"scope":"local-kernel","stage":"torch.cuda_tensor_kernel","state":"begin","utc":"2026-12-04T08:26:06.184295+00:00","elapsed_s":5.82362}
+{"sequence":6,"pid":2183,"scope":"local-kernel","stage":"torch.cuda_tensor_kernel","state":"end","utc":"2026-12-04T08:26:06.300469+00:00","elapsed_s":5.9398,"seconds":0.114961}
+{"sequence":7,"pid":2183,"scope":"local-kernel","stage":"triton.import","state":"begin","utc":"2026-12-04T08:26:06.302144+00:00","elapsed_s":5.941471}
+{"sequence":8,"pid":2183,"scope":"local-kernel","stage":"triton.import","state":"end","utc":"2026-12-04T08:26:06.399676+00:00","elapsed_s":6.038999,"seconds":0.09631}
+{"sequence":9,"pid":2183,"scope":"local-kernel","stage":"triton.query_compile_target","state":"begin","utc":"2026-12-04T08:26:06.401706+00:00","elapsed_s":6.041031}
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpbbwt0r4b/cuda_utils.c:5:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpbbwt0r4b/cuda_utils.c:1:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+{"sequence":10,"pid":2183,"scope":"local-kernel","stage":"triton.query_compile_target","state":"end","utc":"2026-12-04T08:26:06.996180+00:00","elapsed_s":6.635503,"seconds":0.593068}
+{"sequence":11,"pid":2183,"scope":"local-kernel","stage":"triton.first_launch_and_check","state":"begin","utc":"2026-12-04T08:26:06.998885+00:00","elapsed_s":6.638208}
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpy1p9z_c1/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpy1p9z_c1/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+{"sequence":12,"pid":2183,"scope":"local-kernel","stage":"triton.first_launch_and_check","state":"end","utc":"2026-12-04T08:26:07.687744+00:00","elapsed_s":7.327069,"seconds":0.687441}
+{"sequence":13,"pid":2183,"scope":"local-kernel","stage":"output.publish_result","state":"begin","utc":"2026-12-04T08:26:07.689965+00:00","elapsed_s":7.329293}
+{"sequence":14,"pid":2183,"scope":"local-kernel","stage":"output.publish_result","state":"end","utc":"2026-12-04T08:26:07.697885+00:00","elapsed_s":7.33722,"seconds":0.006681}
+mode=kernel wall_limit_s=90 launcher_seconds=8 exit=0
+Phase 3 startup diagnostic entered Python
+{"sequence":1,"pid":2297,"scope":"diagnostic","stage":"runner.arguments","state":"end","utc":"2026-12-04T08:26:08.589651+00:00","elapsed_s":0.039313,"action":"smoke"}
+{"sequence":2,"pid":2297,"scope":"diagnostic","stage":"input.read_checkpoint_spec","state":"begin","utc":"2026-12-04T08:26:08.592244+00:00","elapsed_s":0.041908}
+{"sequence":3,"pid":2297,"scope":"diagnostic","stage":"input.read_checkpoint_spec","state":"end","utc":"2026-12-04T08:26:08.594062+00:00","elapsed_s":0.043719,"seconds":0.000141}
+{"sequence":4,"pid":2297,"scope":"diagnostic","stage":"snapshot.list","state":"begin","utc":"2026-12-04T08:26:08.596057+00:00","elapsed_s":0.045723,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":5,"pid":2297,"scope":"diagnostic","stage":"snapshot.list","state":"end","utc":"2026-12-04T08:26:08.598011+00:00","elapsed_s":0.047671,"seconds":0.000498,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":6,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T08:26:08.599436+00:00","elapsed_s":0.049097,"file":"config.json"}
+{"sequence":7,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T08:26:08.601646+00:00","elapsed_s":0.051307,"seconds":0.000736,"file":"config.json","bytes":726}
+{"sequence":8,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T08:26:08.603110+00:00","elapsed_s":0.052776,"file":"generation_config.json"}
+{"sequence":9,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T08:26:08.604948+00:00","elapsed_s":0.054606,"seconds":0.000507,"file":"generation_config.json","bytes":239}
+{"sequence":10,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T08:26:08.606471+00:00","elapsed_s":0.056133,"file":"tokenizer.json"}
+{"sequence":11,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T08:26:08.620460+00:00","elapsed_s":0.070123,"seconds":0.012667,"file":"tokenizer.json","bytes":11422654}
+{"sequence":12,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T08:26:08.622265+00:00","elapsed_s":0.071925,"file":"tokenizer_config.json"}
+{"sequence":13,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T08:26:08.623997+00:00","elapsed_s":0.073656,"seconds":0.000368,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":14,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T08:26:08.625389+00:00","elapsed_s":0.075049,"file":"merges.txt"}
+{"sequence":15,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T08:26:08.628918+00:00","elapsed_s":0.078578,"seconds":0.002167,"file":"merges.txt","bytes":1671853}
+{"sequence":16,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T08:26:08.630552+00:00","elapsed_s":0.080212,"file":"vocab.json"}
+{"sequence":17,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T08:26:08.635731+00:00","elapsed_s":0.085393,"seconds":0.003696,"file":"vocab.json","bytes":2776833}
+{"sequence":18,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T08:26:08.637509+00:00","elapsed_s":0.087169,"file":"model.safetensors"}
+{"sequence":19,"pid":2297,"scope":"diagnostic","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T08:26:11.502907+00:00","elapsed_s":2.952577,"seconds":2.86383,"file":"model.safetensors","bytes":1503300328}
+{"sequence":20,"pid":2297,"scope":"diagnostic","stage":"packages.discover_distributions","state":"begin","utc":"2026-12-04T08:26:11.504986+00:00","elapsed_s":2.95466}
+{"sequence":21,"pid":2297,"scope":"diagnostic","stage":"packages.discover_distributions","state":"end","utc":"2026-12-04T08:26:11.507887+00:00","elapsed_s":2.957548,"seconds":0.001088,"count":43}
+{"sequence":22,"pid":2297,"scope":"diagnostic","stage":"packages.read_all_metadata","state":"begin","utc":"2026-12-04T08:26:11.509764+00:00","elapsed_s":2.959458}
+{"sequence":23,"pid":2297,"scope":"diagnostic","stage":"packages.read_all_metadata","state":"end","utc":"2026-12-04T08:26:11.523682+00:00","elapsed_s":2.973341,"seconds":0.012105}
+{"sequence":24,"pid":2297,"scope":"diagnostic","stage":"torch.import","state":"begin","utc":"2026-12-04T08:26:11.530549+00:00","elapsed_s":2.980214}
+{"sequence":25,"pid":2297,"scope":"diagnostic","stage":"torch.import","state":"end","utc":"2026-12-04T08:26:14.160268+00:00","elapsed_s":5.609928,"seconds":2.627903}
+{"sequence":26,"pid":2297,"scope":"diagnostic","stage":"cuda.enumerate","state":"begin","utc":"2026-12-04T08:26:14.162326+00:00","elapsed_s":5.611997}
+{"sequence":27,"pid":2297,"scope":"diagnostic","stage":"cuda.enumerate","state":"end","utc":"2026-12-04T08:26:15.196115+00:00","elapsed_s":6.645778,"seconds":1.031313}
+{"sequence":28,"pid":2297,"scope":"diagnostic","stage":"cuda.initialize","state":"begin","utc":"2026-12-04T08:26:15.197899+00:00","elapsed_s":6.647565}
+{"sequence":29,"pid":2297,"scope":"diagnostic","stage":"cuda.initialize","state":"end","utc":"2026-12-04T08:26:15.202708+00:00","elapsed_s":6.652367,"seconds":0.003376}
+{"sequence":30,"pid":2297,"scope":"diagnostic","stage":"cuda.device_properties","state":"begin","utc":"2026-12-04T08:26:15.204359+00:00","elapsed_s":6.654023}
+{"sequence":31,"pid":2297,"scope":"diagnostic","stage":"cuda.device_properties","state":"end","utc":"2026-12-04T08:26:15.651596+00:00","elapsed_s":7.101266,"seconds":0.446}
+{"sequence":32,"pid":2297,"scope":"diagnostic","stage":"cuda.first_kernel","state":"begin","utc":"2026-12-04T08:26:15.655886+00:00","elapsed_s":7.105558}
+{"sequence":33,"pid":2297,"scope":"diagnostic","stage":"cuda.first_kernel","state":"end","utc":"2026-12-04T08:26:15.719204+00:00","elapsed_s":7.168871,"seconds":0.061741}
+{"sequence":34,"pid":2297,"scope":"diagnostic","stage":"environment.publish_identity","state":"begin","utc":"2026-12-04T08:26:15.721258+00:00","elapsed_s":7.170927}
+{"sequence":35,"pid":2297,"scope":"diagnostic","stage":"environment.publish_identity","state":"end","utc":"2026-12-04T08:26:15.726084+00:00","elapsed_s":7.175748,"seconds":0.003159}
+{"sequence":36,"pid":2297,"scope":"diagnostic","stage":"transformers.import","state":"begin","utc":"2026-12-04T08:26:15.727604+00:00","elapsed_s":7.177292}
+{"sequence":37,"pid":2297,"scope":"diagnostic","stage":"transformers.import","state":"end","utc":"2026-12-04T08:26:16.706517+00:00","elapsed_s":8.156181,"seconds":0.977053}
+{"sequence":38,"pid":2297,"scope":"diagnostic","stage":"transformers.resolve_model_and_tokenizer","state":"begin","utc":"2026-12-04T08:26:16.710607+00:00","elapsed_s":8.160282}
+{"sequence":39,"pid":2297,"scope":"diagnostic","stage":"transformers.resolve_model_and_tokenizer","state":"end","utc":"2026-12-04T08:26:19.957998+00:00","elapsed_s":11.407659,"seconds":3.245789}
+{"sequence":40,"pid":2297,"scope":"diagnostic","stage":"tokenizer.load","state":"begin","utc":"2026-12-04T08:26:19.961505+00:00","elapsed_s":11.411177}
+{"sequence":41,"pid":2297,"scope":"diagnostic","stage":"tokenizer.load","state":"end","utc":"2026-12-04T08:26:20.397834+00:00","elapsed_s":11.847496,"seconds":0.434659}
+{"sequence":42,"pid":2297,"scope":"diagnostic","stage":"tokenizer.encode","state":"begin","utc":"2026-12-04T08:26:20.399797+00:00","elapsed_s":11.849461}
+{"sequence":43,"pid":2297,"scope":"diagnostic","stage":"tokenizer.encode","state":"end","utc":"2026-12-04T08:26:20.402045+00:00","elapsed_s":11.851702,"seconds":0.000906}
+{"sequence":44,"pid":2297,"scope":"diagnostic","stage":"hf.load_weights","state":"begin","utc":"2026-12-04T08:26:20.403513+00:00","elapsed_s":11.853179}
+{"sequence":45,"pid":2297,"scope":"diagnostic","stage":"hf.load_weights","state":"end","utc":"2026-12-04T08:26:25.709879+00:00","elapsed_s":17.159541,"seconds":5.304543}
+{"sequence":46,"pid":2297,"scope":"diagnostic","stage":"hf.move_to_device","state":"begin","utc":"2026-12-04T08:26:25.711874+00:00","elapsed_s":17.161543}
+{"sequence":47,"pid":2297,"scope":"diagnostic","stage":"hf.move_to_device","state":"end","utc":"2026-12-04T08:26:26.409491+00:00","elapsed_s":17.859159,"seconds":0.695907}
+{"sequence":48,"pid":2297,"scope":"diagnostic","stage":"hf.first_generation","state":"begin","utc":"2026-12-04T08:26:26.411842+00:00","elapsed_s":17.861506}
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{"sequence":49,"pid":2297,"scope":"diagnostic","stage":"hf.first_generation","state":"end","utc":"2026-12-04T08:26:27.131626+00:00","elapsed_s":18.581297,"seconds":0.718287}
+{"sequence":50,"pid":2297,"scope":"diagnostic","stage":"output.publish_result","state":"begin","utc":"2026-12-04T08:26:27.162928+00:00","elapsed_s":18.612594}
+{"sequence":51,"pid":2297,"scope":"diagnostic","stage":"output.publish_result","state":"end","utc":"2026-12-04T08:26:27.168768+00:00","elapsed_s":18.618429,"seconds":0.004001}
+{"sequence":52,"pid":2297,"scope":"diagnostic","stage":"runner.complete","state":"end","utc":"2026-12-04T08:26:27.170116+00:00","elapsed_s":18.619779}
+mode=hf wall_limit_s=180 launcher_seconds=20 exit=0
+kernel exit=0 hf exit=0
+Using Python 3.12.16 environment at: /home/hp/phase3-local-vllm-0110-cu128/venv
+Resolved 158 packages in 3.26s
+Downloading ray (75.7MiB)
+Downloading opencv-python-headless (60.8MiB)
+Downloading llvmlite (40.4MiB)
+Downloading scipy (33.7MiB)
+Downloading soundfile (1.3MiB)
+Downloading llguidance (14.3MiB)
+Downloading xgrammar (8.3MiB)
+Downloading pycountry (7.7MiB)
+Downloading mistral-common (6.3MiB)
+Downloading uvloop (4.3MiB)
+Downloading numba (3.7MiB)
+Downloading openai-harmony (2.8MiB)
+ Downloaded soundfile
+Downloading openai (2.4MiB)
+ Downloaded openai-harmony
+Downloading pydantic-core (2.2MiB)
+ Downloaded openai
+Downloading aiohttp (1.8MiB)
+ Downloaded numba
+Downloading sentencepiece (1.6MiB)
+ Downloaded uvloop
+Downloading outlines-core (2.2MiB)
+ Downloaded pydantic-core
+Downloading pygments (1.2MiB)
+ Downloaded sentencepiece
+ Downloaded aiohttp
+Downloading tiktoken (1.1MiB)
+ Downloaded mistral-common
+ Downloaded pygments
+ Downloaded tiktoken
+ Downloaded outlines-core
+ Downloaded pycountry
+ Downloaded xgrammar
+ Downloaded llguidance
+ Downloaded scipy
+ Downloaded llvmlite
+ Downloaded opencv-python-headless
+ Downloaded ray
+Prepared 114 packages in 1m 42s
+Installed 115 packages in 252ms
+ + agent-detector==2.0.0
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + astor==0.8.1
+ + attrs==26.1.0
+ + blake3==1.0.11
+ + cachetools==8.0.5
+ + cbor2==6.3.0
+ + cffi==2.1.1
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + compressed-tensors==0.11.0
+ + cuda-pathfinder==1.9.1
+ + cupy-cuda12x==14.2.0 (from file:///home/hp/phase3-local-vllm-0110-cu128/cache/verified-wheels/cupy_cuda12x-14.2.0-cp312-cp312-manylinux2014_x86_64.whl)
+ + depyf==0.19.0
+ + detect-installer==0.2.1
+ + dill==0.4.1
+ + diskcache==5.6.3
+ + dnspython==2.9.2
+ + einops==0.8.2
+ + email-validator==2.4.0
+ + fastapi==0.165.1
+ + fastapi-cli==0.0.34
+ + fastapi-cloud-cli==0.28.1
+ + fastar==0.12.0
+ + frozendict==2.5.1
+ + frozenlist==1.8.0
+ + gguf==0.19.0
+ + googleapis-common-protos==1.76.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpcore2==2.17.1
+ + httptools==0.9.0
+ + httpx==0.29.0
+ + httpx2==2.17.1
+ + interegular==0.3.3
+ + jiter==0.19.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + lark==1.2.2
+ + llguidance==0.7.30
+ + llvmlite==0.44.0
+ + lm-format-enforcer==0.11.3
+ + markdown-it-py==4.3.0
+ + mdurl==0.1.2
+ + mistral-common==1.13.1
+ + msgpack==1.2.4
+ + msgspec==0.23.0
+ + multidict==7.2.1
+ + ninja==1.13.2
+ + numba==0.61.2
+ + nvidia-ml-py==13.580.82
+ + openai==3.63.0
+ + openai-harmony==0.0.8
+ + opencv-python-headless==5.1.0.95
+ + opentelemetry-api==1.45.3
+ + opentelemetry-exporter-http-transport==0.66b3
+ + opentelemetry-exporter-otlp-common==0.66b3
+ + opentelemetry-exporter-otlp-proto-common==1.45.3
+ + opentelemetry-exporter-otlp-proto-http==1.45.3
+ + opentelemetry-proto==1.45.3
+ + opentelemetry-sdk==1.45.3
+ + opentelemetry-semantic-conventions==0.66b3
+ + outlines-core==0.2.11
+ + partial-json-parser==0.2.1.1.post7
+ + prometheus-client==0.26.0
+ + prometheus-fastapi-instrumentator==8.1.0
+ + propcache==0.5.4
+ + protobuf==7.36.2
+ + psutil==7.2.2
+ + py-cpuinfo==9.0.0
+ + pybase64==1.5.2
+ + pycountry==26.2.16
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-extra-types==2.11.1
+ + pydantic-settings==2.16.4
+ + pygments==2.21.0
+ + python-dotenv==1.2.4
+ + python-json-logger==4.2.0
+ + python-multipart==0.0.34
+ + pyzmq==27.3.0
+ + ray==2.60.1
+ + referencing==0.37.0
+ + rich==15.0.0
+ + rich-toolkit==0.20.6
+ + rignore==0.8.1
+ + rpds-py==2026.9.1
+ + scipy==1.18.1
+ + sentencepiece==0.2.3
+ + sentry-sdk==3.0.2
+ + setproctitle==1.3.8
+ + shellingham==1.5.4
+ + six==1.17.0
+ + sniffio==1.3.1
+ + soundfile==0.14.0
+ + soxr==1.2.0
+ + starlette==1.10.0
+ + tiktoken==0.14.0
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-inspection==0.4.5
+ + uvicorn==0.55.0
+ + uvloop==0.23.0
+ + vllm==0.11.0 (from file:///home/hp/phase3-local-vllm-0110-cu128/cache/verified-wheels/vllm-0.11.0-cp38-abi3-manylinux1_x86_64.whl)
+ + watchfiles==1.3.0
+ + websockets==17.4
+ + xformers==0.0.32.post1 (from file:///home/hp/phase3-local-vllm-0110-cu128/cache/verified-wheels/xformers-0.0.32.post1-cp39-abi3-manylinux_2_28_x86_64.whl)
+ + xgrammar==0.1.25
+ + yarl==1.25.1
+Using Python 3.12.16 environment at: /home/hp/phase3-local-vllm-0110-cu128/venv
+Checked 158 packages in 3ms
+All installed packages are compatible
+Using Python 3.12.16 environment at: /home/hp/phase3-local-vllm-0110-cu128/venv
+2026-12-04T08:28:14+00:00

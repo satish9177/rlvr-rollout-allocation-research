@@ -1,0 +1,19 @@
+2026-12-04T07:56:05+00:00
+Using Python 3.12.16 environment at: /home/hp/phase3-local-vllm-0110-cu128/venv
+Resolved 158 packages in 2.31s
+Downloading torchaudio (3.8MiB)
+Downloading torchvision (8.2MiB)
+Downloading torch (847.9MiB)
+Downloading nvidia-cudnn-cu12 (674.0MiB)
+Downloading nvidia-cublas-cu12 (566.8MiB)
+Downloading vllm (417.9MiB)
+ Downloaded torchaudio
+ Downloaded torchvision
+Downloading nvidia-nccl-cu12 (307.4MiB)
+Downloading nvidia-cusparse-cu12 (274.9MiB)
+ Downloaded torch
+Downloading nvidia-cusparselt-cu12 (273.9MiB)
+ Downloaded nvidia-cusparselt-cu12
+Downloading nvidia-cusolver-cu12 (255.1MiB)
+ Downloaded nvidia-cusolver-cu12
+Downloading nvidia-cufft-cu12 (184.2MiB)

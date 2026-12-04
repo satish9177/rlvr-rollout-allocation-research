@@ -1,0 +1,1 @@
+mode=hf wall_limit_s=180 launcher_seconds=20 exit=0
