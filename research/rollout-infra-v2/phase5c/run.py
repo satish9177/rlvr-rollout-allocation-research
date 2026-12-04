@@ -545,12 +545,15 @@ def evaluate(args):
     initial = []
     for seed in SEEDS:
         home = args.runs / f'train-{seed}'
-        state = read_json(home / 'state.json')
+        state = read_json(home / 'result.json')['state']
         v0 = adapter8.inspect(home / 'policies/v000', stage.base)
         adapter8.reload(torch, home / 'policies/v000', v0, parameters)
         logits = first_logits(stage.model, probe)
         initial.append(dict(seed=seed, policy=v0.receipt(), identical_to_control=bool(torch.equal(logits, reference))))
-        for version in sorted({0, 8, 16, 24, state['version']}):
+        if state['version'] == 0:
+            # A seed without any qualified update keeps its zero-adapter start as the endpoint.
+            targets.append((f'{seed}-v000', home / 'policies/v000', v0, seed))
+        for version in sorted({8, 16, 24, state['version']}):
             if version > state['version'] or version == 0:
                 continue
             path = home / f'policies/v{version:03}'
