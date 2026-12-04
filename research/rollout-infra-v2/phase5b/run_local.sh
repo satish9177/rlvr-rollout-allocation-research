@@ -41,11 +41,15 @@ stage_start=$(date +%s.%N)
 printf 'staging_start_unix=%s\n' "$stage_start" > "$out/staging.txt"
 for path in "${inputs[@]}"; do
     expected=$(git -C "$repo" rev-parse "$revision:$path")
-    actual=$(git -C "$repo" hash-object --path="$path" "$path")
-    [[ $actual == "$expected" ]]
+    actual=$(git -C "$repo" -c core.autocrlf=true hash-object --path="$path" "$path")
+    if [[ $actual != "$expected" ]]; then
+        printf 'Git identity mismatch for %s: expected %s, found %s\n' "$path" "$expected" "$actual" \
+            | tee -a "$out/staging.txt" >&2
+        exit 1
+    fi
     mkdir -p "$src/$(dirname "$path")"
     cp "$repo/$path" "$src/$path"
-    [[ $(git -C "$repo" hash-object --path="$path" "$src/$path") == "$expected" ]]
+    [[ $(git -C "$repo" -c core.autocrlf=true hash-object --path="$path" "$src/$path") == "$expected" ]]
 done
 (cd "$src" && sha256sum "${inputs[@]}") > "$out/source.sha256"
 printf 'staging_end_unix=%s\n' "$(date +%s.%N)" >> "$out/staging.txt"
