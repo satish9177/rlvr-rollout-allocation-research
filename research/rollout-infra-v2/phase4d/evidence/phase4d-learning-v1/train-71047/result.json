@@ -1,0 +1,17 @@
+{
+  "status": "insufficient_development_signal",
+  "failure": null,
+  "generated": 0,
+  "groups": 0,
+  "informative_groups": 0,
+  "optimizer_steps": 0,
+  "qualified_updates": 0,
+  "seconds": 0.00017922099999623242,
+  "memory": {
+    "free": 5003804672,
+    "total": 8546484224,
+    "peak_allocated": 2384724480,
+    "peak_reserved": 2386558976,
+    "peak_rss_kib": 5333416
+  }
+}

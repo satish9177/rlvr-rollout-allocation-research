@@ -1,0 +1,10 @@
+{
+  "manifest_sha256": "0c4a74cbdfe20b8bbca23ec61b597c2ace7a86f20261f88b16e08df050947abe",
+  "verifier": "phase4d-exact-arithmetic-answer-v1",
+  "stage": "train",
+  "seed": 71047,
+  "wall_and_token_budget": [
+    240,
+    2560
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "protocol": "phase4b-local-trainer-rollout-v1",
+  "policy": {
+    "version": 1,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "a4a65b2644f5e69b098da163ba4b97dd60a803704699276a7b3f65662469d985"
+  },
+  "sha256": {
+    "adapter_config.json": "11d6d6be7765887fc20edf127809034cad9be974cff4ec78bbfc30f70c796f29",
+    "adapter_model.safetensors": "c638768f1f2cce86c4359fd3a9228032dff01099842c57ff62409c13d794648a"
+  }
+}

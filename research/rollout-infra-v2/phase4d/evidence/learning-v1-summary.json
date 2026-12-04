@@ -1,0 +1,108 @@
+{
+  "training": {
+    "71011": {
+      "status": "insufficient_development_signal",
+      "failure": null,
+      "generated": 0,
+      "groups": 0,
+      "informative_groups": 0,
+      "optimizer_steps": 0,
+      "qualified_updates": 0,
+      "seconds": 0.0007447999999783406,
+      "memory": {
+        "free": 5003804672,
+        "total": 8546484224,
+        "peak_allocated": 2384724480,
+        "peak_reserved": 2386558976,
+        "peak_rss_kib": 5333432
+      },
+      "parameter_change_readback": []
+    },
+    "71023": {
+      "status": "insufficient_development_signal",
+      "failure": null,
+      "generated": 0,
+      "groups": 0,
+      "informative_groups": 0,
+      "optimizer_steps": 0,
+      "qualified_updates": 0,
+      "seconds": 0.0002834149999841884,
+      "memory": {
+        "free": 5003804672,
+        "total": 8546484224,
+        "peak_allocated": 2384724480,
+        "peak_reserved": 2386558976,
+        "peak_rss_kib": 5333300
+      },
+      "parameter_change_readback": []
+    },
+    "71047": {
+      "status": "insufficient_development_signal",
+      "failure": null,
+      "generated": 0,
+      "groups": 0,
+      "informative_groups": 0,
+      "optimizer_steps": 0,
+      "qualified_updates": 0,
+      "seconds": 0.00017922099999623242,
+      "memory": {
+        "free": 5003804672,
+        "total": 8546484224,
+        "peak_allocated": 2384724480,
+        "peak_reserved": 2386558976,
+        "peak_rss_kib": 5333416
+      },
+      "parameter_change_readback": []
+    }
+  },
+  "evaluation": {
+    "control": {
+      "complete": true,
+      "greedy": {
+        "n": 24,
+        "correct": 0,
+        "parsed": 0,
+        "compliant": 0,
+        "truncated": 20
+      },
+      "sampled": {
+        "n": 48,
+        "correct": 3,
+        "parsed": 3,
+        "compliant": 0,
+        "truncated": 38
+      }
+    }
+  },
+  "costs": {
+    "control": {
+      "policy": {
+        "version": 0,
+        "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+        "adapter": "2e245052ec828c8cad1e0acff03066b112ac3c0283cff6e69e5424a21e1f9900"
+      },
+      "training_seed": null,
+      "version": 0,
+      "records": 72,
+      "generated": 2164,
+      "seconds": 97.67531561200002,
+      "memory": {
+        "free": 4940890112,
+        "total": 8546484224,
+        "peak_allocated": 2419981312,
+        "peak_reserved": 2436890624,
+        "peak_rss_kib": 5333412
+      }
+    }
+  },
+  "endpoint": {
+    "71011": "control",
+    "71023": "control",
+    "71047": "control"
+  },
+  "parse_transitions": {},
+  "uncertainty": {},
+  "positive_learning": false,
+  "board_peak_used_mib": 2458,
+  "pipeline_seconds": 277.07134103775024
+}

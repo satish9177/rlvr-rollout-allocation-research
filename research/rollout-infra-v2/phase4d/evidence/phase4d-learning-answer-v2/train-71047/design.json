@@ -1,0 +1,11 @@
+{
+  "manifest_sha256": "8fdaa31563cb67264ff657aa483f35580b782c2af7dd0f73fa27679f79eb900b",
+  "verifier": "phase4d-exact-arithmetic-answer-v1",
+  "profile": "answer-only",
+  "stage": "train",
+  "seed": 71047,
+  "wall_and_token_budget": [
+    240,
+    2560
+  ]
+}

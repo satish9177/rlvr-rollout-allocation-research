@@ -1,0 +1,17 @@
+{
+  "status": "calibrated",
+  "failure": null,
+  "generated": 3030,
+  "groups": 0,
+  "informative_groups": 0,
+  "optimizer_steps": 0,
+  "qualified_updates": 0,
+  "seconds": 124.76177375399999,
+  "memory": {
+    "free": 4915724288,
+    "total": 8546484224,
+    "peak_allocated": 2422107648,
+    "peak_reserved": 2462056448,
+    "peak_rss_kib": 5329152
+  }
+}

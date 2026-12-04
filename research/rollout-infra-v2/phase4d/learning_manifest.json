@@ -1,0 +1,1362 @@
+{
+  "protocol": "phase4d-reference-learning-v1",
+  "prompt_suffix": " Give the final exact answer on a line beginning with \"Answer:\". You may show a short calculation before that line.",
+  "banks": {
+    "dev": [
+      {
+        "id": "dev-mental-easy-1",
+        "family": "mental",
+        "difficulty": "easy",
+        "question": "Compute 52 + 45.",
+        "answer": "97"
+      },
+      {
+        "id": "dev-precedence-easy-1",
+        "family": "precedence",
+        "difficulty": "easy",
+        "question": "Compute 9 + 4 × 6 using standard order of operations.",
+        "answer": "33"
+      },
+      {
+        "id": "dev-story-easy-1",
+        "family": "story",
+        "difficulty": "easy",
+        "question": "Rina collected 52 shells in the morning and 19 more in the afternoon. How many shells did she collect altogether?",
+        "answer": "71"
+      },
+      {
+        "id": "dev-fraction-easy-1",
+        "family": "fraction",
+        "difficulty": "easy",
+        "question": "Compute (3/8) + (3/8) exactly.",
+        "answer": "3/4"
+      },
+      {
+        "id": "dev-mental-hard-1",
+        "family": "mental",
+        "difficulty": "hard",
+        "question": "Compute 247 − 96.",
+        "answer": "151"
+      },
+      {
+        "id": "dev-precedence-hard-1",
+        "family": "precedence",
+        "difficulty": "hard",
+        "question": "Compute (52 − 19) × 6 + 45 using standard order of operations.",
+        "answer": "243"
+      },
+      {
+        "id": "dev-story-hard-1",
+        "family": "story",
+        "difficulty": "hard",
+        "question": "A librarian puts 6 bookmarks in each of 5 envelopes. She then gives away 19 bookmarks from those envelopes. How many bookmarks does she have left?",
+        "answer": "11"
+      },
+      {
+        "id": "dev-fraction-hard-1",
+        "family": "fraction",
+        "difficulty": "hard",
+        "question": "Compute (5/8) − (2/7) exactly.",
+        "answer": "19/56"
+      },
+      {
+        "id": "dev-mental-easy-2",
+        "family": "mental",
+        "difficulty": "easy",
+        "question": "Compute 63 + 64.",
+        "answer": "127"
+      },
+      {
+        "id": "dev-precedence-easy-2",
+        "family": "precedence",
+        "difficulty": "easy",
+        "question": "Compute 5 + 12 × 5 using standard order of operations.",
+        "answer": "65"
+      },
+      {
+        "id": "dev-story-easy-2",
+        "family": "story",
+        "difficulty": "easy",
+        "question": "Rina collected 63 shells in the morning and 10 more in the afternoon. How many shells did she collect altogether?",
+        "answer": "73"
+      },
+      {
+        "id": "dev-fraction-easy-2",
+        "family": "fraction",
+        "difficulty": "easy",
+        "question": "Compute (5/8) + (4/8) exactly.",
+        "answer": "9/8"
+      },
+      {
+        "id": "dev-mental-hard-2",
+        "family": "mental",
+        "difficulty": "hard",
+        "question": "Compute 284 − 109.",
+        "answer": "175"
+      },
+      {
+        "id": "dev-precedence-hard-2",
+        "family": "precedence",
+        "difficulty": "hard",
+        "question": "Compute (63 − 10) × 5 + 64 using standard order of operations.",
+        "answer": "329"
+      },
+      {
+        "id": "dev-story-hard-2",
+        "family": "story",
+        "difficulty": "hard",
+        "question": "A librarian puts 5 bookmarks in each of 6 envelopes. She then gives away 10 bookmarks from those envelopes. How many bookmarks does she have left?",
+        "answer": "20"
+      },
+      {
+        "id": "dev-fraction-hard-2",
+        "family": "fraction",
+        "difficulty": "hard",
+        "question": "Compute (7/11) − (3/9) exactly.",
+        "answer": "10/33"
+      }
+    ],
+    "train": [
+      {
+        "id": "train-mental-easy-3",
+        "family": "mental",
+        "difficulty": "easy",
+        "question": "Compute 74 + 30.",
+        "answer": "104"
+      },
+      {
+        "id": "train-precedence-easy-3",
+        "family": "precedence",
+        "difficulty": "easy",
+        "question": "Compute 16 + 11 × 4 using standard order of operations.",
+        "answer": "60"
+      },
+      {
+        "id": "train-story-easy-3",
+        "family": "story",
+        "difficulty": "easy",
+        "question": "Rina collected 74 shells in the morning and 23 more in the afternoon. How many shells did she collect altogether?",
+        "answer": "97"
+      },
+      {
+        "id": "train-fraction-easy-3",
+        "family": "fraction",
+        "difficulty": "easy",
+        "question": "Compute (7/8) + (5/8) exactly.",
+        "answer": "3/2"
+      },
+      {
+        "id": "train-mental-hard-3",
+        "family": "mental",
+        "difficulty": "hard",
+        "question": "Compute 321 − 122.",
+        "answer": "199"
+      },
+      {
+        "id": "train-precedence-hard-3",
+        "family": "precedence",
+        "difficulty": "hard",
+        "question": "Compute (74 − 23) × 4 + 30 using standard order of operations.",
+        "answer": "234"
+      },
+      {
+        "id": "train-story-hard-3",
+        "family": "story",
+        "difficulty": "hard",
+        "question": "A librarian puts 4 bookmarks in each of 7 envelopes. She then gives away 23 bookmarks from those envelopes. How many bookmarks does she have left?",
+        "answer": "5"
+      },
+      {
+        "id": "train-fraction-hard-3",
+        "family": "fraction",
+        "difficulty": "hard",
+        "question": "Compute (9/14) − (4/11) exactly.",
+        "answer": "43/154"
+      },
+      {
+        "id": "train-mental-easy-4",
+        "family": "mental",
+        "difficulty": "easy",
+        "question": "Compute 85 + 49.",
+        "answer": "134"
+      },
+      {
+        "id": "train-precedence-easy-4",
+        "family": "precedence",
+        "difficulty": "easy",
+        "question": "Compute 12 + 8 × 3 using standard order of operations.",
+        "answer": "36"
+      },
+      {
+        "id": "train-story-easy-4",
+        "family": "story",
+        "difficulty": "easy",
+        "question": "Rina collected 85 shells in the morning and 14 more in the afternoon. How many shells did she collect altogether?",
+        "answer": "99"
+      },
+      {
+        "id": "train-fraction-easy-4",
+        "family": "fraction",
+        "difficulty": "easy",
+        "question": "Compute (9/8) + (6/8) exactly.",
+        "answer": "15/8"
+      },
+      {
+        "id": "train-mental-hard-4",
+        "family": "mental",
+        "difficulty": "hard",
+        "question": "Compute 358 − 135.",
+        "answer": "223"
+      },
+      {
+        "id": "train-precedence-hard-4",
+        "family": "precedence",
+        "difficulty": "hard",
+        "question": "Compute (85 − 14) × 3 + 49 using standard order of operations.",
+        "answer": "262"
+      },
+      {
+        "id": "train-story-hard-4",
+        "family": "story",
+        "difficulty": "hard",
+        "question": "A librarian puts 3 bookmarks in each of 8 envelopes. She then gives away 14 bookmarks from those envelopes. How many bookmarks does she have left?",
+        "answer": "10"
+      },
+      {
+        "id": "train-fraction-hard-4",
+        "family": "fraction",
+        "difficulty": "hard",
+        "question": "Compute (11/17) − (5/13) exactly.",
+        "answer": "58/221"
+      },
+      {
+        "id": "train-mental-easy-5",
+        "family": "mental",
+        "difficulty": "easy",
+        "question": "Compute 31 + 15.",
+        "answer": "46"
+      },
+      {
+        "id": "train-precedence-easy-5",
+        "family": "precedence",
+        "difficulty": "easy",
+        "question": "Compute 3 + 7 × 2 using standard order of operations.",
+        "answer": "17"
+      },
+      {
+        "id": "train-story-easy-5",
+        "family": "story",
+        "difficulty": "easy",
+        "question": "Rina collected 31 shells in the morning and 5 more in the afternoon. How many shells did she collect altogether?",
+        "answer": "36"
+      },
+      {
+        "id": "train-fraction-easy-5",
+        "family": "fraction",
+        "difficulty": "easy",
+        "question": "Compute (11/8) + (7/8) exactly.",
+        "answer": "9/4"
+      },
+      {
+        "id": "train-mental-hard-5",
+        "family": "mental",
+        "difficulty": "hard",
+        "question": "Compute 395 − 148.",
+        "answer": "247"
+      },
+      {
+        "id": "train-precedence-hard-5",
+        "family": "precedence",
+        "difficulty": "hard",
+        "question": "Compute (31 − 5) × 2 + 15 using standard order of operations.",
+        "answer": "67"
+      },
+      {
+        "id": "train-story-hard-5",
+        "family": "story",
+        "difficulty": "hard",
+        "question": "A librarian puts 2 bookmarks in each of 9 envelopes. She then gives away 5 bookmarks from those envelopes. How many bookmarks does she have left?",
+        "answer": "13"
+      },
+      {
+        "id": "train-fraction-hard-5",
+        "family": "fraction",
+        "difficulty": "hard",
+        "question": "Compute (13/20) − (6/15) exactly.",
+        "answer": "1/4"
+      },
+      {
+        "id": "train-mental-easy-6",
+        "family": "mental",
+        "difficulty": "easy",
+        "question": "Compute 42 + 34.",
+        "answer": "76"
+      },
+      {
+        "id": "train-precedence-easy-6",
+        "family": "precedence",
+        "difficulty": "easy",
+        "question": "Compute 14 + 4 × 9 using standard order of operations.",
+        "answer": "50"
+      },
+      {
+        "id": "train-story-easy-6",
+        "family": "story",
+        "difficulty": "easy",
+        "question": "Rina collected 42 shells in the morning and 18 more in the afternoon. How many shells did she collect altogether?",
+        "answer": "60"
+      },
+      {
+        "id": "train-fraction-easy-6",
+        "family": "fraction",
+        "difficulty": "easy",
+        "question": "Compute (13/8) + (8/8) exactly.",
+        "answer": "21/8"
+      },
+      {
+        "id": "train-mental-hard-6",
+        "family": "mental",
+        "difficulty": "hard",
+        "question": "Compute 432 − 161.",
+        "answer": "271"
+      },
+      {
+        "id": "train-precedence-hard-6",
+        "family": "precedence",
+        "difficulty": "hard",
+        "question": "Compute (42 − 18) × 9 + 34 using standard order of operations.",
+        "answer": "250"
+      },
+      {
+        "id": "train-story-hard-6",
+        "family": "story",
+        "difficulty": "hard",
+        "question": "A librarian puts 9 bookmarks in each of 10 envelopes. She then gives away 18 bookmarks from those envelopes. How many bookmarks does she have left?",
+        "answer": "72"
+      },
+      {
+        "id": "train-fraction-hard-6",
+        "family": "fraction",
+        "difficulty": "hard",
+        "question": "Compute (15/23) − (7/17) exactly.",
+        "answer": "94/391"
+      }
+    ],
+    "eval": [
+      {
+        "id": "eval-mental-easy-7",
+        "family": "mental",
+        "difficulty": "easy",
+        "question": "Compute 53 + 53.",
+        "answer": "106"
+      },
+      {
+        "id": "eval-precedence-easy-7",
+        "family": "precedence",
+        "difficulty": "easy",
+        "question": "Compute 10 + 12 × 8 using standard order of operations.",
+        "answer": "106"
+      },
+      {
+        "id": "eval-story-easy-7",
+        "family": "story",
+        "difficulty": "easy",
+        "question": "Rina collected 53 shells in the morning and 9 more in the afternoon. How many shells did she collect altogether?",
+        "answer": "62"
+      },
+      {
+        "id": "eval-fraction-easy-7",
+        "family": "fraction",
+        "difficulty": "easy",
+        "question": "Compute (15/8) + (9/8) exactly.",
+        "answer": "3"
+      },
+      {
+        "id": "eval-mental-hard-7",
+        "family": "mental",
+        "difficulty": "hard",
+        "question": "Compute 469 − 174.",
+        "answer": "295"
+      },
+      {
+        "id": "eval-precedence-hard-7",
+        "family": "precedence",
+        "difficulty": "hard",
+        "question": "Compute (53 − 9) × 8 + 53 using standard order of operations.",
+        "answer": "405"
+      },
+      {
+        "id": "eval-story-hard-7",
+        "family": "story",
+        "difficulty": "hard",
+        "question": "A librarian puts 8 bookmarks in each of 11 envelopes. She then gives away 9 bookmarks from those envelopes. How many bookmarks does she have left?",
+        "answer": "79"
+      },
+      {
+        "id": "eval-fraction-hard-7",
+        "family": "fraction",
+        "difficulty": "hard",
+        "question": "Compute (17/26) − (8/19) exactly.",
+        "answer": "115/494"
+      },
+      {
+        "id": "eval-mental-easy-8",
+        "family": "mental",
+        "difficulty": "easy",
+        "question": "Compute 64 + 19.",
+        "answer": "83"
+      },
+      {
+        "id": "eval-precedence-easy-8",
+        "family": "precedence",
+        "difficulty": "easy",
+        "question": "Compute 6 + 11 × 7 using standard order of operations.",
+        "answer": "83"
+      },
+      {
+        "id": "eval-story-easy-8",
+        "family": "story",
+        "difficulty": "easy",
+        "question": "Rina collected 64 shells in the morning and 22 more in the afternoon. How many shells did she collect altogether?",
+        "answer": "86"
+      },
+      {
+        "id": "eval-fraction-easy-8",
+        "family": "fraction",
+        "difficulty": "easy",
+        "question": "Compute (17/8) + (10/8) exactly.",
+        "answer": "27/8"
+      },
+      {
+        "id": "eval-mental-hard-8",
+        "family": "mental",
+        "difficulty": "hard",
+        "question": "Compute 506 − 187.",
+        "answer": "319"
+      },
+      {
+        "id": "eval-precedence-hard-8",
+        "family": "precedence",
+        "difficulty": "hard",
+        "question": "Compute (64 − 22) × 7 + 19 using standard order of operations.",
+        "answer": "313"
+      },
+      {
+        "id": "eval-story-hard-8",
+        "family": "story",
+        "difficulty": "hard",
+        "question": "A librarian puts 7 bookmarks in each of 12 envelopes. She then gives away 22 bookmarks from those envelopes. How many bookmarks does she have left?",
+        "answer": "62"
+      },
+      {
+        "id": "eval-fraction-hard-8",
+        "family": "fraction",
+        "difficulty": "hard",
+        "question": "Compute (19/29) − (9/21) exactly.",
+        "answer": "46/203"
+      },
+      {
+        "id": "eval-mental-easy-9",
+        "family": "mental",
+        "difficulty": "easy",
+        "question": "Compute 75 + 38.",
+        "answer": "113"
+      },
+      {
+        "id": "eval-precedence-easy-9",
+        "family": "precedence",
+        "difficulty": "easy",
+        "question": "Compute 2 + 8 × 6 using standard order of operations.",
+        "answer": "50"
+      },
+      {
+        "id": "eval-story-easy-9",
+        "family": "story",
+        "difficulty": "easy",
+        "question": "Rina collected 75 shells in the morning and 13 more in the afternoon. How many shells did she collect altogether?",
+        "answer": "88"
+      },
+      {
+        "id": "eval-fraction-easy-9",
+        "family": "fraction",
+        "difficulty": "easy",
+        "question": "Compute (19/8) + (11/8) exactly.",
+        "answer": "15/4"
+      },
+      {
+        "id": "eval-mental-hard-9",
+        "family": "mental",
+        "difficulty": "hard",
+        "question": "Compute 543 − 200.",
+        "answer": "343"
+      },
+      {
+        "id": "eval-precedence-hard-9",
+        "family": "precedence",
+        "difficulty": "hard",
+        "question": "Compute (75 − 13) × 6 + 38 using standard order of operations.",
+        "answer": "410"
+      },
+      {
+        "id": "eval-story-hard-9",
+        "family": "story",
+        "difficulty": "hard",
+        "question": "A librarian puts 6 bookmarks in each of 13 envelopes. She then gives away 13 bookmarks from those envelopes. How many bookmarks does she have left?",
+        "answer": "65"
+      },
+      {
+        "id": "eval-fraction-hard-9",
+        "family": "fraction",
+        "difficulty": "hard",
+        "question": "Compute (21/32) − (10/23) exactly.",
+        "answer": "163/736"
+      }
+    ]
+  },
+  "development": [
+    {
+      "id": "dev-mental-easy-1",
+      "seeds": [
+        70000,
+        70001,
+        70002,
+        70003
+      ]
+    },
+    {
+      "id": "dev-precedence-easy-1",
+      "seeds": [
+        70004,
+        70005,
+        70006,
+        70007
+      ]
+    },
+    {
+      "id": "dev-story-easy-1",
+      "seeds": [
+        70008,
+        70009,
+        70010,
+        70011
+      ]
+    },
+    {
+      "id": "dev-fraction-easy-1",
+      "seeds": [
+        70012,
+        70013,
+        70014,
+        70015
+      ]
+    },
+    {
+      "id": "dev-mental-hard-1",
+      "seeds": [
+        70016,
+        70017,
+        70018,
+        70019
+      ]
+    },
+    {
+      "id": "dev-precedence-hard-1",
+      "seeds": [
+        70020,
+        70021,
+        70022,
+        70023
+      ]
+    },
+    {
+      "id": "dev-story-hard-1",
+      "seeds": [
+        70024,
+        70025,
+        70026,
+        70027
+      ]
+    },
+    {
+      "id": "dev-fraction-hard-1",
+      "seeds": [
+        70028,
+        70029,
+        70030,
+        70031
+      ]
+    },
+    {
+      "id": "dev-mental-easy-2",
+      "seeds": [
+        70032,
+        70033,
+        70034,
+        70035
+      ]
+    },
+    {
+      "id": "dev-precedence-easy-2",
+      "seeds": [
+        70036,
+        70037,
+        70038,
+        70039
+      ]
+    },
+    {
+      "id": "dev-story-easy-2",
+      "seeds": [
+        70040,
+        70041,
+        70042,
+        70043
+      ]
+    },
+    {
+      "id": "dev-fraction-easy-2",
+      "seeds": [
+        70044,
+        70045,
+        70046,
+        70047
+      ]
+    },
+    {
+      "id": "dev-mental-hard-2",
+      "seeds": [
+        70048,
+        70049,
+        70050,
+        70051
+      ]
+    },
+    {
+      "id": "dev-precedence-hard-2",
+      "seeds": [
+        70052,
+        70053,
+        70054,
+        70055
+      ]
+    },
+    {
+      "id": "dev-story-hard-2",
+      "seeds": [
+        70056,
+        70057,
+        70058,
+        70059
+      ]
+    },
+    {
+      "id": "dev-fraction-hard-2",
+      "seeds": [
+        70060,
+        70061,
+        70062,
+        70063
+      ]
+    }
+  ],
+  "training": [
+    {
+      "seed": 71011,
+      "groups": [
+        {
+          "id": "train-precedence-easy-3",
+          "seeds": [
+            710110000,
+            710110001,
+            710110002,
+            710110003
+          ]
+        },
+        {
+          "id": "train-precedence-hard-5",
+          "seeds": [
+            710110004,
+            710110005,
+            710110006,
+            710110007
+          ]
+        },
+        {
+          "id": "train-precedence-easy-4",
+          "seeds": [
+            710110008,
+            710110009,
+            710110010,
+            710110011
+          ]
+        },
+        {
+          "id": "train-story-hard-4",
+          "seeds": [
+            710110012,
+            710110013,
+            710110014,
+            710110015
+          ]
+        },
+        {
+          "id": "train-fraction-easy-3",
+          "seeds": [
+            710110016,
+            710110017,
+            710110018,
+            710110019
+          ]
+        },
+        {
+          "id": "train-fraction-hard-3",
+          "seeds": [
+            710110020,
+            710110021,
+            710110022,
+            710110023
+          ]
+        },
+        {
+          "id": "train-precedence-easy-6",
+          "seeds": [
+            710110024,
+            710110025,
+            710110026,
+            710110027
+          ]
+        },
+        {
+          "id": "train-fraction-easy-6",
+          "seeds": [
+            710110028,
+            710110029,
+            710110030,
+            710110031
+          ]
+        },
+        {
+          "id": "train-story-hard-6",
+          "seeds": [
+            710110032,
+            710110033,
+            710110034,
+            710110035
+          ]
+        },
+        {
+          "id": "train-precedence-hard-4",
+          "seeds": [
+            710110036,
+            710110037,
+            710110038,
+            710110039
+          ]
+        },
+        {
+          "id": "train-fraction-hard-4",
+          "seeds": [
+            710110040,
+            710110041,
+            710110042,
+            710110043
+          ]
+        },
+        {
+          "id": "train-precedence-hard-6",
+          "seeds": [
+            710110044,
+            710110045,
+            710110046,
+            710110047
+          ]
+        },
+        {
+          "id": "train-precedence-hard-3",
+          "seeds": [
+            710110048,
+            710110049,
+            710110050,
+            710110051
+          ]
+        },
+        {
+          "id": "train-fraction-easy-5",
+          "seeds": [
+            710110052,
+            710110053,
+            710110054,
+            710110055
+          ]
+        },
+        {
+          "id": "train-mental-hard-5",
+          "seeds": [
+            710110056,
+            710110057,
+            710110058,
+            710110059
+          ]
+        },
+        {
+          "id": "train-precedence-easy-5",
+          "seeds": [
+            710110060,
+            710110061,
+            710110062,
+            710110063
+          ]
+        },
+        {
+          "id": "train-story-hard-5",
+          "seeds": [
+            710110064,
+            710110065,
+            710110066,
+            710110067
+          ]
+        },
+        {
+          "id": "train-fraction-hard-5",
+          "seeds": [
+            710110068,
+            710110069,
+            710110070,
+            710110071
+          ]
+        }
+      ],
+      "qualification_base": 710110500
+    },
+    {
+      "seed": 71023,
+      "groups": [
+        {
+          "id": "train-story-hard-6",
+          "seeds": [
+            710230000,
+            710230001,
+            710230002,
+            710230003
+          ]
+        },
+        {
+          "id": "train-story-easy-4",
+          "seeds": [
+            710230004,
+            710230005,
+            710230006,
+            710230007
+          ]
+        },
+        {
+          "id": "train-precedence-easy-4",
+          "seeds": [
+            710230008,
+            710230009,
+            710230010,
+            710230011
+          ]
+        },
+        {
+          "id": "train-fraction-hard-3",
+          "seeds": [
+            710230012,
+            710230013,
+            710230014,
+            710230015
+          ]
+        },
+        {
+          "id": "train-precedence-easy-3",
+          "seeds": [
+            710230016,
+            710230017,
+            710230018,
+            710230019
+          ]
+        },
+        {
+          "id": "train-fraction-easy-4",
+          "seeds": [
+            710230020,
+            710230021,
+            710230022,
+            710230023
+          ]
+        },
+        {
+          "id": "train-precedence-easy-6",
+          "seeds": [
+            710230024,
+            710230025,
+            710230026,
+            710230027
+          ]
+        },
+        {
+          "id": "train-mental-easy-5",
+          "seeds": [
+            710230028,
+            710230029,
+            710230030,
+            710230031
+          ]
+        },
+        {
+          "id": "train-fraction-hard-5",
+          "seeds": [
+            710230032,
+            710230033,
+            710230034,
+            710230035
+          ]
+        },
+        {
+          "id": "train-fraction-easy-5",
+          "seeds": [
+            710230036,
+            710230037,
+            710230038,
+            710230039
+          ]
+        },
+        {
+          "id": "train-story-hard-5",
+          "seeds": [
+            710230040,
+            710230041,
+            710230042,
+            710230043
+          ]
+        },
+        {
+          "id": "train-fraction-easy-6",
+          "seeds": [
+            710230044,
+            710230045,
+            710230046,
+            710230047
+          ]
+        },
+        {
+          "id": "train-precedence-easy-5",
+          "seeds": [
+            710230048,
+            710230049,
+            710230050,
+            710230051
+          ]
+        },
+        {
+          "id": "train-fraction-hard-4",
+          "seeds": [
+            710230052,
+            710230053,
+            710230054,
+            710230055
+          ]
+        },
+        {
+          "id": "train-mental-hard-6",
+          "seeds": [
+            710230056,
+            710230057,
+            710230058,
+            710230059
+          ]
+        },
+        {
+          "id": "train-fraction-hard-6",
+          "seeds": [
+            710230060,
+            710230061,
+            710230062,
+            710230063
+          ]
+        },
+        {
+          "id": "train-precedence-hard-4",
+          "seeds": [
+            710230064,
+            710230065,
+            710230066,
+            710230067
+          ]
+        },
+        {
+          "id": "train-story-easy-6",
+          "seeds": [
+            710230068,
+            710230069,
+            710230070,
+            710230071
+          ]
+        }
+      ],
+      "qualification_base": 710230500
+    },
+    {
+      "seed": 71047,
+      "groups": [
+        {
+          "id": "train-mental-hard-4",
+          "seeds": [
+            710470000,
+            710470001,
+            710470002,
+            710470003
+          ]
+        },
+        {
+          "id": "train-precedence-hard-5",
+          "seeds": [
+            710470004,
+            710470005,
+            710470006,
+            710470007
+          ]
+        },
+        {
+          "id": "train-story-easy-5",
+          "seeds": [
+            710470008,
+            710470009,
+            710470010,
+            710470011
+          ]
+        },
+        {
+          "id": "train-fraction-easy-4",
+          "seeds": [
+            710470012,
+            710470013,
+            710470014,
+            710470015
+          ]
+        },
+        {
+          "id": "train-story-hard-4",
+          "seeds": [
+            710470016,
+            710470017,
+            710470018,
+            710470019
+          ]
+        },
+        {
+          "id": "train-story-hard-3",
+          "seeds": [
+            710470020,
+            710470021,
+            710470022,
+            710470023
+          ]
+        },
+        {
+          "id": "train-mental-easy-3",
+          "seeds": [
+            710470024,
+            710470025,
+            710470026,
+            710470027
+          ]
+        },
+        {
+          "id": "train-precedence-hard-4",
+          "seeds": [
+            710470028,
+            710470029,
+            710470030,
+            710470031
+          ]
+        },
+        {
+          "id": "train-precedence-hard-3",
+          "seeds": [
+            710470032,
+            710470033,
+            710470034,
+            710470035
+          ]
+        },
+        {
+          "id": "train-precedence-easy-6",
+          "seeds": [
+            710470036,
+            710470037,
+            710470038,
+            710470039
+          ]
+        },
+        {
+          "id": "train-fraction-hard-3",
+          "seeds": [
+            710470040,
+            710470041,
+            710470042,
+            710470043
+          ]
+        },
+        {
+          "id": "train-fraction-hard-6",
+          "seeds": [
+            710470044,
+            710470045,
+            710470046,
+            710470047
+          ]
+        },
+        {
+          "id": "train-precedence-easy-4",
+          "seeds": [
+            710470048,
+            710470049,
+            710470050,
+            710470051
+          ]
+        },
+        {
+          "id": "train-fraction-easy-5",
+          "seeds": [
+            710470052,
+            710470053,
+            710470054,
+            710470055
+          ]
+        },
+        {
+          "id": "train-fraction-easy-6",
+          "seeds": [
+            710470056,
+            710470057,
+            710470058,
+            710470059
+          ]
+        },
+        {
+          "id": "train-precedence-easy-5",
+          "seeds": [
+            710470060,
+            710470061,
+            710470062,
+            710470063
+          ]
+        },
+        {
+          "id": "train-precedence-hard-6",
+          "seeds": [
+            710470064,
+            710470065,
+            710470066,
+            710470067
+          ]
+        },
+        {
+          "id": "train-story-easy-4",
+          "seeds": [
+            710470068,
+            710470069,
+            710470070,
+            710470071
+          ]
+        }
+      ],
+      "qualification_base": 710470500
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "eval-mental-easy-7",
+      "greedy_seed": 90000,
+      "sampled_seeds": [
+        80000,
+        80001
+      ]
+    },
+    {
+      "id": "eval-precedence-easy-7",
+      "greedy_seed": 90001,
+      "sampled_seeds": [
+        80002,
+        80003
+      ]
+    },
+    {
+      "id": "eval-story-easy-7",
+      "greedy_seed": 90002,
+      "sampled_seeds": [
+        80004,
+        80005
+      ]
+    },
+    {
+      "id": "eval-fraction-easy-7",
+      "greedy_seed": 90003,
+      "sampled_seeds": [
+        80006,
+        80007
+      ]
+    },
+    {
+      "id": "eval-mental-hard-7",
+      "greedy_seed": 90004,
+      "sampled_seeds": [
+        80008,
+        80009
+      ]
+    },
+    {
+      "id": "eval-precedence-hard-7",
+      "greedy_seed": 90005,
+      "sampled_seeds": [
+        80010,
+        80011
+      ]
+    },
+    {
+      "id": "eval-story-hard-7",
+      "greedy_seed": 90006,
+      "sampled_seeds": [
+        80012,
+        80013
+      ]
+    },
+    {
+      "id": "eval-fraction-hard-7",
+      "greedy_seed": 90007,
+      "sampled_seeds": [
+        80014,
+        80015
+      ]
+    },
+    {
+      "id": "eval-mental-easy-8",
+      "greedy_seed": 90008,
+      "sampled_seeds": [
+        80016,
+        80017
+      ]
+    },
+    {
+      "id": "eval-precedence-easy-8",
+      "greedy_seed": 90009,
+      "sampled_seeds": [
+        80018,
+        80019
+      ]
+    },
+    {
+      "id": "eval-story-easy-8",
+      "greedy_seed": 90010,
+      "sampled_seeds": [
+        80020,
+        80021
+      ]
+    },
+    {
+      "id": "eval-fraction-easy-8",
+      "greedy_seed": 90011,
+      "sampled_seeds": [
+        80022,
+        80023
+      ]
+    },
+    {
+      "id": "eval-mental-hard-8",
+      "greedy_seed": 90012,
+      "sampled_seeds": [
+        80024,
+        80025
+      ]
+    },
+    {
+      "id": "eval-precedence-hard-8",
+      "greedy_seed": 90013,
+      "sampled_seeds": [
+        80026,
+        80027
+      ]
+    },
+    {
+      "id": "eval-story-hard-8",
+      "greedy_seed": 90014,
+      "sampled_seeds": [
+        80028,
+        80029
+      ]
+    },
+    {
+      "id": "eval-fraction-hard-8",
+      "greedy_seed": 90015,
+      "sampled_seeds": [
+        80030,
+        80031
+      ]
+    },
+    {
+      "id": "eval-mental-easy-9",
+      "greedy_seed": 90016,
+      "sampled_seeds": [
+        80032,
+        80033
+      ]
+    },
+    {
+      "id": "eval-precedence-easy-9",
+      "greedy_seed": 90017,
+      "sampled_seeds": [
+        80034,
+        80035
+      ]
+    },
+    {
+      "id": "eval-story-easy-9",
+      "greedy_seed": 90018,
+      "sampled_seeds": [
+        80036,
+        80037
+      ]
+    },
+    {
+      "id": "eval-fraction-easy-9",
+      "greedy_seed": 90019,
+      "sampled_seeds": [
+        80038,
+        80039
+      ]
+    },
+    {
+      "id": "eval-mental-hard-9",
+      "greedy_seed": 90020,
+      "sampled_seeds": [
+        80040,
+        80041
+      ]
+    },
+    {
+      "id": "eval-precedence-hard-9",
+      "greedy_seed": 90021,
+      "sampled_seeds": [
+        80042,
+        80043
+      ]
+    },
+    {
+      "id": "eval-story-hard-9",
+      "greedy_seed": 90022,
+      "sampled_seeds": [
+        80044,
+        80045
+      ]
+    },
+    {
+      "id": "eval-fraction-hard-9",
+      "greedy_seed": 90023,
+      "sampled_seeds": [
+        80046,
+        80047
+      ]
+    }
+  ]
+}

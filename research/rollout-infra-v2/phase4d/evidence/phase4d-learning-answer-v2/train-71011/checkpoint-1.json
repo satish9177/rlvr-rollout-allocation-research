@@ -1,0 +1,18 @@
+{
+  "policy": {
+    "version": 1,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "6f809b7c8c6043d41e2eec2cd4ada23d2d597ed358242275ee407f34818e3ccc"
+  },
+  "group": 0,
+  "training_seed": 71011,
+  "update": {
+    "gradient_l2_preclip": 0.28931310772895813,
+    "parameter_delta_l2": 0.02715134603046892,
+    "autograd_forward_s": 0.32830689800005075,
+    "backward_s": 0.3517784390000429,
+    "optimizer_s": 0.08063781299995298,
+    "publication_and_reload_s": 0.01705722000002652,
+    "post_qualification_s": 1.3396076120000089
+  }
+}

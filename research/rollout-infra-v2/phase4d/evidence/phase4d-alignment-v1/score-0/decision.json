@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "policy": {
+    "version": 0,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "2e245052ec828c8cad1e0acff03066b112ac3c0283cff6e69e5424a21e1f9900"
+  },
+  "trajectories": 64,
+  "tokens": 512,
+  "capture": {
+    "max_output_error": 9.5367431640625e-07,
+    "max_unfiltered_raw_error": 9.5367431640625e-07,
+    "passed": true
+  },
+  "summary": {
+    "default-1": {
+      "fails": [],
+      "mean_abs_error": 0.0047714630663904245,
+      "maximum": 0.034650564193725586,
+      "max_response_mean": 0.009124669944867492,
+      "median_seconds": 2.2945553229999973
+    },
+    "candidate-1": {
+      "fails": [],
+      "mean_abs_error": 0.004759706281902254,
+      "maximum": 0.02652263641357422,
+      "max_response_mean": 0.009078770875930786,
+      "median_seconds": 2.037952937
+    },
+    "default-4": {
+      "fails": [],
+      "mean_abs_error": 0.004874474359667147,
+      "maximum": 0.02652263641357422,
+      "max_response_mean": 0.01084402488777414,
+      "median_seconds": 0.7148366099999919
+    },
+    "candidate-4": {
+      "fails": [],
+      "mean_abs_error": 0.004759706281902254,
+      "maximum": 0.02652263641357422,
+      "max_response_mean": 0.009078770875930786,
+      "median_seconds": 0.5997029180000197
+    },
+    "fp32-1": {
+      "fails": [],
+      "mean_abs_error": 0.00386363632605935,
+      "maximum": 0.0350492000579834,
+      "max_response_mean": 0.008870174060575664,
+      "median_seconds": 3.628867912000004
+    },
+    "fp32-4": {
+      "fails": [],
+      "mean_abs_error": 0.0038632009268440015,
+      "maximum": 0.03502917289733887,
+      "max_response_mean": 0.008868594537489116,
+      "median_seconds": 2.294652130000003
+    }
+  },
+  "memory": {
+    "free": 4601151488,
+    "total": 8546484224,
+    "peak_allocated": 2604353024,
+    "peak_reserved": 2776629248,
+    "peak_rss_kib": 6262480
+  }
+}

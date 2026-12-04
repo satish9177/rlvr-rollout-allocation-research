@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "cap": 16,
+      "responses": 64,
+      "parsed": 0,
+      "correct": 0,
+      "compliant": 0,
+      "truncated": 62,
+      "informative": 0,
+      "tokens": 1022,
+      "wall_s": 40.536311891
+    },
+    {
+      "cap": 32,
+      "responses": 64,
+      "parsed": 2,
+      "correct": 2,
+      "compliant": 0,
+      "truncated": 58,
+      "informative": 2,
+      "tokens": 1984,
+      "wall_s": 82.28851654300001
+    }
+  ],
+  "selected": {
+    "cap": 32,
+    "responses": 64,
+    "parsed": 2,
+    "correct": 2,
+    "compliant": 0,
+    "truncated": 58,
+    "informative": 2,
+    "tokens": 1984,
+    "wall_s": 82.28851654300001
+  },
+  "admitted": false
+}

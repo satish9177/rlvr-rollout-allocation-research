@@ -1,0 +1,17 @@
+{
+  "status": "target_reached",
+  "failure": null,
+  "generated": 278,
+  "groups": 4,
+  "informative_groups": 3,
+  "optimizer_steps": 3,
+  "qualified_updates": 3,
+  "seconds": 17.527759141000047,
+  "memory": {
+    "free": 4498391040,
+    "total": 8546484224,
+    "peak_allocated": 2633684480,
+    "peak_reserved": 2868903936,
+    "peak_rss_kib": 5337216
+  }
+}
