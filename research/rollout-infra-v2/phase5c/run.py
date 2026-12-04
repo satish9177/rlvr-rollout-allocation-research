@@ -539,12 +539,14 @@ def train(args):
                      next_group=index + 1, train_tokens=train_ledger.charged)
         visits.append(mixed)
         update = None
-        if mixed and rule == 'until_mixed':
-            update = allocation.step_group(torch, stage.model, optimizer, parameters, rows, policy, stage.eos, cap,
-                                           score=score_response, objective=clipped_objective, validate=validate_row,
-                                           delta_norm=parameter_delta_norm, synchronize=torch.cuda.synchronize)
-        elif mixed:
-            update = step(stage.model, optimizer, parameters, rows, policy, stage.eos, cap)
+        if mixed:
+            if rule == 'until_mixed':
+                update = allocation.step_group(torch, stage.model, optimizer, parameters, rows, policy, stage.eos,
+                                               cap, score=score_response, objective=clipped_objective,
+                                               validate=validate_row, delta_norm=parameter_delta_norm,
+                                               synchronize=torch.cuda.synchronize)
+            else:
+                update = step(stage.model, optimizer, parameters, rows, policy, stage.eos, cap)
             tick = perf_counter()
             path, new = adapter8.publish(torch, root, stage.base, policy.version + 1, parameters)
             adapter8.reload(torch, path, new, parameters)
