@@ -1,0 +1,4 @@
+usage: qualify.py [-h] --suite {smoke,expand,cycle1,cycle2,cycle3} --out OUT
+                  --model MODEL [--policy-version {0,1,2}]
+                  {generate,fresh,score,update}
+qualify.py: error: unrecognized arguments: +

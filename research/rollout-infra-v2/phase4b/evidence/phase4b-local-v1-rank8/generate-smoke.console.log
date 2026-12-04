@@ -1,0 +1,204 @@
+{"sequence":1,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.list","state":"begin","utc":"2026-12-04T10:22:53.399964+00:00","elapsed_s":0.01963,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":2,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.list","state":"end","utc":"2026-12-04T10:22:53.402264+00:00","elapsed_s":0.021927,"seconds":0.000272,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":3,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:22:53.403524+00:00","elapsed_s":0.023188,"file":"config.json"}
+{"sequence":4,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:22:53.405769+00:00","elapsed_s":0.025434,"seconds":0.000956,"file":"config.json","bytes":726}
+{"sequence":5,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:22:53.407461+00:00","elapsed_s":0.027122,"file":"generation_config.json"}
+{"sequence":6,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:22:53.409173+00:00","elapsed_s":0.028834,"seconds":0.000475,"file":"generation_config.json","bytes":239}
+{"sequence":7,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:22:53.410817+00:00","elapsed_s":0.030477,"file":"tokenizer.json"}
+{"sequence":8,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:22:53.425278+00:00","elapsed_s":0.044945,"seconds":0.013115,"file":"tokenizer.json","bytes":11422654}
+{"sequence":9,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:22:53.427407+00:00","elapsed_s":0.047071,"file":"tokenizer_config.json"}
+{"sequence":10,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:22:53.428965+00:00","elapsed_s":0.048624,"seconds":0.000393,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":11,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:22:53.430205+00:00","elapsed_s":0.049868,"file":"merges.txt"}
+{"sequence":12,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:22:53.434992+00:00","elapsed_s":0.054653,"seconds":0.003471,"file":"merges.txt","bytes":1671853}
+{"sequence":13,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:22:53.436436+00:00","elapsed_s":0.056097,"file":"vocab.json"}
+{"sequence":14,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:22:53.442575+00:00","elapsed_s":0.062237,"seconds":0.004557,"file":"vocab.json","bytes":2776833}
+{"sequence":15,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:22:53.444113+00:00","elapsed_s":0.063776,"file":"model.safetensors"}
+{"sequence":16,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:22:55.292833+00:00","elapsed_s":1.912508,"seconds":1.846951,"file":"model.safetensors","bytes":1503300328}
+{"sequence":17,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"cuda.initialize","state":"begin","utc":"2026-12-04T10:22:55.311956+00:00","elapsed_s":1.931627}
+{"sequence":18,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"cuda.initialize","state":"end","utc":"2026-12-04T10:22:59.807281+00:00","elapsed_s":6.426956,"seconds":4.493411}
+{"sequence":19,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"tokenizer.load","state":"begin","utc":"2026-12-04T10:22:59.809520+00:00","elapsed_s":6.429188}
+{"sequence":20,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"tokenizer.load","state":"end","utc":"2026-12-04T10:23:03.854705+00:00","elapsed_s":10.474374,"seconds":4.043785}
+{"sequence":21,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"adapter.publish_bootstrap","state":"begin","utc":"2026-12-04T10:23:03.866878+00:00","elapsed_s":10.486555}
+{"sequence":22,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"adapter.publish_bootstrap","state":"end","utc":"2026-12-04T10:23:03.882988+00:00","elapsed_s":10.502671,"seconds":0.014723}
+{"sequence":23,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"worker.total","state":"begin","utc":"2026-12-04T10:23:03.895096+00:00","elapsed_s":10.514773}
+{"sequence":24,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.import","state":"begin","utc":"2026-12-04T10:23:03.898812+00:00","elapsed_s":10.518477}
+INFO 12-04 10:23:04 [__init__.py:216] Automatically detected platform cuda.
+{"sequence":25,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.import","state":"end","utc":"2026-12-04T10:23:07.943602+00:00","elapsed_s":14.563268,"seconds":4.043396}
+{"sequence":26,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.init_instrumentation_imports","state":"begin","utc":"2026-12-04T10:23:07.945847+00:00","elapsed_s":14.56551}
+WARNING 12-04 10:23:11 [interface.py:381] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+{"sequence":27,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.init_instrumentation_imports","state":"end","utc":"2026-12-04T10:23:12.564163+00:00","elapsed_s":19.18383,"seconds":4.617129}
+{"sequence":28,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.initialize","state":"begin","utc":"2026-12-04T10:23:12.566204+00:00","elapsed_s":19.185871}
+INFO 12-04 10:23:12 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b] to model_path [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b]
+INFO 12-04 10:23:12 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b] to model_path [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b]
+INFO 12-04 10:23:12 [utils.py:233] non-default args: {'load_format': 'safetensors', 'dtype': 'float16', 'seed': 0, 'max_model_len': 256, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.42, 'max_num_batched_tokens': 512, 'max_num_seqs': 4, 'logprobs_mode': 'processed_logprobs', 'disable_log_stats': True, 'enforce_eager': True, 'enable_lora': True, 'max_lora_rank': 8, 'max_cpu_loras': 2, 'enable_chunked_prefill': True, 'generation_config': 'vllm', 'model': '/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b'}
+INFO 12-04 10:23:12 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING 12-04 10:23:12 [model.py:1733] Casting torch.bfloat16 to torch.float16.
+INFO 12-04 10:23:12 [model.py:1510] Using max model len 256
+INFO 12-04 10:23:13 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=512.
+WARNING 12-04 10:23:13 [lora.py:92] `lora_extra_vocab_size` is deprecated and will be removed in v0.12.0. Additional vocabulary support for LoRA adapters is being phased out.
+INFO 12-04 10:23:13 [__init__.py:381] Cudagraph is disabled under eager mode
+INFO 12-04 10:23:14 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b', speculative_config=None, tokenizer='/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=256, download_dir=None, load_format=safetensors, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":0,"local_cache_dir":null}
+{"sequence":29,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.device_and_distributed","state":"begin","utc":"2026-12-04T10:23:14.018103+00:00","elapsed_s":20.637769}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-04 10:23:14 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+{"sequence":30,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.device_and_distributed","state":"end","utc":"2026-12-04T10:23:14.636670+00:00","elapsed_s":21.256333,"seconds":0.60707}
+{"sequence":31,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.weights_load","state":"begin","utc":"2026-12-04T10:23:14.638553+00:00","elapsed_s":21.258216}
+INFO 12-04 10:23:14 [gpu_model_runner.py:2602] Starting to load model /home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b...
+INFO 12-04 10:23:14 [gpu_model_runner.py:2634] Loading model from scratch...
+INFO 12-04 10:23:15 [cuda.py:366] Using Flash Attention backend on V1 engine.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.19it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.19it/s]
+
+INFO 12-04 10:23:16 [default_loader.py:267] Loading weights took 0.84 seconds
+INFO 12-04 10:23:16 [punica_selector.py:19] Using PunicaWrapperGPU.
+INFO 12-04 10:23:16 [gpu_model_runner.py:2653] Model loading took 1.1295 GiB and 1.335668 seconds
+{"sequence":32,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.weights_load","state":"end","utc":"2026-12-04T10:23:16.803671+00:00","elapsed_s":23.423333,"seconds":2.163879}
+{"sequence":33,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.memory_profile","state":"begin","utc":"2026-12-04T10:23:16.813661+00:00","elapsed_s":23.433336}
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmp42sgu6xv/cuda_utils.c:5:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmp42sgu6xv/cuda_utils.c:1:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmp_gswx635/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmp_gswx635/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmp6brzjagd/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmp6brzjagd/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmp2oeb2yof/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmp2oeb2yof/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmp4e7n17k0/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmp4e7n17k0/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+INFO 12-04 10:23:24 [gpu_worker.py:298] Available KV cache memory: 2.15 GiB
+{"sequence":34,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.memory_profile","state":"end","utc":"2026-12-04T10:23:24.968024+00:00","elapsed_s":31.587691,"seconds":8.152165}
+INFO 12-04 10:23:24 [kv_cache_utils.py:1087] GPU KV cache size: 20,128 tokens
+INFO 12-04 10:23:24 [kv_cache_utils.py:1091] Maximum concurrency for 256 tokens per request: 78.62x
+{"sequence":35,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.kv_cache_allocate","state":"begin","utc":"2026-12-04T10:23:24.979851+00:00","elapsed_s":31.599519}
+{"sequence":36,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.kv_cache_allocate","state":"end","utc":"2026-12-04T10:23:25.013510+00:00","elapsed_s":31.633177,"seconds":0.032332}
+{"sequence":37,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.compile_and_warmup","state":"begin","utc":"2026-12-04T10:23:25.016032+00:00","elapsed_s":31.635707}
+WARNING 12-04 10:23:25 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+{"sequence":38,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.compile_and_warmup","state":"end","utc":"2026-12-04T10:23:27.684088+00:00","elapsed_s":34.303759,"seconds":2.666527}
+INFO 12-04 10:23:27 [core.py:210] init engine (profile, create kv cache, warmup model) took 10.88 seconds
+INFO 12-04 10:23:28 [llm.py:306] Supported_tasks: ('generate',)
+{"sequence":39,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.initialize","state":"end","utc":"2026-12-04T10:23:28.557182+00:00","elapsed_s":35.176851,"seconds":15.989387}
+{"sequence":40,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.invalidate_cache","state":"begin","utc":"2026-12-04T10:23:28.563024+00:00","elapsed_s":35.1827,"policy":0}
+INFO 12-04 10:23:28 [block_pool.py:378] Successfully reset prefix cache
+{"sequence":41,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.invalidate_cache","state":"end","utc":"2026-12-04T10:23:28.564820+00:00","elapsed_s":35.18448,"seconds":0.000434,"policy":0}
+{"sequence":42,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.synchronize_adapter","state":"begin","utc":"2026-12-04T10:23:28.566349+00:00","elapsed_s":35.186011,"policy":0}
+{"sequence":43,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.synchronize_adapter","state":"end","utc":"2026-12-04T10:23:28.576958+00:00","elapsed_s":35.196632,"seconds":0.009137,"policy":0}
+{"sequence":44,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"rollout.generate","state":"begin","utc":"2026-12-04T10:23:28.578897+00:00","elapsed_s":35.198569,"lane":"batched","width":4}
+WARNING 12-04 10:23:28 [processor.py:215] vLLM has deprecated support for supporting different tokenizers for different LoRAs. By default, vLLM uses base model's tokenizer. If you are using a LoRA with its own tokenizer, consider specifying `--tokenizer [lora_path]` to use the LoRA tokenizer.
+{"sequence":45,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"rollout.generate","state":"end","utc":"2026-12-04T10:23:33.036222+00:00","elapsed_s":39.65589,"seconds":4.455747,"lane":"batched","width":4}
+{"sequence":46,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"rollout.generate","state":"begin","utc":"2026-12-04T10:23:33.044875+00:00","elapsed_s":39.664559,"lane":"serial","width":1}
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmppajwqozo/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmppajwqozo/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmprhhxczp9/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmprhhxczp9/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpouvtzqw6/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpouvtzqw6/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpo3mifjh4/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/phase3-local-vllm-0110-cu128/tmp/tmpo3mifjh4/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+{"sequence":47,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"rollout.generate","state":"end","utc":"2026-12-04T10:23:45.007366+00:00","elapsed_s":51.627034,"seconds":11.961157,"lane":"serial","width":1}
+{"sequence":48,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"rollout.filtered","state":"begin","utc":"2026-12-04T10:23:45.032498+00:00","elapsed_s":51.652178}
+{"sequence":49,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"rollout.filtered","state":"end","utc":"2026-12-04T10:23:45.645767+00:00","elapsed_s":52.265434,"seconds":0.611863}
+{"sequence":50,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"adapter.publish_synthetic","state":"begin","utc":"2026-12-04T10:23:46.274892+00:00","elapsed_s":52.894562}
+{"sequence":51,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"adapter.publish_synthetic","state":"end","utc":"2026-12-04T10:23:46.297252+00:00","elapsed_s":52.916929,"seconds":0.012643}
+{"sequence":52,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.invalidate_cache","state":"begin","utc":"2026-12-04T10:23:46.299454+00:00","elapsed_s":52.919119,"policy":1}
+INFO 12-04 10:23:46 [block_pool.py:378] Successfully reset prefix cache
+{"sequence":53,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.invalidate_cache","state":"end","utc":"2026-12-04T10:23:46.301308+00:00","elapsed_s":52.920972,"seconds":0.000555,"policy":1}
+{"sequence":54,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.synchronize_adapter","state":"begin","utc":"2026-12-04T10:23:46.303000+00:00","elapsed_s":52.922666,"policy":1}
+{"sequence":55,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.synchronize_adapter","state":"end","utc":"2026-12-04T10:23:46.317557+00:00","elapsed_s":52.937228,"seconds":0.012995,"policy":1}
+{"sequence":56,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"worker.total","state":"end","utc":"2026-12-04T10:23:46.860862+00:00","elapsed_s":53.480526,"seconds":42.964592}
+[rank0]:[W1204 10:23:47.412540583 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

@@ -1,0 +1,11 @@
+{
+  "status": 0,
+  "seconds": 21.231836104999985,
+  "memory": {
+    "free_bytes": 3697278976,
+    "total_bytes": 8546484224,
+    "peak_allocated": 3562592768,
+    "peak_reserved": 3667918848,
+    "peak_process_rss_kib": 2560836
+  }
+}

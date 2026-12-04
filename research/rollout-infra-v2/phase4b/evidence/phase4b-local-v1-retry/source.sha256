@@ -1,0 +1,13 @@
+dce9a629b9d0e6ad1f24ad48ed6cb8a5b9b331bc83862df7138a1fbe338e9bdc  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/experiments/verifier.py
+0b0a43d26f30da632ef60f2d8447f75f3414314fb1e1fa4bdc165bf2fd6c31dd  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/grpo_update.py
+d061d911c820a915f52da7401c18722a7ca559c01650b589529ee1b3a0664c19  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase2a/protocol.json
+4667bd1d802a4ace7f79e9bc0936c8bd015b05f6d0bbc72e5c6876264c3554d1  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase3/infra_v1.py
+f0746f630977903dea076c3674d4c9936f373e40ea6342f46c49ae62d402be9f  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase3/startup_timing.py
+4798903efde1f437111318cddcd5306ff18721be50dbe83cf2456afeb747e307  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase4/lab.py
+e9f12822ee5b25c97f177802020fad316210d8559d77963f61086e8515debdb7  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase4b/adapter.py
+c78f60120ea7008f361f35469fd10f12d662050ddd020da8d396361fed055b27  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase4b/contract.py
+76ae762fd34a1ff1cecb88c708ed02e91c50e6195cf0db28073dfc7655e7b513  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase4b/qualify.py
+38e0274733ca0c28d822a9f0b47b495610c1037e40430252e809b38c2097bfef  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase4b/rollout.py
+aaddde8fc789a92c767ec19d0ffc1945e7a7254a6e39b2813d6eece7df9cc8af  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase4b/trainer.py
+51e1a85e1665b1eeb77bc36498e8d59ad4c07bb374793398a8e6f4ff0eb70bc1  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/sampling_contract.py
+d60fae8ab0658978373dbf1aeeade1929a7509cd7729119b68047836d2eef4c1  /home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/sara-grpo-training/grpo_core.py

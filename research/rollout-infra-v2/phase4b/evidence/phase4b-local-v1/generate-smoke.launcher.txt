@@ -1,0 +1,2 @@
+start_unix=1796379620.000240833 free_before_mib=7910 host_available_kib=17566132
+worker_exit_unix=1796379620.240942258 free_after_mib=7910 observed_unix=1796379620.439568870 exit=2

@@ -1,0 +1,67 @@
+{"sequence":1,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.list","state":"begin","utc":"2026-12-04T10:20:53.004246+00:00","elapsed_s":0.023972,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":2,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.list","state":"end","utc":"2026-12-04T10:20:53.007667+00:00","elapsed_s":0.02739,"seconds":0.000419,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":3,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:20:53.009180+00:00","elapsed_s":0.0289,"file":"config.json"}
+{"sequence":4,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:20:53.011395+00:00","elapsed_s":0.031114,"seconds":0.000633,"file":"config.json","bytes":726}
+{"sequence":5,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:20:53.012784+00:00","elapsed_s":0.032504,"file":"generation_config.json"}
+{"sequence":6,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:20:53.014821+00:00","elapsed_s":0.03454,"seconds":0.000525,"file":"generation_config.json","bytes":239}
+{"sequence":7,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:20:53.016404+00:00","elapsed_s":0.036124,"file":"tokenizer.json"}
+{"sequence":8,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:20:53.034330+00:00","elapsed_s":0.054062,"seconds":0.016321,"file":"tokenizer.json","bytes":11422654}
+{"sequence":9,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:20:53.036341+00:00","elapsed_s":0.056067,"file":"tokenizer_config.json"}
+{"sequence":10,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:20:53.038334+00:00","elapsed_s":0.058052,"seconds":0.000557,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":11,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:20:53.040043+00:00","elapsed_s":0.059763,"file":"merges.txt"}
+{"sequence":12,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:20:53.044989+00:00","elapsed_s":0.064712,"seconds":0.003109,"file":"merges.txt","bytes":1671853}
+{"sequence":13,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:20:53.048478+00:00","elapsed_s":0.068203,"file":"vocab.json"}
+{"sequence":14,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:20:53.055014+00:00","elapsed_s":0.074738,"seconds":0.004884,"file":"vocab.json","bytes":2776833}
+{"sequence":15,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T10:20:53.057699+00:00","elapsed_s":0.077429,"file":"model.safetensors"}
+{"sequence":16,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T10:20:55.026322+00:00","elapsed_s":2.046055,"seconds":1.966685,"file":"model.safetensors","bytes":1503300328}
+{"sequence":17,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"cuda.initialize","state":"begin","utc":"2026-12-04T10:20:55.047007+00:00","elapsed_s":2.066736}
+{"sequence":18,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"cuda.initialize","state":"end","utc":"2026-12-04T10:20:59.636811+00:00","elapsed_s":6.656544,"seconds":4.587735}
+{"sequence":19,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"tokenizer.load","state":"begin","utc":"2026-12-04T10:20:59.638814+00:00","elapsed_s":6.658533}
+{"sequence":20,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"tokenizer.load","state":"end","utc":"2026-12-04T10:21:03.681204+00:00","elapsed_s":10.70093,"seconds":4.041046}
+{"sequence":21,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"adapter.publish_bootstrap","state":"begin","utc":"2026-12-04T10:21:03.694020+00:00","elapsed_s":10.713757}
+{"sequence":22,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"adapter.publish_bootstrap","state":"end","utc":"2026-12-04T10:21:03.709228+00:00","elapsed_s":10.728948,"seconds":0.013435}
+{"sequence":23,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"worker.total","state":"begin","utc":"2026-12-04T10:21:03.722496+00:00","elapsed_s":10.742231}
+{"sequence":24,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.import","state":"begin","utc":"2026-12-04T10:21:03.727062+00:00","elapsed_s":10.746782}
+INFO 12-04 10:21:03 [__init__.py:216] Automatically detected platform cuda.
+{"sequence":25,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.import","state":"end","utc":"2026-12-04T10:21:07.624489+00:00","elapsed_s":14.644213,"seconds":3.895993}
+{"sequence":26,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.init_instrumentation_imports","state":"begin","utc":"2026-12-04T10:21:07.626704+00:00","elapsed_s":14.646423}
+WARNING 12-04 10:21:10 [interface.py:381] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+{"sequence":27,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.init_instrumentation_imports","state":"end","utc":"2026-12-04T10:21:12.045751+00:00","elapsed_s":19.065473,"seconds":4.417339}
+{"sequence":28,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.initialize","state":"begin","utc":"2026-12-04T10:21:12.048744+00:00","elapsed_s":19.06847}
+INFO 12-04 10:21:12 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b] to model_path [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b]
+INFO 12-04 10:21:12 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b] to model_path [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b]
+INFO 12-04 10:21:12 [utils.py:233] non-default args: {'load_format': 'safetensors', 'dtype': 'float16', 'seed': 0, 'max_model_len': 256, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.42, 'max_num_batched_tokens': 512, 'max_num_seqs': 4, 'logprobs_mode': 'processed_logprobs', 'disable_log_stats': True, 'enforce_eager': True, 'enable_lora': True, 'max_lora_rank': 4, 'max_cpu_loras': 2, 'enable_chunked_prefill': True, 'generation_config': 'vllm', 'model': '/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b'}
+INFO 12-04 10:21:12 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING 12-04 10:21:12 [model.py:1733] Casting torch.bfloat16 to torch.float16.
+INFO 12-04 10:21:12 [model.py:1510] Using max model len 256
+INFO 12-04 10:21:12 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=512.
+WARNING 12-04 10:21:12 [lora.py:92] `lora_extra_vocab_size` is deprecated and will be removed in v0.12.0. Additional vocabulary support for LoRA adapters is being phased out.
+{"sequence":29,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"vllm.initialize","state":"error","utc":"2026-12-04T10:21:12.650356+00:00","elapsed_s":19.670077,"seconds":0.599891,"error":"ValidationError"}
+{"sequence":30,"pid":479,"scope":"phase4b-local-trainer-rollout-v1","stage":"worker.total","state":"error","utc":"2026-12-04T10:21:12.652546+00:00","elapsed_s":19.672266,"seconds":8.92841,"error":"ValidationError"}
+Traceback (most recent call last):
+  File "/home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase4b/qualify.py", line 251, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase4b/qualify.py", line 239, in main
+    rollout(args, torch, base, adapter, tokens, eos, log)
+  File "/home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase4b/qualify.py", line 62, in rollout
+    engine = Backend(torch, args.model, log)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hp/phase3-local-vllm-0110-cu128/src/phase4b/research/rollout-infra-v2/phase4b/rollout.py", line 78, in __init__
+    self.llm = LLM(model=str(model), dtype='float16', enforce_eager=True, max_model_len=256,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/vllm/entrypoints/llm.py", line 297, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 169, in from_engine_args
+    vllm_config = engine_args.create_engine_config(usage_context)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/vllm/engine/arg_utils.py", line 1387, in create_engine_config
+    lora_config = LoRAConfig(
+                  ^^^^^^^^^^^
+  File "/home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for LoRAConfig
+  Value error, max_lora_rank (4) must be one of (8, 16, 32, 64, 128, 256, 320, 512). [type=value_error, input_value=ArgsKwargs((), {'bias_ena...o', 'max_cpu_loras': 2}), input_type=ArgsKwargs]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error
