@@ -8,6 +8,8 @@ qualia: writeup
 
 The Phase 3 CPU preflight verified the pinned runtime, all nine checkpoint-file hashes, the canonical tokenizer-packet digest, and 20 frozen CPU contract tests. [[claim:C-f9f3727eba91]] The preflight record and staged inputs were pushed to `research/v2-rollout-infra` in commit `0daef82`. [[claim:C-13bd1b0f3978]]
 
+A prior allocated cap task stopped before invoking the runner because an extra local guard compared raw packet bytes with a canonical-JSON digest; the staged packet had already passed the frozen canonical digest check, and this guard failure produced no generation output. [[claim:C-2a185eec0927]]
+
 Neither GPU lane produced an accepted comparison. The cap runner reached its 540-second wall limit with no committed waves, and the cache smoke reached its 520-second limit without a usable summary. [[claim:C-8b237cf14462]] [[claim:C-159d9457b7d2]] The cap-by-cap effects on truncation, parsing, correctness, response length, and mixed groups therefore remain unmeasured; the cache-on/off timing and hit-rate comparison also remains unmeasured. No rows were written to either comparison table because neither run passed its acceptance gate. [[claim:C-aa041a9ec0d6]]
 
 ## Frozen workload and execution
