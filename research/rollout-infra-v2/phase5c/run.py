@@ -19,9 +19,10 @@ from startup_timing import StartupLog  # noqa: E402
 from contract import Admission, Policy  # noqa: E402
 from reference import compare, draw, step, validate_row  # noqa: E402
 from grpo_core import compute_group_advantages  # noqa: E402
-from grpo_update import assert_deterministic_forward  # noqa: E402
+from grpo_update import assert_deterministic_forward, clipped_objective  # noqa: E402
 from rollout_policy import generate_batch, score_response  # noqa: E402
-from arithmetic_v1 import VERSION as VERIFIER, grade  # noqa: E402
+import arithmetic_v1  # noqa: E402
+import arithmetic_v2  # noqa: E402
 from freeze_hf_bank import FAMILIES, derived_seed  # noqa: E402
 import design  # noqa: E402
 import adapter8  # noqa: E402
@@ -46,6 +47,7 @@ TOKENS = dict(screen=2 * 8 * GROUP * SCREEN_CAP, confirm=design.CALIBRATION_TOKE
               train=SEED_GROUPS * GROUP * 64, qualification=19_200 // 3, curve=5_120, held_out=40_960)
 WALL = dict(screen=1800, confirm=3600, qualify=1800, train=90 * 60, evaluate=90 * 60)
 SMOKE = os.environ.get('PHASE5C_SMOKE') == '1'
+ENVELOPE = 192
 
 
 class Ledger:
@@ -105,7 +107,7 @@ def setup(args, stage):
         python=platform.python_version(), system=platform.platform(), gpu=torch.cuda.get_device_name(),
         capability=list(capability), device_class=DEVICES[capability], model=spec, memory=memory(torch),
         source_sha256={p.relative_to(V2).as_posix(): file_sha(p) for p in sorted(V2.glob('phase5c/*.py'))},
-        verifier=VERIFIER, tf32_matmul=torch.backends.cuda.matmul.allow_tf32,
+        workload=str(args.workload.name), tf32_matmul=torch.backends.cuda.matmul.allow_tf32,
         tf32_cudnn=torch.backends.cudnn.allow_tf32, revision=os.environ.get('PHASE5C_REVISION')))
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, trust_remote_code=False)
     with log.span('hf.load_weights'):
@@ -120,17 +122,23 @@ def setup(args, stage):
     return log, digest(spec), tokenizer, model, set(eos if isinstance(eos, list) else [eos])
 
 
-def workload():
-    data = design.manifest()
-    frozen = read_json(WORKLOAD)
+def workload(path=WORKLOAD):
+    frozen = read_json(path)
     answer = read_json(ANSWER_V2)
+    bank_path = V2 / frozen.get('bank', 'phase5a/hf_arithmetic_bank_v3.json')
+    verifier = dict(arithmetic_v1=arithmetic_v1, arithmetic_v2=arithmetic_v2)[frozen.get('verifier', 'arithmetic_v1')]
+    source = frozen.get('verifier_source')
     if (file_sha(ANSWER_V2) != frozen['suffix_source']['sha256'] or answer['prompt_suffix'] != frozen['suffix']
-            or frozen['bank_sha256'] != design.MANIFEST_SHA):
-        raise ValueError('Corrected workload no longer matches its frozen sources')
-    raw = read_json(design.MANIFEST)
-    data.update(frozen=frozen, workload_sha256=file_sha(WORKLOAD), held_out={r['id']: r for r in raw['banks']['held_out']},
+            or file_sha(bank_path) != frozen['bank_sha256']
+            or (source and file_sha(V2 / source['file']) != source['sha256'])):
+        raise ValueError('Workload no longer matches its frozen sources')
+    raw = read_json(bank_path)
+    return dict(frozen=frozen, workload_sha256=file_sha(path), instruction=raw.get('instruction'),
+                families=raw.get('families', list(FAMILIES)), grade=verifier.grade, verifier=verifier.VERSION,
+                development={r['id']: r for r in raw['banks']['development']},
+                training={r['id']: r for r in raw['banks']['training']},
+                held_out={r['id']: r for r in raw['banks']['held_out']}, calibration=raw['calibration'],
                 evaluation=raw['evaluation'], schedules={str(s): raw['training'][str(s)] for s in SEEDS})
-    return data
 
 
 def prompt(tokenizer, task, data, arm='answer_only'):
@@ -151,7 +159,7 @@ def answer(task):
     return Fraction(task['answer_numerator'], task['answer_denominator'])
 
 
-def award(rows, task):
+def award(rows, task, grade):
     if len(rows) != GROUP:
         raise ValueError('Expected a complete four-response group')
     for row in rows:
@@ -176,7 +184,7 @@ def at_cap(row, cap, tokenizer, eos):
 
 def probe_ids(data):
     """Lowest development ID per family and level, in frozen family order."""
-    ids = [f'development-{family}-{level}-00' for family in FAMILIES for level in (1, 2)]
+    ids = [f'development-{family}-{level}-00' for family in data['families'] for level in (1, 2)]
     if any(i not in data['development'] for i in ids):
         raise ValueError('Frozen probe IDs are missing')
     return ids[:2] if SMOKE else ids
@@ -194,7 +202,7 @@ class Stage:
         self.started = monotonic()
         self.limit = WALL[name]
         self.log, self.base, self.tok, self.model, self.eos = setup(args, name)
-        self.data = workload()
+        self.data = workload(args.workload)
 
     def boundary(self, offset=0.):
         return boundary(self.started, self.limit, offset)
@@ -253,7 +261,7 @@ def screen(args):
             derived = []
             for entry in entries:
                 rows = [at_cap(r, cap, stage.tok, stage.eos) for r in entry['rows']]
-                mixed = award(rows, entry['task'])
+                mixed = award(rows, entry['task'], data['grade'])
                 derived.append(dict(task=entry['task']['id'], arm=arm, cap=cap, mixed=mixed, rows=rows))
                 append(args.out / 'graded.jsonl', derived[-1])
             cell = dict(arm=arm, cap=cap, **design.summarize_groups(derived))
@@ -285,7 +293,7 @@ def confirm(args):
                                     item['seeds'], top, ledger, args.out / 'draws.jsonl')
         for cap in design.CAPS:
             derived = [at_cap(r, cap, stage.tok, stage.eos) for r in rows]
-            mixed = award(derived, task)
+            mixed = award(derived, task, data['grade'])
             receipt = dict(cap=cap, task=task, mixed=mixed, rows=derived, generation_s=seconds,
                            memory=snapshot())
             append(args.out / 'development.jsonl', receipt)
@@ -314,6 +322,7 @@ def confirm(args):
     write_json(args.out / 'calibration.json', dict(
         version=VERSION, workload=data['frozen']['version'], workload_sha256=data['workload_sha256'],
         selected_cap=selected, cells=cells, prefix_checks=prefix_checks, policy=policy.receipt(),
+        verifier=data['verifier'], smoke=SMOKE,
         generated_tokens=ledger.charged, prompt_digest=digest(prompts), elapsed_s=monotonic() - stage.started,
         memory=stage.boundary()))
     print(f'Selected cap: {selected}', flush=True)
@@ -321,8 +330,10 @@ def confirm(args):
 
 
 def selected_cap(args):
+    if args.cap is not None:
+        return args.cap  # Infrastructure-only qualification at a fixed geometry, independent of admission.
     calibration = read_json(args.calibration / 'calibration.json')
-    if calibration['selected_cap'] not in design.CAPS or calibration['workload_sha256'] != file_sha(WORKLOAD):
+    if calibration['selected_cap'] not in design.CAPS or calibration['workload_sha256'] != file_sha(args.workload):
         raise ValueError('No admitted calibration for the frozen corrected workload')
     return calibration['selected_cap']
 
@@ -370,8 +381,10 @@ def qualify(args):
         raise RuntimeError('Synthetic adapter did not change the fixed development distribution')
     if args.kind == 'v0' and change != 0:
         raise RuntimeError('Zero adapter changed the base distribution')
-    # Differentiable warmup at the maximum configured shape: the longest training prompt plus a full cap.
+    # Differentiable warmup at the maximum configured shape: the 192-token prefill envelope every workload
+    # enforces, built from the longest training prompt, plus a full cap of response tokens.
     longest = max((prompt(stage.tok, task, stage.data) for task in stage.data['training'].values()), key=len)
+    longest = (longest * (ENVELOPE // len(longest) + 1))[:ENVELOPE]
     responses = [(stage.tok(digit, add_special_tokens=False).input_ids * cap)[:cap] for digit in '7319']
     torch.cuda.reset_peak_memory_stats()
     tick = perf_counter()
@@ -469,7 +482,7 @@ def train(args):
         rows = [stage.sample(policy, admission, f'train-{index}/{i}', ids, s, cap, out / 'draws.jsonl', train_ledger)
                 for i, s in enumerate(item['seeds'])]
         generated = perf_counter()
-        mixed = award(rows, task)
+        mixed = award(rows, task, stage.data['grade'])
         rewarded = perf_counter()
         compare(stage.model, rows)
         forward = perf_counter()
@@ -587,7 +600,7 @@ def evaluate(args):
                                    derived_seed('curve', ident), EVAL_CAP, args.out / f'{name}.curve.jsonl',
                                    curve_ledger, greedy=True)
                 append(args.out / 'curve.jsonl', dict(target=name, seed=seed, version=version, id=ident,
-                       family=task['family'], level=task['level'], grading=asdict(grade(row['text'], answer(task))),
+                       family=task['family'], level=task['level'], grading=asdict(data['grade'](row['text'], answer(task))),
                        truncated=row['truncated'], tokens=len(row['generated_ids'])))
         is_endpoint = seed is None or endpoints[seed][0] == name
         if not is_endpoint:
@@ -604,7 +617,7 @@ def evaluate(args):
             append(sink, dict(target=name, training_seed=seed, version=version, mode=mode, id=ident, draw=index,
                               family=task['family'], level=task['level'], text=row['text'],
                               tokens=len(row['generated_ids']), truncated=row['truncated'],
-                              grading=asdict(grade(row['text'], answer(task)))))
+                              grading=asdict(data['grade'](row['text'], answer(task)))))
         write_json(args.out / f'{name}.json', dict(policy=policy.receipt(), training_seed=seed, version=version,
                    endpoint=is_endpoint, seconds=perf_counter() - start, memory=snapshot()))
     write_json(args.out / 'result.json', dict(status='evaluated', curve_tokens=curve_ledger.charged,
@@ -613,9 +626,136 @@ def evaluate(args):
     return 0
 
 
+def synthetic_group(stage, policy, admission, cap, label, ledger, sink):
+    """Four draws of one development prompt with fixed non-reward advantages: infrastructure only."""
+    item = stage.data['calibration'][0]
+    ids = prompt(stage.tok, stage.data['development'][item['id']], stage.data)
+    ledger.admit(GROUP * cap)
+    stage.boundary()
+    rows = [stage.sample(policy, admission, f'{label}/{i}', ids, derived_seed('infrastructure', label, i), cap, sink,
+                         ledger) for i in range(GROUP)]
+    for row, advantage in zip(rows, compute_group_advantages([1, 0, 0, 0]), strict=True):
+        row.update(advantage=advantage, reward=None, advantage_source='synthetic fixed [1, 0, 0, 0]')
+    compare(stage.model, rows)
+    if not all(r['numerics']['passed'] for r in rows):
+        raise RuntimeError('FP32 agreement failed on an infrastructure group')
+    return rows
+
+
+def objective(model, rows):
+    """The exact loss reference.step differentiates, kept as one graph for the finite-difference check."""
+    total = sum(len(r['generated_ids']) for r in rows)
+    loss = 0.
+    for row in rows:
+        current, _ = score_response(model, row['prompt_ids'], row['generated_ids'])
+        log_ratio = (current - current.new_tensor(row['behavior_logp'])).double()
+        loss = loss - clipped_objective(log_ratio, row['advantage'], .2).sum() / total
+    return loss
+
+
+def gradient_check(model, parameters, rows, gate_eps=1e-3, steps=(1e-2, 1e-3, 1e-4)):
+    """Central finite differences along the normalized autograd gradient; the gate uses eps 1e-3, small
+    enough that perturbed token ratios stay inside the 0.2 clip region."""
+    for p in parameters:
+        p.grad = None
+    objective(model, rows).backward()
+    grads = [p.grad.detach().clone() for p in parameters]
+    norm = sum(g.double().square().sum().item() for g in grads) ** .5
+    saved = [p.detach().clone() for p in parameters]
+    checks = []
+    with torch.no_grad():
+        for eps in steps:
+            values = []
+            for sign in (1., -1.):
+                for p, g, s in zip(parameters, grads, saved, strict=True):
+                    p.copy_(s + sign * eps * g / norm)
+                values.append(objective(model, rows).item())
+            directional = (values[0] - values[1]) / (2 * eps)
+            checks.append(dict(eps=eps, finite_difference=directional, relative_error=abs(directional - norm) / norm))
+        for p, s in zip(parameters, saved, strict=True):
+            p.copy_(s)
+    for p in parameters:
+        p.grad = None
+    gate = next(c for c in checks if c['eps'] == gate_eps)
+    return dict(gradient_l2=norm, checks=checks, gate_eps=gate_eps, relative_error=gate['relative_error'],
+                passed=norm > 0 and gate['relative_error'] <= 1e-2)
+
+
+def infra(args):
+    """Infrastructure-only update, checkpoint and resume test. Synthetic advantages, never reward-driven."""
+    stage = Stage(args, 'qualify')
+    cap = args.cap
+    out = args.out
+    ledger = Ledger('synthetic', TOKENS['synthetic'])
+    sink = out / 'draws.jsonl'
+    if args.phase == 'first':
+        (out / 'policies').mkdir()
+        (out / 'optimizer').mkdir()
+        path, policy = adapter8.publish(torch, out / 'policies', stage.base, 0, adapter8.fixture(torch, 'zero'))
+        _, parameters = adapter8.attach(torch, stage.model, path, stage.base, trainable=True)
+        optimizer = torch.optim.AdamW(parameters, lr=LR, betas=BETAS, eps=EPS, weight_decay=0.)
+        admission = Admission()
+        admission.activate(policy)
+        report = dict(phase='first', cap=cap, steps=[])
+        for label in ('g1', 'g2'):
+            torch.cuda.reset_peak_memory_stats()
+            rows = synthetic_group(stage, policy, admission, cap, label, ledger, sink)
+            check = gradient_check(stage.model, parameters, rows) if label == 'g1' else None
+            update = step(stage.model, optimizer, parameters, rows, policy, stage.eos, cap)
+            path, new = adapter8.publish(torch, out / 'policies', stage.base, policy.version + 1, parameters)
+            adapter8.reload(torch, path, new, parameters)
+            optimizer_sha = save_optimizer(optimizer, out / 'optimizer' / f'v{new.version:03}.pt')
+            admission.activate(new)
+            policy = new
+            qualified = qualification_rows(stage, policy, admission, cap, 'infrastructure', policy.version, ledger, sink)
+            report['steps'].append(dict(group=label, rows=rows, gradient_check=check, update=update,
+                                        policy=policy.receipt(), optimizer_sha256=optimizer_sha,
+                                        qualification=[r['numerics'] for r in qualified], memory=stage.boundary()))
+        passed = (report['steps'][0]['gradient_check']['passed']
+                  and all(n['passed'] for s in report['steps'] for n in s['qualification']))
+    else:
+        first = read_json(args.runs / 'infra.json')
+        source = args.runs / 'policies/v001'
+        policy, parameters = adapter8.attach(torch, stage.model, source, stage.base, trainable=True)
+        if policy.receipt() != first['steps'][0]['policy']:
+            raise ValueError('Resumed checkpoint identity differs')
+        saved = args.runs / 'optimizer/v001.pt'
+        if file_sha(saved) != first['steps'][0]['optimizer_sha256']:
+            raise ValueError('Optimizer state differs from its receipt')
+        optimizer = torch.optim.AdamW(parameters, lr=LR, betas=BETAS, eps=EPS, weight_decay=0.)
+        optimizer.load_state_dict(torch.load(saved, map_location='cuda'))
+        admission = Admission()
+        admission.activate(policy)
+        rows = synthetic_group(stage, policy, admission, cap, 'g2', ledger, sink)
+        original = first['steps'][1]['rows']
+        same_draws = all(a['generated_ids'] == b['generated_ids'] and a['behavior_logp'] == b['behavior_logp']
+                         for a, b in zip(rows, original, strict=True))
+        update = step(stage.model, optimizer, parameters, rows, policy, stage.eos, cap)
+        (out / 'policies').mkdir()
+        _, new = adapter8.publish(torch, out / 'policies', stage.base, 2, parameters)
+        reference = adapter8.load(torch, args.runs / 'policies/v002')
+        diffs = [(a - b.to(a.device)).abs().max().item() for a, b in zip(parameters, reference, strict=True)]
+        state = torch.load(args.runs / 'optimizer/v002.pt', map_location='cuda')['state']
+        moments = optimizer.state_dict()['state']
+        moment_diff = max((moments[k][m] - state[k][m]).abs().max().item() for k in state
+                          for m in ('exp_avg', 'exp_avg_sq'))
+        report = dict(phase='resume', cap=cap, same_draws=same_draws, update=update, policy=new.receipt(),
+                      original_policy=first['steps'][1]['policy'],
+                      identical_policy=new.receipt() == first['steps'][1]['policy'],
+                      max_adapter_diff=max(diffs), max_moment_diff=moment_diff, memory=stage.boundary())
+        passed = same_draws and report['identical_policy'] and max(diffs) == 0 and moment_diff == 0
+    report.update(passed=passed, generated_tokens=ledger.charged, elapsed_s=monotonic() - stage.started,
+                  trainable=sum(p.numel() for p in parameters))
+    write_json(out / 'infra.json', report)
+    print(f'Infrastructure {args.phase}: passed={passed}', flush=True)
+    if not passed:
+        raise RuntimeError(f'Infrastructure {args.phase} check failed')
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('screen', 'confirm', 'qualify', 'train', 'pilot-gate', 'evaluate'))
+    parser.add_argument('action', choices=('screen', 'confirm', 'qualify', 'infra', 'train', 'pilot-gate', 'evaluate'))
     parser.add_argument('--model', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--calibration', type=Path)
@@ -624,6 +764,9 @@ def main():
     parser.add_argument('--seed', type=int, choices=SEEDS)
     parser.add_argument('--max-updates', type=int, choices=range(1, SEED_UPDATES + 1))
     parser.add_argument('--max-groups', type=int, choices=range(1, SEED_GROUPS + 1))
+    parser.add_argument('--workload', type=Path, default=WORKLOAD)
+    parser.add_argument('--cap', type=int, choices=design.CAPS)
+    parser.add_argument('--phase', choices=('first', 'resume'))
     args = parser.parse_args()
     if args.action == 'pilot-gate':
         return pilot_gate(args)
@@ -631,7 +774,8 @@ def main():
         args.out.mkdir(exist_ok=True)
     else:
         args.out.mkdir(exist_ok=False)
-    return dict(screen=screen, confirm=confirm, qualify=qualify, train=train, evaluate=evaluate)[args.action](args)
+    return dict(screen=screen, confirm=confirm, qualify=qualify, infra=infra, train=train,
+                evaluate=evaluate)[args.action](args)
 
 
 if __name__ == '__main__':

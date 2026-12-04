@@ -1,0 +1,26 @@
+{
+  "version": "hf-arithmetic-easy-v1",
+  "job": "C",
+  "status": "Frozen before any generation. Fallback, used only if Job B fails and this workload passes its own confirmation.",
+  "bank": "phase5c/bank_c_easy_v1.json",
+  "bank_sha256": "b681538a9f4948e9a938f6d5e2b8761eed87c4b3b62612f2066e9cc83b4d1fc9",
+  "verifier": "arithmetic_v1",
+  "verifier_source": {
+    "file": "phase4d/arithmetic_v1.py",
+    "sha256": "b4cad336096f9dfd6b3f665277bbf3929c0efdee6fd7dd07063698f581361363"
+  },
+  "prompt_rule": "user content = question + suffix, exactly as the Phase 4D answer-only runner concatenated them",
+  "suffix": " Reply with one short line in this format: Answer: <number>. An exact fraction is allowed. Do not include any explanation.",
+  "suffix_source": {
+    "file": "phase4d/learning_manifest_answer_v2.json",
+    "field": "prompt_suffix",
+    "sha256": "8fdaa31563cb67264ff657aa483f35580b782c2af7dd0f73fa27679f79eb900b"
+  },
+  "caps": [
+    32,
+    48,
+    64
+  ],
+  "admission": ">= 8/32 informative groups, >= 96/128 parseable, <= 32/128 cap stops; shortest passing cap; unchanged",
+  "unchanged": "adapter placement, optimizer, numerical gates, budgets, pilot and stop rules of HF_FP32_BASELINE_PROTOCOL_V1"
+}

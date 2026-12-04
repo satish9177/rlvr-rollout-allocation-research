@@ -8,7 +8,9 @@ archive=$(realpath -m "$1")
 v2=research/rollout-infra-v2
 inputs=(
     "$v2/phase5c/run.py" "$v2/phase5c/adapter8.py" "$v2/phase5c/pipeline.sh" "$v2/phase5c/cloud_entry.sh"
-    "$v2/phase5c/sync.py" "$v2/phase5c/workload_answer_only_v1.json"
+    "$v2/phase5c/sync.py" "$v2/phase5c/workload_answer_only_v1.json" "$v2/phase5c/jobs.sh" "$v2/phase5c/cloud_job.sh"
+    "$v2/phase5c/arithmetic_v2.py" "$v2/phase5c/bank_b_v2.json" "$v2/phase5c/bank_c_easy_v1.json"
+    "$v2/phase5c/workload_b_verifier_v2.json" "$v2/phase5c/workload_c_easy_v1.json"
     "$v2/phase5b/design.py" "$v2/phase5a/hf_arithmetic_bank_v3.json" "$v2/phase5a/freeze_hf_bank.py"
     "$v2/phase4d/arithmetic_v1.py" "$v2/phase4d/learning_manifest_answer_v2.json"
     "$v2/phase4c/common.py" "$v2/phase4c/reference.py" "$v2/phase4b/adapter.py" "$v2/phase4b/contract.py"
