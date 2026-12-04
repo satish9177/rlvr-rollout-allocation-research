@@ -1,0 +1,14 @@
+{
+  "repository_commit": "f80cb52945b94aeea3dbb7402564c294e2ec73d0",
+  "python_version": "Python 3.11.17",
+  "runtime_pins_match": true,
+  "model_hashes_match": true,
+  "model_files_verified": 9,
+  "cap_packet_sha256": "41c5d8a0afd8566d65f62949e8fdff7a23c31782c20890264ecd02a6737efa86",
+  "cpu_tests_passed": true,
+  "cpu_test_count": 20,
+  "cap_conservative_active_seconds": 475.79999999999995,
+  "cache_smoke_base_seconds": 494,
+  "cache_full_base_seconds": 1482,
+  "filesystem_atomic_replace_fsync_passed": true
+}

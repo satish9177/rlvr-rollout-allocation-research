@@ -1,0 +1,31 @@
+{
+  "blocks": 2,
+  "startup_and_probes_seconds": 400,
+  "steady_state_seconds": 24,
+  "overhead_seconds": 70,
+  "launch_estimate_seconds": 494,
+  "estimated_active_usd": 0.393828,
+  "trace_sha256": "1f40a356dc3aaebe2d1ca12d646ba5491254005825012e17523fcfd3593742b4",
+  "cell_tokens": 1561,
+  "total_trial_tokens": 6244,
+  "total_probe_tokens": 820,
+  "startup_probe_reserve_per_block_seconds": 200,
+  "order": [
+    {
+      "seed": 20261203,
+      "cache": false,
+      "methods": [
+        "round",
+        "event"
+      ]
+    },
+    {
+      "seed": 20261203,
+      "cache": true,
+      "methods": [
+        "event",
+        "round"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "blocks": 6,
+  "startup_and_probes_seconds": 1200,
+  "steady_state_seconds": 192,
+  "overhead_seconds": 90,
+  "launch_estimate_seconds": 1482,
+  "estimated_active_usd": 1.181483,
+  "trace_sha256": "1f40a356dc3aaebe2d1ca12d646ba5491254005825012e17523fcfd3593742b4",
+  "cell_tokens": 38054,
+  "total_trial_tokens": 456648,
+  "total_probe_tokens": 3072,
+  "startup_probe_reserve_per_block_seconds": 200,
+  "order": [
+    {
+      "seed": 20261203,
+      "cache": false,
+      "methods": [
+        "round",
+        "event"
+      ]
+    },
+    {
+      "seed": 20261203,
+      "cache": true,
+      "methods": [
+        "event",
+        "round"
+      ]
+    },
+    {
+      "seed": 20261204,
+      "cache": true,
+      "methods": [
+        "round",
+        "event"
+      ]
+    },
+    {
+      "seed": 20261204,
+      "cache": false,
+      "methods": [
+        "event",
+        "round"
+      ]
+    },
+    {
+      "seed": 20261205,
+      "cache": false,
+      "methods": [
+        "event",
+        "round"
+      ]
+    },
+    {
+      "seed": 20261205,
+      "cache": true,
+      "methods": [
+        "round",
+        "event"
+      ]
+    }
+  ]
+}
