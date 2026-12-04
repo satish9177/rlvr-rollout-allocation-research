@@ -1,0 +1,35 @@
+-----------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                     Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-----------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                  _vllm_fa2_C::varlen_fwd        99.46%       53.465s        99.47%       53.470s     238.705ms           224  
+                              aten::copy_         0.44%     236.320ms         0.87%     468.066ms       1.252ms           374  
+                                 aten::mm         0.03%      13.973ms         0.03%      13.973ms      15.457us           904  
+      vllm::unified_attention_with_output         0.01%       7.243ms        99.50%       53.483s     238.764ms           224  
+                             _C::rms_norm         0.01%       3.494ms         0.01%       3.494ms       7.662us           456  
+                   _C::fused_add_rms_norm         0.01%       3.346ms         0.01%       3.346ms       7.469us           448  
+    _C_cache_ops::reshape_and_cache_flash         0.01%       3.035ms         0.01%       3.035ms      13.551us           224  
+                              aten::fill_         0.00%       2.667ms         0.01%       2.754ms      11.379us           242  
+                     _C::rotary_embedding         0.00%       1.628ms         0.00%       1.628ms       7.269us           224  
+                         _C::silu_and_mul         0.00%       1.615ms         0.00%       1.615ms       7.212us           224  
+                         aten::as_strided         0.00%       1.501ms         0.00%       1.501ms       0.377us          3979  
+                      aten::empty_strided         0.00%       1.439ms         0.00%       1.439ms       1.571us           916  
+                             aten::select         0.00%       1.234ms         0.00%       1.499ms       3.272us           458  
+                              aten::empty         0.00%       1.059ms         0.00%       1.059ms       1.103us           960  
+                            aten::reshape         0.00%       1.002ms         0.00%       1.320ms       1.336us           988  
+                                  aten::t         0.00%     832.893us         0.00%       1.785ms       1.974us           904  
+                             aten::linear         0.00%     776.055us         0.03%      17.119ms      18.937us           904  
+                               aten::view         0.00%     733.924us         0.00%     733.924us       0.260us          2824  
+                          aten::transpose         0.00%     673.364us         0.00%       1.344ms       0.901us          1492  
+                         aten::empty_like         0.00%     588.701us         0.00%       1.999ms       2.145us           932  
+                             aten::matmul         0.00%     585.271us         0.03%      14.559ms      16.105us           904  
+                             aten::expand         0.00%     540.775us         0.00%     762.089us       1.121us           680  
+                             aten::unbind         0.00%     538.069us         0.00%       1.403ms       6.265us           224  
+                       aten::index_select         0.00%     496.535us         0.00%     542.862us      33.929us            16  
+                              aten::slice         0.00%     485.696us         0.00%     667.172us       1.022us           653  
+                                aten::sub         0.00%     433.101us         0.00%     433.101us      54.138us             8  
+                   aten::split_with_sizes         0.00%     367.597us         0.00%     520.642us       2.324us           224  
+                              aten::zeros         0.00%     291.170us         0.01%       2.832ms      12.641us           224  
+                           aten::_to_copy         0.00%     269.121us         0.00%     876.490us      21.912us            40  
+                             aten::argmax         0.00%     214.709us         0.00%     218.857us      27.357us             8  
+-----------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 53.753s

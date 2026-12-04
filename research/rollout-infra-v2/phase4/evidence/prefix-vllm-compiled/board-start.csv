@@ -1,0 +1,2 @@
+name, driver_version, compute_cap, memory.total [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 5050 Laptop GPU, 592.82, 12.0, 8151 MiB, 7910 MiB

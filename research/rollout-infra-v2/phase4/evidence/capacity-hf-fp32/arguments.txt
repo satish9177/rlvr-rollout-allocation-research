@@ -1,0 +1,1 @@
+--backend hf --suite capacity --dtype float32 --max-width 8 --repeats 2 

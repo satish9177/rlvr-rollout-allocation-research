@@ -1,0 +1,33 @@
+{
+  "engine_mode": "compiled",
+  "prefix_cache": false,
+  "kv_blocks": 1491,
+  "kv_block_size": 16,
+  "kv_allocated_token_slots": 23856,
+  "kv_allocated_bytes_est": 2735996928,
+  "cudagraph_mode": "CUDAGraphMode.FULL_AND_PIECEWISE",
+  "chunked_prefill": true,
+  "elapsed_to_ready_s": 55.533534418000016,
+  "cache_after_engine": {
+    "CUDA_CACHE_PATH": {
+      "files": 3,
+      "bytes": 35706834,
+      "listing_sha256": "a6db8e89dad11ef99720d54d0380025e6ffec85108e84c2431b72db230be549f"
+    },
+    "TRITON_CACHE_DIR": {
+      "files": 337,
+      "bytes": 3916393,
+      "listing_sha256": "712901d327d1bfea00de779e6929a3b70db5362f62e27d2ca0f23caabfa6905a"
+    },
+    "TORCHINDUCTOR_CACHE_DIR": {
+      "files": 32,
+      "bytes": 4689840,
+      "listing_sha256": "5f5c78b9176a18b1ce3f5f9b34ab577e6874e823a6c6ede0e24b9739904a97bc"
+    },
+    "VLLM_CACHE_ROOT": {
+      "files": 372,
+      "bytes": 9460333,
+      "listing_sha256": "8f6ebcfe1b7da63c20ad82bf24c347ef88ea9d90419fd4b1137b454ecd9c6e7a"
+    }
+  }
+}

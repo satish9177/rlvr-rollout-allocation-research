@@ -1,0 +1,1 @@
+--backend vllm --suite diagnostic --context 128 --batched-tokens 128 --max-width 1 --memory-fraction 0.55 --profile 

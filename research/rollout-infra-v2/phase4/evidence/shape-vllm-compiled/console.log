@@ -1,0 +1,332 @@
+{"sequence":1,"pid":2583,"scope":"phase4a","stage":"runner.arguments","state":"end","utc":"2026-12-04T09:17:50.464820+00:00","elapsed_s":0.039175}
+{"sequence":2,"pid":2583,"scope":"phase4a","stage":"snapshot.list","state":"begin","utc":"2026-12-04T09:17:50.467702+00:00","elapsed_s":0.042059,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":3,"pid":2583,"scope":"phase4a","stage":"snapshot.list","state":"end","utc":"2026-12-04T09:17:50.469205+00:00","elapsed_s":0.043557,"seconds":6.9e-05,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":4,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:17:50.470369+00:00","elapsed_s":0.044722,"file":"config.json"}
+{"sequence":5,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:17:50.471927+00:00","elapsed_s":0.04633,"seconds":0.000388,"file":"config.json","bytes":726}
+{"sequence":6,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:17:50.473114+00:00","elapsed_s":0.047469,"file":"generation_config.json"}
+{"sequence":7,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:17:50.474567+00:00","elapsed_s":0.04892,"seconds":0.000223,"file":"generation_config.json","bytes":239}
+{"sequence":8,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:17:50.475708+00:00","elapsed_s":0.050062,"file":"tokenizer.json"}
+{"sequence":9,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:17:50.483506+00:00","elapsed_s":0.057862,"seconds":0.006722,"file":"tokenizer.json","bytes":11422654}
+{"sequence":10,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:17:50.484910+00:00","elapsed_s":0.059268,"file":"tokenizer_config.json"}
+{"sequence":11,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:17:50.486212+00:00","elapsed_s":0.060566,"seconds":0.000116,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":12,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:17:50.487384+00:00","elapsed_s":0.061739,"file":"merges.txt"}
+{"sequence":13,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:17:50.489441+00:00","elapsed_s":0.063794,"seconds":0.000961,"file":"merges.txt","bytes":1671853}
+{"sequence":14,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:17:50.490563+00:00","elapsed_s":0.064918,"file":"vocab.json"}
+{"sequence":15,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:17:50.493290+00:00","elapsed_s":0.067641,"seconds":0.00159,"file":"vocab.json","bytes":2776833}
+{"sequence":16,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:17:50.494564+00:00","elapsed_s":0.068918,"file":"model.safetensors"}
+{"sequence":17,"pid":2583,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:17:51.269165+00:00","elapsed_s":0.843537,"seconds":0.773424,"file":"model.safetensors","bytes":1503300328}
+{"sequence":18,"pid":2583,"scope":"phase4a","stage":"packages.verify_pins","state":"begin","utc":"2026-12-04T09:17:51.272306+00:00","elapsed_s":0.846674}
+{"sequence":19,"pid":2583,"scope":"phase4a","stage":"packages.discover_distributions","state":"begin","utc":"2026-12-04T09:17:51.279671+00:00","elapsed_s":0.854033}
+{"sequence":20,"pid":2583,"scope":"phase4a","stage":"packages.discover_distributions","state":"end","utc":"2026-12-04T09:17:51.282479+00:00","elapsed_s":0.856833,"seconds":0.000857,"count":158}
+{"sequence":21,"pid":2583,"scope":"phase4a","stage":"packages.read_all_metadata","state":"begin","utc":"2026-12-04T09:17:51.284092+00:00","elapsed_s":0.858446}
+{"sequence":22,"pid":2583,"scope":"phase4a","stage":"packages.read_all_metadata","state":"end","utc":"2026-12-04T09:17:51.322084+00:00","elapsed_s":0.896446,"seconds":0.036216}
+{"sequence":23,"pid":2583,"scope":"phase4a","stage":"packages.verify_pins","state":"end","utc":"2026-12-04T09:17:51.324757+00:00","elapsed_s":0.899121,"seconds":0.050923}
+{"sequence":24,"pid":2583,"scope":"phase4a","stage":"torch.import","state":"begin","utc":"2026-12-04T09:17:51.326492+00:00","elapsed_s":0.900848}
+{"sequence":25,"pid":2583,"scope":"phase4a","stage":"torch.import","state":"end","utc":"2026-12-04T09:17:52.319485+00:00","elapsed_s":1.89384,"seconds":0.991441}
+{"sequence":26,"pid":2583,"scope":"phase4a","stage":"cuda.initialize","state":"begin","utc":"2026-12-04T09:17:52.324154+00:00","elapsed_s":1.898519}
+{"sequence":27,"pid":2583,"scope":"phase4a","stage":"cuda.initialize","state":"end","utc":"2026-12-04T09:17:53.280512+00:00","elapsed_s":2.854879,"seconds":0.954898}
+{"sequence":28,"pid":2583,"scope":"phase4a","stage":"tokenizer.import_and_load","state":"begin","utc":"2026-12-04T09:17:53.282938+00:00","elapsed_s":2.857303}
+{"sequence":29,"pid":2583,"scope":"phase4a","stage":"tokenizer.import_and_load","state":"end","utc":"2026-12-04T09:17:54.834792+00:00","elapsed_s":4.409148,"seconds":1.550303}
+{"sequence":30,"pid":2583,"scope":"phase4a","stage":"environment.publish_identity","state":"begin","utc":"2026-12-04T09:17:54.857288+00:00","elapsed_s":4.431645}
+{"sequence":31,"pid":2583,"scope":"phase4a","stage":"environment.publish_identity","state":"end","utc":"2026-12-04T09:17:54.865867+00:00","elapsed_s":4.440221,"seconds":0.006867}
+{"sequence":32,"pid":2583,"scope":"phase4a","stage":"engine.initialize","state":"begin","utc":"2026-12-04T09:17:54.867102+00:00","elapsed_s":4.441459}
+{"sequence":33,"pid":2583,"scope":"phase4a","stage":"vllm.import","state":"begin","utc":"2026-12-04T09:17:54.868430+00:00","elapsed_s":4.442784}
+INFO 12-04 09:17:54 [__init__.py:216] Automatically detected platform cuda.
+{"sequence":34,"pid":2583,"scope":"phase4a","stage":"vllm.import","state":"end","utc":"2026-12-04T09:17:56.552617+00:00","elapsed_s":6.126971,"seconds":1.682666}
+{"sequence":35,"pid":2583,"scope":"phase4a","stage":"vllm.init_instrumentation_imports","state":"begin","utc":"2026-12-04T09:17:56.556195+00:00","elapsed_s":6.130555}
+WARNING 12-04 09:17:57 [interface.py:381] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+{"sequence":36,"pid":2583,"scope":"phase4a","stage":"vllm.init_instrumentation_imports","state":"end","utc":"2026-12-04T09:17:58.557147+00:00","elapsed_s":8.131501,"seconds":1.999449}
+{"sequence":37,"pid":2583,"scope":"phase4a","stage":"vllm.construct_engine","state":"begin","utc":"2026-12-04T09:17:58.561246+00:00","elapsed_s":8.135612}
+INFO 12-04 09:17:58 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b] to model_path [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b]
+INFO 12-04 09:17:58 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b] to model_path [/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b]
+INFO 12-04 09:17:58 [utils.py:233] non-default args: {'skip_tokenizer_init': True, 'load_format': 'safetensors', 'dtype': 'float16', 'seed': 0, 'max_model_len': 768, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.48, 'max_num_batched_tokens': 2048, 'max_num_seqs': 16, 'disable_log_stats': True, 'enable_chunked_prefill': True, 'generation_config': 'vllm', 'model': '/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b'}
+INFO 12-04 09:17:58 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING 12-04 09:17:58 [model.py:1733] Casting torch.bfloat16 to torch.float16.
+INFO 12-04 09:17:58 [model.py:1510] Using max model len 768
+INFO 12-04 09:17:58 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=2048.
+INFO 12-04 09:17:58 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b', speculative_config=None, tokenizer='/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b', skip_tokenizer_init=True, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=768, download_dir=None, load_format=safetensors, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":32,"local_cache_dir":null}
+{"sequence":38,"pid":2583,"scope":"phase4a","stage":"vllm.device_and_distributed","state":"begin","utc":"2026-12-04T09:17:58.824868+00:00","elapsed_s":8.399224}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-04 09:17:58 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+WARNING 12-04 09:17:59 [topk_topp_sampler.py:66] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+{"sequence":39,"pid":2583,"scope":"phase4a","stage":"vllm.device_and_distributed","state":"end","utc":"2026-12-04T09:17:59.128516+00:00","elapsed_s":8.702872,"seconds":0.302026}
+{"sequence":40,"pid":2583,"scope":"phase4a","stage":"vllm.weights_load","state":"begin","utc":"2026-12-04T09:17:59.131798+00:00","elapsed_s":8.706158}
+INFO 12-04 09:17:59 [gpu_model_runner.py:2602] Starting to load model /home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b...
+INFO 12-04 09:17:59 [gpu_model_runner.py:2634] Loading model from scratch...
+INFO 12-04 09:17:59 [cuda.py:366] Using Flash Attention backend on V1 engine.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.09it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.09it/s]
+
+INFO 12-04 09:18:00 [default_loader.py:267] Loading weights took 0.48 seconds
+INFO 12-04 09:18:00 [gpu_model_runner.py:2653] Model loading took 1.1201 GiB and 0.689444 seconds
+{"sequence":41,"pid":2583,"scope":"phase4a","stage":"vllm.weights_load","state":"end","utc":"2026-12-04T09:18:00.613380+00:00","elapsed_s":10.187735,"seconds":1.480097}
+{"sequence":42,"pid":2583,"scope":"phase4a","stage":"vllm.memory_profile","state":"begin","utc":"2026-12-04T09:18:00.616893+00:00","elapsed_s":10.19125}
+INFO 12-04 09:18:04 [backends.py:548] Using cache directory: /home/hp/phase3-local-vllm-0110-cu128/cache/phase4a/shared/vllm/torch_compile_cache/b722cee303/rank_0_0/backbone for vLLM's torch.compile
+INFO 12-04 09:18:04 [backends.py:559] Dynamo bytecode transform time: 3.60 s
+{"sequence":43,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:04.709888+00:00","elapsed_s":14.284248}
+{"sequence":44,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:04.711915+00:00","elapsed_s":14.286271}
+{"sequence":45,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:04.751327+00:00","elapsed_s":14.325684,"seconds":0.03822,"cache_hit":true}
+{"sequence":46,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:04.753279+00:00","elapsed_s":14.327632,"seconds":0.04138}
+{"sequence":47,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:04.873199+00:00","elapsed_s":14.447558}
+{"sequence":48,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:04.875373+00:00","elapsed_s":14.449733}
+{"sequence":49,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:04.892593+00:00","elapsed_s":14.466948,"seconds":0.015643,"cache_hit":true}
+{"sequence":50,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:04.894010+00:00","elapsed_s":14.468367,"seconds":0.01865}
+{"sequence":51,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:05.014523+00:00","elapsed_s":14.588885}
+{"sequence":52,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:05.016613+00:00","elapsed_s":14.590974}
+{"sequence":53,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:05.033459+00:00","elapsed_s":14.607814,"seconds":0.015437,"cache_hit":true}
+{"sequence":54,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:05.035057+00:00","elapsed_s":14.609414,"seconds":0.018456}
+{"sequence":55,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:05.165087+00:00","elapsed_s":14.739448}
+{"sequence":56,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:05.167169+00:00","elapsed_s":14.74153}
+{"sequence":57,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:05.190091+00:00","elapsed_s":14.764446,"seconds":0.021676,"cache_hit":true}
+{"sequence":58,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:05.191853+00:00","elapsed_s":14.766212,"seconds":0.024694}
+{"sequence":59,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:05.311855+00:00","elapsed_s":14.886215}
+{"sequence":60,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:05.314226+00:00","elapsed_s":14.888585}
+{"sequence":61,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:05.330555+00:00","elapsed_s":14.904909,"seconds":0.014917,"cache_hit":true}
+{"sequence":62,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:05.332339+00:00","elapsed_s":14.906697,"seconds":0.018125}
+{"sequence":63,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:05.459211+00:00","elapsed_s":15.033572}
+{"sequence":64,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:05.461329+00:00","elapsed_s":15.035688}
+{"sequence":65,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:05.479368+00:00","elapsed_s":15.053722,"seconds":0.016779,"cache_hit":true}
+{"sequence":66,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:05.480870+00:00","elapsed_s":15.055226,"seconds":0.019551}
+{"sequence":67,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:05.608049+00:00","elapsed_s":15.182419}
+{"sequence":68,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:05.610525+00:00","elapsed_s":15.184891}
+{"sequence":69,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:05.633394+00:00","elapsed_s":15.207751,"seconds":0.021051,"cache_hit":true}
+{"sequence":70,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:05.635410+00:00","elapsed_s":15.209768,"seconds":0.024912}
+{"sequence":71,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:05.760496+00:00","elapsed_s":15.334856}
+{"sequence":72,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:05.762631+00:00","elapsed_s":15.33699}
+{"sequence":73,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:05.780428+00:00","elapsed_s":15.354782,"seconds":0.016413,"cache_hit":true}
+{"sequence":74,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:05.785535+00:00","elapsed_s":15.359893,"seconds":0.022913}
+{"sequence":75,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:05.903597+00:00","elapsed_s":15.477957}
+{"sequence":76,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:05.905917+00:00","elapsed_s":15.480277}
+{"sequence":77,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:05.926242+00:00","elapsed_s":15.500596,"seconds":0.018818,"cache_hit":true}
+{"sequence":78,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:05.927913+00:00","elapsed_s":15.502268,"seconds":0.022012}
+{"sequence":79,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:06.045533+00:00","elapsed_s":15.619893}
+{"sequence":80,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:06.047694+00:00","elapsed_s":15.622054}
+{"sequence":81,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:06.070620+00:00","elapsed_s":15.644977,"seconds":0.021541,"cache_hit":true}
+{"sequence":82,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:06.072295+00:00","elapsed_s":15.646651,"seconds":0.024612}
+{"sequence":83,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:06.200318+00:00","elapsed_s":15.774679}
+{"sequence":84,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:06.202642+00:00","elapsed_s":15.777}
+{"sequence":85,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:06.225224+00:00","elapsed_s":15.799579,"seconds":0.021183,"cache_hit":true}
+{"sequence":86,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:06.226891+00:00","elapsed_s":15.801248,"seconds":0.024254}
+{"sequence":87,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:06.346254+00:00","elapsed_s":15.920615}
+{"sequence":88,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:06.348253+00:00","elapsed_s":15.922612}
+{"sequence":89,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:06.370094+00:00","elapsed_s":15.944449,"seconds":0.020511,"cache_hit":true}
+{"sequence":90,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:06.371758+00:00","elapsed_s":15.946115,"seconds":0.023513}
+{"sequence":91,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:06.489617+00:00","elapsed_s":16.063977}
+{"sequence":92,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:06.491743+00:00","elapsed_s":16.066118}
+{"sequence":93,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:06.841027+00:00","elapsed_s":16.415382,"seconds":0.348082,"cache_hit":true}
+{"sequence":94,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:06.843046+00:00","elapsed_s":16.417401,"seconds":0.351313}
+{"sequence":95,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:06.992882+00:00","elapsed_s":16.567254}
+{"sequence":96,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:06.995406+00:00","elapsed_s":16.569771}
+{"sequence":97,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:07.019479+00:00","elapsed_s":16.593838,"seconds":0.022629,"cache_hit":true}
+{"sequence":98,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:07.021469+00:00","elapsed_s":16.595828,"seconds":0.026098}
+{"sequence":99,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:07.142057+00:00","elapsed_s":16.716418}
+{"sequence":100,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:07.144066+00:00","elapsed_s":16.718426}
+{"sequence":101,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:07.166737+00:00","elapsed_s":16.741092,"seconds":0.021292,"cache_hit":true}
+{"sequence":102,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:07.168374+00:00","elapsed_s":16.742731,"seconds":0.024321}
+{"sequence":103,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:07.287648+00:00","elapsed_s":16.862008}
+{"sequence":104,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:07.289802+00:00","elapsed_s":16.864161}
+{"sequence":105,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:07.309614+00:00","elapsed_s":16.883968,"seconds":0.018508,"cache_hit":true}
+{"sequence":106,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:07.311432+00:00","elapsed_s":16.885789,"seconds":0.02164}
+{"sequence":107,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:07.428916+00:00","elapsed_s":17.003276}
+{"sequence":108,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:07.431008+00:00","elapsed_s":17.005364}
+{"sequence":109,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:07.456381+00:00","elapsed_s":17.030742,"seconds":0.024209,"cache_hit":true}
+{"sequence":110,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:07.458115+00:00","elapsed_s":17.032472,"seconds":0.027114}
+{"sequence":111,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:07.584551+00:00","elapsed_s":17.158912}
+{"sequence":112,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:07.586539+00:00","elapsed_s":17.160905}
+{"sequence":113,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:07.609858+00:00","elapsed_s":17.184213,"seconds":0.022014,"cache_hit":true}
+{"sequence":114,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:07.611350+00:00","elapsed_s":17.185707,"seconds":0.024821}
+{"sequence":115,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:07.735957+00:00","elapsed_s":17.310321}
+{"sequence":116,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:07.738581+00:00","elapsed_s":17.312946}
+{"sequence":117,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:07.766659+00:00","elapsed_s":17.341018,"seconds":0.026608,"cache_hit":true}
+{"sequence":118,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:07.768760+00:00","elapsed_s":17.343119,"seconds":0.030205}
+{"sequence":119,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:07.890682+00:00","elapsed_s":17.465042}
+{"sequence":120,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:07.893388+00:00","elapsed_s":17.467748}
+{"sequence":121,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:07.910560+00:00","elapsed_s":17.484915,"seconds":0.015595,"cache_hit":true}
+{"sequence":122,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:07.912238+00:00","elapsed_s":17.486595,"seconds":0.018897}
+{"sequence":123,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:08.031395+00:00","elapsed_s":17.605756}
+{"sequence":124,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:08.033656+00:00","elapsed_s":17.608016}
+{"sequence":125,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:08.051899+00:00","elapsed_s":17.626254,"seconds":0.016601,"cache_hit":true}
+{"sequence":126,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:08.053645+00:00","elapsed_s":17.628002,"seconds":0.019997}
+{"sequence":127,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:08.178069+00:00","elapsed_s":17.752429}
+{"sequence":128,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:08.180056+00:00","elapsed_s":17.754415}
+{"sequence":129,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:08.199657+00:00","elapsed_s":17.774015,"seconds":0.018269,"cache_hit":true}
+{"sequence":130,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:08.201522+00:00","elapsed_s":17.77588,"seconds":0.021475}
+{"sequence":131,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:08.323722+00:00","elapsed_s":17.898083}
+{"sequence":132,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:08.325843+00:00","elapsed_s":17.900203}
+{"sequence":133,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:08.346907+00:00","elapsed_s":17.921263,"seconds":0.019649,"cache_hit":true}
+{"sequence":134,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:08.348525+00:00","elapsed_s":17.922882,"seconds":0.022695}
+{"sequence":135,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:08.465691+00:00","elapsed_s":18.040052}
+{"sequence":136,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:08.468033+00:00","elapsed_s":18.042393}
+{"sequence":137,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:08.489232+00:00","elapsed_s":18.063586,"seconds":0.019768,"cache_hit":true}
+{"sequence":138,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:08.490882+00:00","elapsed_s":18.065239,"seconds":0.022859}
+{"sequence":139,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:08.621690+00:00","elapsed_s":18.196051}
+{"sequence":140,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:08.623797+00:00","elapsed_s":18.198156}
+{"sequence":141,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:08.640669+00:00","elapsed_s":18.215024,"seconds":0.015403,"cache_hit":true}
+{"sequence":142,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:08.642338+00:00","elapsed_s":18.216695,"seconds":0.018554}
+{"sequence":143,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:08.773273+00:00","elapsed_s":18.347633}
+{"sequence":144,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:08.775741+00:00","elapsed_s":18.350104}
+{"sequence":145,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:08.798965+00:00","elapsed_s":18.37332,"seconds":0.021918,"cache_hit":true}
+{"sequence":146,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:08.800565+00:00","elapsed_s":18.374921,"seconds":0.02484}
+{"sequence":147,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:08.922452+00:00","elapsed_s":18.496814}
+{"sequence":148,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:08.924437+00:00","elapsed_s":18.498796}
+{"sequence":149,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:08.943076+00:00","elapsed_s":18.517431,"seconds":0.017417,"cache_hit":true}
+{"sequence":150,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:08.944584+00:00","elapsed_s":18.51894,"seconds":0.020154}
+{"sequence":151,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:09.066575+00:00","elapsed_s":18.640936}
+{"sequence":152,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:09.068603+00:00","elapsed_s":18.642962}
+{"sequence":153,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:09.092950+00:00","elapsed_s":18.667305,"seconds":0.023084,"cache_hit":true}
+{"sequence":154,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:09.094414+00:00","elapsed_s":18.668771,"seconds":0.02582}
+{"sequence":155,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"begin","utc":"2026-12-04T09:18:09.105941+00:00","elapsed_s":18.680296}
+{"sequence":156,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"begin","utc":"2026-12-04T09:18:09.107345+00:00","elapsed_s":18.681702}
+{"sequence":157,"pid":2583,"scope":"phase4a","stage":"vllm.compile_cache_lookup","state":"end","utc":"2026-12-04T09:18:09.119977+00:00","elapsed_s":18.694331,"seconds":0.011258,"cache_hit":true}
+INFO 12-04 09:18:09 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 4.409 s
+{"sequence":158,"pid":2583,"scope":"phase4a","stage":"vllm.compile_or_cache","state":"end","utc":"2026-12-04T09:18:09.121458+00:00","elapsed_s":18.695811,"seconds":0.014122}
+INFO 12-04 09:18:09 [monitor.py:34] torch.compile takes 3.60 s in total
+INFO 12-04 09:18:10 [gpu_worker.py:298] Available KV cache memory: 2.55 GiB
+{"sequence":159,"pid":2583,"scope":"phase4a","stage":"vllm.memory_profile","state":"end","utc":"2026-12-04T09:18:11.260932+00:00","elapsed_s":20.835291,"seconds":10.642702}
+INFO 12-04 09:18:11 [kv_cache_utils.py:1087] GPU KV cache size: 23,872 tokens
+INFO 12-04 09:18:11 [kv_cache_utils.py:1091] Maximum concurrency for 768 tokens per request: 31.08x
+{"sequence":160,"pid":2583,"scope":"phase4a","stage":"vllm.kv_cache_allocate","state":"begin","utc":"2026-12-04T09:18:11.265408+00:00","elapsed_s":20.839767}
+{"sequence":161,"pid":2583,"scope":"phase4a","stage":"vllm.kv_cache_allocate","state":"end","utc":"2026-12-04T09:18:11.301027+00:00","elapsed_s":20.875391,"seconds":0.034251}
+{"sequence":162,"pid":2583,"scope":"phase4a","stage":"vllm.compile_and_warmup","state":"begin","utc":"2026-12-04T09:18:11.303712+00:00","elapsed_s":20.878071}
+{"sequence":163,"pid":2583,"scope":"phase4a","stage":"vllm.cuda_graph_capture","state":"begin","utc":"2026-12-04T09:18:11.305243+00:00","elapsed_s":20.879599}
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  43%|████▎     | 3/7 [00:00<00:00, 21.81it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  86%|████████▌ | 6/7 [00:00<00:00, 23.90it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 7/7 [00:00<00:00, 19.58it/s]
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/5 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  20%|██        | 1/5 [00:00<00:00,  8.75it/s]Capturing CUDA graphs (decode, FULL):  80%|████████  | 4/5 [00:00<00:00, 20.54it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 5/5 [00:00<00:00, 20.47it/s]
+INFO 12-04 09:18:12 [gpu_model_runner.py:3480] Graph capturing finished in 1 secs, took 0.07 GiB
+{"sequence":164,"pid":2583,"scope":"phase4a","stage":"vllm.cuda_graph_capture","state":"end","utc":"2026-12-04T09:18:12.559520+00:00","elapsed_s":22.133879,"seconds":1.252889}
+{"sequence":165,"pid":2583,"scope":"phase4a","stage":"vllm.compile_and_warmup","state":"end","utc":"2026-12-04T09:18:12.575641+00:00","elapsed_s":22.150005,"seconds":1.270635}
+INFO 12-04 09:18:12 [core.py:210] init engine (profile, create kv cache, warmup model) took 11.96 seconds
+INFO 12-04 09:18:12 [llm.py:306] Supported_tasks: ('generate',)
+{"sequence":166,"pid":2583,"scope":"phase4a","stage":"vllm.construct_engine","state":"end","utc":"2026-12-04T09:18:12.579430+00:00","elapsed_s":22.153783,"seconds":14.016257}
+{"sequence":167,"pid":2583,"scope":"phase4a","stage":"engine.initialize","state":"end","utc":"2026-12-04T09:18:12.580680+00:00","elapsed_s":22.155032,"seconds":17.712262}
+{"sequence":168,"pid":2583,"scope":"phase4a","stage":"first_request","state":"begin","utc":"2026-12-04T09:18:12.621864+00:00","elapsed_s":22.196235}
+WARNING 12-04 09:18:12 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":169,"pid":2583,"scope":"phase4a","stage":"first_request","state":"end","utc":"2026-12-04T09:18:12.861261+00:00","elapsed_s":22.435621,"seconds":0.237711}
+{"sequence":170,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:12.869183+00:00","elapsed_s":22.443549,"cell":"shape-32-32","trial":-1}
+WARNING 12-04 09:18:12 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:12 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:12 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:12 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":171,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:13.056325+00:00","elapsed_s":22.630684,"seconds":0.185671,"cell":"shape-32-32","trial":-1}
+{"sequence":172,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:13.060635+00:00","elapsed_s":22.634994,"cell":"shape-32-32","trial":0}
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":173,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:13.230757+00:00","elapsed_s":22.805112,"seconds":0.168608,"cell":"shape-32-32","trial":0}
+{"sequence":174,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:13.235119+00:00","elapsed_s":22.809479,"cell":"shape-32-32","trial":1}
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":175,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:13.420119+00:00","elapsed_s":22.994475,"seconds":0.183783,"cell":"shape-32-32","trial":1}
+{"sequence":176,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:13.425147+00:00","elapsed_s":22.999511,"cell":"shape-32-32","trial":2}
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":177,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:13.613864+00:00","elapsed_s":23.188227,"seconds":0.187156,"cell":"shape-32-32","trial":2}
+{"sequence":178,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:13.619220+00:00","elapsed_s":23.193595,"cell":"shape-128-32","trial":-1}
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":179,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:13.834208+00:00","elapsed_s":23.408577,"seconds":0.212886,"cell":"shape-128-32","trial":-1}
+{"sequence":180,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:13.839245+00:00","elapsed_s":23.413606,"cell":"shape-128-32","trial":0}
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":181,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:14.055191+00:00","elapsed_s":23.629547,"seconds":0.214428,"cell":"shape-128-32","trial":0}
+{"sequence":182,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:14.062153+00:00","elapsed_s":23.636514,"cell":"shape-128-32","trial":1}
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":183,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:14.256648+00:00","elapsed_s":23.831004,"seconds":0.192991,"cell":"shape-128-32","trial":1}
+{"sequence":184,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:14.261378+00:00","elapsed_s":23.835737,"cell":"shape-128-32","trial":2}
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":185,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:14.457963+00:00","elapsed_s":24.032325,"seconds":0.195265,"cell":"shape-128-32","trial":2}
+{"sequence":186,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:14.464832+00:00","elapsed_s":24.039199,"cell":"shape-512-32","trial":-1}
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":187,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:14.760513+00:00","elapsed_s":24.334874,"seconds":0.293827,"cell":"shape-512-32","trial":-1}
+{"sequence":188,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:14.768004+00:00","elapsed_s":24.342368,"cell":"shape-512-32","trial":0}
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":189,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:15.063229+00:00","elapsed_s":24.63759,"seconds":0.29378,"cell":"shape-512-32","trial":0}
+{"sequence":190,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:15.071555+00:00","elapsed_s":24.645921,"cell":"shape-512-32","trial":1}
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":191,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:15.357387+00:00","elapsed_s":24.931743,"seconds":0.284554,"cell":"shape-512-32","trial":1}
+{"sequence":192,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:15.362255+00:00","elapsed_s":24.936614,"cell":"shape-512-32","trial":2}
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":193,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:15.657849+00:00","elapsed_s":25.232221,"seconds":0.294167,"cell":"shape-512-32","trial":2}
+{"sequence":194,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:15.663479+00:00","elapsed_s":25.237841,"cell":"shape-128-64","trial":-1}
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":195,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:16.053073+00:00","elapsed_s":25.627434,"seconds":0.387784,"cell":"shape-128-64","trial":-1}
+{"sequence":196,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:16.058092+00:00","elapsed_s":25.63245,"cell":"shape-128-64","trial":0}
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":197,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:16.445477+00:00","elapsed_s":26.019839,"seconds":0.386159,"cell":"shape-128-64","trial":0}
+{"sequence":198,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:16.451124+00:00","elapsed_s":26.025488,"cell":"shape-128-64","trial":1}
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":199,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:16.836129+00:00","elapsed_s":26.410492,"seconds":0.383661,"cell":"shape-128-64","trial":1}
+{"sequence":200,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:16.842584+00:00","elapsed_s":26.41694,"cell":"shape-128-64","trial":2}
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":201,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:17.230078+00:00","elapsed_s":26.804439,"seconds":0.386333,"cell":"shape-128-64","trial":2}
+{"sequence":202,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:17.236129+00:00","elapsed_s":26.81049,"cell":"shape-128-256","trial":-1}
+WARNING 12-04 09:18:17 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:17 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:17 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:17 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":203,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:18.770339+00:00","elapsed_s":28.344702,"seconds":1.532878,"cell":"shape-128-256","trial":-1}
+{"sequence":204,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:18.776609+00:00","elapsed_s":28.350975,"cell":"shape-128-256","trial":0}
+WARNING 12-04 09:18:18 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:18 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:18 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:18 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":205,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:20.248452+00:00","elapsed_s":29.822814,"seconds":1.470578,"cell":"shape-128-256","trial":0}
+{"sequence":206,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:20.255603+00:00","elapsed_s":29.829968,"cell":"shape-128-256","trial":1}
+WARNING 12-04 09:18:20 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:20 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:20 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:20 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":207,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:21.814628+00:00","elapsed_s":31.388984,"seconds":1.55745,"cell":"shape-128-256","trial":1}
+{"sequence":208,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:18:21.820085+00:00","elapsed_s":31.394444,"cell":"shape-128-256","trial":2}
+WARNING 12-04 09:18:21 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:21 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:21 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:18:21 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":209,"pid":2583,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:18:23.302218+00:00","elapsed_s":32.876574,"seconds":1.480853,"cell":"shape-128-256","trial":2}
+{"sequence":210,"pid":2583,"scope":"phase4a","stage":"runner.complete","state":"end","utc":"2026-12-04T09:18:23.310899+00:00","elapsed_s":32.88527}
+[rank0]:[W1204 09:18:24.307223443 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

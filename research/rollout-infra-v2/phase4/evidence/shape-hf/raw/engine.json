@@ -1,0 +1,28 @@
+{
+  "attention": "sdpa",
+  "cache": "dynamic",
+  "engine_mode": "eager",
+  "elapsed_to_ready_s": 5.868712284999901,
+  "cache_after_engine": {
+    "CUDA_CACHE_PATH": {
+      "files": 5,
+      "bytes": 70926479,
+      "listing_sha256": "792eb0911a2538ba1aebd858b97ad08b0d17e9397fc50f484fef036084192f06"
+    },
+    "TRITON_CACHE_DIR": {
+      "files": 0,
+      "bytes": 0,
+      "listing_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "TORCHINDUCTOR_CACHE_DIR": {
+      "files": 0,
+      "bytes": 0,
+      "listing_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "VLLM_CACHE_ROOT": {
+      "files": 372,
+      "bytes": 9460333,
+      "listing_sha256": "8f6ebcfe1b7da63c20ad82bf24c347ef88ea9d90419fd4b1137b454ecd9c6e7a"
+    }
+  }
+}

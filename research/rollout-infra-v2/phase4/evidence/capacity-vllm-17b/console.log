@@ -1,0 +1,150 @@
+{"sequence":1,"pid":1742,"scope":"phase4a","stage":"runner.arguments","state":"end","utc":"2026-12-04T09:07:55.075150+00:00","elapsed_s":0.047652}
+{"sequence":2,"pid":1742,"scope":"phase4a","stage":"snapshot.list","state":"begin","utc":"2026-12-04T09:07:55.078953+00:00","elapsed_s":0.051466,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b"}
+{"sequence":3,"pid":1742,"scope":"phase4a","stage":"snapshot.list","state":"end","utc":"2026-12-04T09:07:55.080830+00:00","elapsed_s":0.053334,"seconds":0.000433,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b"}
+{"sequence":4,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:07:55.082388+00:00","elapsed_s":0.05489,"file":"config.json"}
+{"sequence":5,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:07:55.084487+00:00","elapsed_s":0.056988,"seconds":0.000751,"file":"config.json","bytes":726}
+{"sequence":6,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:07:55.085815+00:00","elapsed_s":0.058316,"file":"generation_config.json"}
+{"sequence":7,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:07:55.087731+00:00","elapsed_s":0.060232,"seconds":0.00046,"file":"generation_config.json","bytes":239}
+{"sequence":8,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:07:55.089062+00:00","elapsed_s":0.061564,"file":"tokenizer.json"}
+{"sequence":9,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:07:55.100010+00:00","elapsed_s":0.072515,"seconds":0.009719,"file":"tokenizer.json","bytes":11422654}
+{"sequence":10,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:07:55.101540+00:00","elapsed_s":0.074041,"file":"tokenizer_config.json"}
+{"sequence":11,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:07:55.103435+00:00","elapsed_s":0.075936,"seconds":0.000474,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":12,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:07:55.104739+00:00","elapsed_s":0.077238,"file":"merges.txt"}
+{"sequence":13,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:07:55.108336+00:00","elapsed_s":0.080837,"seconds":0.002499,"file":"merges.txt","bytes":1671853}
+{"sequence":14,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:07:55.110195+00:00","elapsed_s":0.0827,"file":"vocab.json"}
+{"sequence":15,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:07:55.115404+00:00","elapsed_s":0.08791,"seconds":0.003528,"file":"vocab.json","bytes":2776833}
+{"sequence":16,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:07:55.117138+00:00","elapsed_s":0.08964,"file":"model.safetensors.index.json"}
+{"sequence":17,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:07:55.118957+00:00","elapsed_s":0.091457,"seconds":0.000494,"file":"model.safetensors.index.json","bytes":25605}
+{"sequence":18,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:07:55.120413+00:00","elapsed_s":0.092915,"file":"model-00001-of-00002.safetensors"}
+{"sequence":19,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:07:58.823327+00:00","elapsed_s":3.795892,"seconds":3.701238,"file":"model-00001-of-00002.safetensors","bytes":3441185608}
+{"sequence":20,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T09:07:58.826344+00:00","elapsed_s":3.798858,"file":"model-00002-of-00002.safetensors"}
+{"sequence":21,"pid":1742,"scope":"phase4a","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T09:07:59.536258+00:00","elapsed_s":4.508763,"seconds":0.708099,"file":"model-00002-of-00002.safetensors","bytes":622329984}
+{"sequence":22,"pid":1742,"scope":"phase4a","stage":"packages.verify_pins","state":"begin","utc":"2026-12-04T09:07:59.538279+00:00","elapsed_s":4.510785}
+{"sequence":23,"pid":1742,"scope":"phase4a","stage":"packages.discover_distributions","state":"begin","utc":"2026-12-04T09:07:59.547249+00:00","elapsed_s":4.519755}
+{"sequence":24,"pid":1742,"scope":"phase4a","stage":"packages.discover_distributions","state":"end","utc":"2026-12-04T09:07:59.550668+00:00","elapsed_s":4.523168,"seconds":0.001159,"count":158}
+{"sequence":25,"pid":1742,"scope":"phase4a","stage":"packages.read_all_metadata","state":"begin","utc":"2026-12-04T09:07:59.552246+00:00","elapsed_s":4.52475}
+{"sequence":26,"pid":1742,"scope":"phase4a","stage":"packages.read_all_metadata","state":"end","utc":"2026-12-04T09:07:59.585089+00:00","elapsed_s":4.557595,"seconds":0.03133}
+{"sequence":27,"pid":1742,"scope":"phase4a","stage":"packages.verify_pins","state":"end","utc":"2026-12-04T09:07:59.587582+00:00","elapsed_s":4.560085,"seconds":0.047582}
+{"sequence":28,"pid":1742,"scope":"phase4a","stage":"torch.import","state":"begin","utc":"2026-12-04T09:07:59.589187+00:00","elapsed_s":4.561688}
+{"sequence":29,"pid":1742,"scope":"phase4a","stage":"torch.import","state":"end","utc":"2026-12-04T09:08:00.690854+00:00","elapsed_s":5.663357,"seconds":1.100104}
+{"sequence":30,"pid":1742,"scope":"phase4a","stage":"cuda.initialize","state":"begin","utc":"2026-12-04T09:08:00.696260+00:00","elapsed_s":5.668783}
+{"sequence":31,"pid":1742,"scope":"phase4a","stage":"cuda.initialize","state":"end","utc":"2026-12-04T09:08:01.755107+00:00","elapsed_s":6.727621,"seconds":1.056963}
+{"sequence":32,"pid":1742,"scope":"phase4a","stage":"tokenizer.import_and_load","state":"begin","utc":"2026-12-04T09:08:01.757406+00:00","elapsed_s":6.729914}
+{"sequence":33,"pid":1742,"scope":"phase4a","stage":"tokenizer.import_and_load","state":"end","utc":"2026-12-04T09:08:03.601844+00:00","elapsed_s":8.574349,"seconds":1.842814}
+{"sequence":34,"pid":1742,"scope":"phase4a","stage":"environment.publish_identity","state":"begin","utc":"2026-12-04T09:08:03.623192+00:00","elapsed_s":8.595695}
+{"sequence":35,"pid":1742,"scope":"phase4a","stage":"environment.publish_identity","state":"end","utc":"2026-12-04T09:08:03.631216+00:00","elapsed_s":8.603715,"seconds":0.006516}
+{"sequence":36,"pid":1742,"scope":"phase4a","stage":"engine.initialize","state":"begin","utc":"2026-12-04T09:08:03.632753+00:00","elapsed_s":8.605261}
+{"sequence":37,"pid":1742,"scope":"phase4a","stage":"vllm.import","state":"begin","utc":"2026-12-04T09:08:03.634459+00:00","elapsed_s":8.606969}
+INFO 12-04 09:08:03 [__init__.py:216] Automatically detected platform cuda.
+{"sequence":38,"pid":1742,"scope":"phase4a","stage":"vllm.import","state":"end","utc":"2026-12-04T09:08:05.654482+00:00","elapsed_s":10.626981,"seconds":2.01846}
+{"sequence":39,"pid":1742,"scope":"phase4a","stage":"vllm.init_instrumentation_imports","state":"begin","utc":"2026-12-04T09:08:05.658267+00:00","elapsed_s":10.630808}
+WARNING 12-04 09:08:07 [interface.py:381] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+{"sequence":40,"pid":1742,"scope":"phase4a","stage":"vllm.init_instrumentation_imports","state":"end","utc":"2026-12-04T09:08:08.157346+00:00","elapsed_s":13.129853,"seconds":2.497356}
+{"sequence":41,"pid":1742,"scope":"phase4a","stage":"vllm.construct_engine","state":"begin","utc":"2026-12-04T09:08:08.161963+00:00","elapsed_s":13.134478}
+INFO 12-04 09:08:08 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b] to model_path [/home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b]
+INFO 12-04 09:08:08 [arg_utils.py:504] HF_HUB_OFFLINE is True, replace model_id [/home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b] to model_path [/home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b]
+INFO 12-04 09:08:08 [utils.py:233] non-default args: {'skip_tokenizer_init': True, 'load_format': 'safetensors', 'dtype': 'float16', 'seed': 0, 'max_model_len': 768, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.64, 'max_num_batched_tokens': 2048, 'max_num_seqs': 8, 'disable_log_stats': True, 'enforce_eager': True, 'enable_chunked_prefill': True, 'generation_config': 'vllm', 'model': '/home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b'}
+INFO 12-04 09:08:08 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING 12-04 09:08:08 [model.py:1733] Casting torch.bfloat16 to torch.float16.
+INFO 12-04 09:08:08 [model.py:1510] Using max model len 768
+INFO 12-04 09:08:08 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=2048.
+INFO 12-04 09:08:08 [__init__.py:381] Cudagraph is disabled under eager mode
+INFO 12-04 09:08:08 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='/home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b', speculative_config=None, tokenizer='/home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b', skip_tokenizer_init=True, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=768, download_dir=None, load_format=safetensors, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":0,"local_cache_dir":null}
+{"sequence":42,"pid":1742,"scope":"phase4a","stage":"vllm.device_and_distributed","state":"begin","utc":"2026-12-04T09:08:08.496698+00:00","elapsed_s":13.4692}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-04 09:08:08 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+WARNING 12-04 09:08:08 [topk_topp_sampler.py:66] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+{"sequence":43,"pid":1742,"scope":"phase4a","stage":"vllm.device_and_distributed","state":"end","utc":"2026-12-04T09:08:08.805653+00:00","elapsed_s":13.778155,"seconds":0.305663}
+{"sequence":44,"pid":1742,"scope":"phase4a","stage":"vllm.weights_load","state":"begin","utc":"2026-12-04T09:08:08.809256+00:00","elapsed_s":13.781766}
+INFO 12-04 09:08:08 [gpu_model_runner.py:2602] Starting to load model /home/hp/phase3-local-vllm-0110-cu128/qwen3-1.7b...
+INFO 12-04 09:08:09 [gpu_model_runner.py:2634] Loading model from scratch...
+INFO 12-04 09:08:09 [cuda.py:366] Using Flash Attention backend on V1 engine.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.43it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.43it/s]
+
+INFO 12-04 09:08:10 [default_loader.py:267] Loading weights took 1.40 seconds
+INFO 12-04 09:08:11 [gpu_model_runner.py:2653] Model loading took 3.2152 GiB and 1.682575 seconds
+{"sequence":45,"pid":1742,"scope":"phase4a","stage":"vllm.weights_load","state":"end","utc":"2026-12-04T09:08:11.297667+00:00","elapsed_s":16.270166,"seconds":2.486926}
+{"sequence":46,"pid":1742,"scope":"phase4a","stage":"vllm.memory_profile","state":"begin","utc":"2026-12-04T09:08:11.299951+00:00","elapsed_s":16.272454}
+INFO 12-04 09:08:13 [gpu_worker.py:298] Available KV cache memory: 1.75 GiB
+{"sequence":47,"pid":1742,"scope":"phase4a","stage":"vllm.memory_profile","state":"end","utc":"2026-12-04T09:08:13.280483+00:00","elapsed_s":18.252987,"seconds":1.978909}
+INFO 12-04 09:08:13 [kv_cache_utils.py:1087] GPU KV cache size: 16,336 tokens
+INFO 12-04 09:08:13 [kv_cache_utils.py:1091] Maximum concurrency for 768 tokens per request: 21.27x
+{"sequence":48,"pid":1742,"scope":"phase4a","stage":"vllm.kv_cache_allocate","state":"begin","utc":"2026-12-04T09:08:13.284712+00:00","elapsed_s":18.257214}
+{"sequence":49,"pid":1742,"scope":"phase4a","stage":"vllm.kv_cache_allocate","state":"end","utc":"2026-12-04T09:08:13.305986+00:00","elapsed_s":18.278486,"seconds":0.019858}
+{"sequence":50,"pid":1742,"scope":"phase4a","stage":"vllm.compile_and_warmup","state":"begin","utc":"2026-12-04T09:08:13.307892+00:00","elapsed_s":18.2804}
+WARNING 12-04 09:08:13 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+{"sequence":51,"pid":1742,"scope":"phase4a","stage":"vllm.compile_and_warmup","state":"end","utc":"2026-12-04T09:08:13.350794+00:00","elapsed_s":18.323297,"seconds":0.041399}
+INFO 12-04 09:08:13 [core.py:210] init engine (profile, create kv cache, warmup model) took 2.05 seconds
+INFO 12-04 09:08:13 [llm.py:306] Supported_tasks: ('generate',)
+{"sequence":52,"pid":1742,"scope":"phase4a","stage":"vllm.construct_engine","state":"end","utc":"2026-12-04T09:08:13.354760+00:00","elapsed_s":18.327259,"seconds":5.191216}
+{"sequence":53,"pid":1742,"scope":"phase4a","stage":"engine.initialize","state":"end","utc":"2026-12-04T09:08:13.356633+00:00","elapsed_s":18.329134,"seconds":9.722193}
+{"sequence":54,"pid":1742,"scope":"phase4a","stage":"first_request","state":"begin","utc":"2026-12-04T09:08:13.382961+00:00","elapsed_s":18.355482}
+WARNING 12-04 09:08:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":55,"pid":1742,"scope":"phase4a","stage":"first_request","state":"end","utc":"2026-12-04T09:08:14.104685+00:00","elapsed_s":19.077186,"seconds":0.71962}
+{"sequence":56,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:08:14.112575+00:00","elapsed_s":19.085087,"cell":"baseline","trial":-1}
+WARNING 12-04 09:08:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":57,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:08:14.650437+00:00","elapsed_s":19.622943,"seconds":0.536329,"cell":"baseline","trial":-1}
+{"sequence":58,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:08:14.655576+00:00","elapsed_s":19.628084,"cell":"baseline","trial":0}
+WARNING 12-04 09:08:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":59,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:08:15.167661+00:00","elapsed_s":20.140162,"seconds":0.510745,"cell":"baseline","trial":0}
+{"sequence":60,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:08:15.173011+00:00","elapsed_s":20.145524,"cell":"baseline","trial":1}
+WARNING 12-04 09:08:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":61,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:08:15.716042+00:00","elapsed_s":20.688547,"seconds":0.541351,"cell":"baseline","trial":1}
+{"sequence":62,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:08:15.722956+00:00","elapsed_s":20.695462,"cell":"capacity-4","trial":-1}
+WARNING 12-04 09:08:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:15 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":63,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:08:18.150408+00:00","elapsed_s":23.122915,"seconds":2.425608,"cell":"capacity-4","trial":-1}
+{"sequence":64,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:08:18.158565+00:00","elapsed_s":23.13108,"cell":"capacity-4","trial":0}
+WARNING 12-04 09:08:18 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:18 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:18 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:18 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":65,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:08:20.619712+00:00","elapsed_s":25.592211,"seconds":2.459402,"cell":"capacity-4","trial":0}
+{"sequence":66,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:08:20.627093+00:00","elapsed_s":25.599598,"cell":"capacity-4","trial":1}
+WARNING 12-04 09:08:20 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:20 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:20 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:20 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":67,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:08:23.063284+00:00","elapsed_s":28.035784,"seconds":2.434732,"cell":"capacity-4","trial":1}
+{"sequence":68,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:08:23.071537+00:00","elapsed_s":28.04405,"cell":"capacity-8","trial":-1}
+WARNING 12-04 09:08:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":69,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:08:28.391805+00:00","elapsed_s":33.364305,"seconds":5.318665,"cell":"capacity-8","trial":-1}
+{"sequence":70,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:08:28.401153+00:00","elapsed_s":33.37367,"cell":"capacity-8","trial":0}
+WARNING 12-04 09:08:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:28 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":71,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:08:33.697261+00:00","elapsed_s":38.669761,"seconds":5.294342,"cell":"capacity-8","trial":0}
+{"sequence":72,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"begin","utc":"2026-12-04T09:08:33.706051+00:00","elapsed_s":38.678568,"cell":"capacity-8","trial":1}
+WARNING 12-04 09:08:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 12-04 09:08:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+{"sequence":73,"pid":1742,"scope":"phase4a","stage":"workload.execute","state":"end","utc":"2026-12-04T09:08:39.010270+00:00","elapsed_s":43.98277,"seconds":5.302152,"cell":"capacity-8","trial":1}
+{"sequence":74,"pid":1742,"scope":"phase4a","stage":"runner.complete","state":"end","utc":"2026-12-04T09:08:39.023157+00:00","elapsed_s":43.995672}
+[rank0]:[W1204 09:08:39.155761582 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

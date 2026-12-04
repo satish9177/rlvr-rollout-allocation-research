@@ -1,0 +1,10 @@
+2026-12-04T09:15:34Z
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP COMMAND
+2026/12/04 09:15:31.640, 802, 7109, 8151, 0
+2026/12/04 09:15:32.141, 802, 7109, 8151, 0
+2026/12/04 09:15:32.644, 802, 7109, 8151, 0
+2026/12/04 09:15:33.145, 758, 7153, 8151, 0
+{"sequence":33,"pid":2097,"scope":"phase4a","stage":"vllm.import","state":"begin","utc":"2026-12-04T09:10:43.269851+00:00","elapsed_s":10.363202}
+INFO 12-04 09:10:43 [__init__.py:216] Automatically detected platform cuda.
+{"sequence":34,"pid":2097,"scope":"phase4a","stage":"vllm.import","state":"end","utc":"2026-12-04T09:10:45.301474+00:00","elapsed_s":12.394817,"seconds":2.029904}
+{"sequence":35,"pid":2097,"scope":"phase4a","stage":"vllm.init_instrumentation_imports","state":"begin","utc":"2026-12-04T09:10:45.304285+00:00","elapsed_s":12.397643}
