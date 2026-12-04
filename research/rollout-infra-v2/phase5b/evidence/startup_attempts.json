@@ -1,0 +1,36 @@
+{
+  "attempts": [
+    {
+      "run_id": "phase5b-calibration-001",
+      "revision": "e9f34fcc3d0c1ac41bbaf37883ac16d170b6e747",
+      "last_operation": "git archive on the Windows promisor checkout",
+      "observed_processes": [
+        "bash research/rollout-infra-v2/phase5b/run_local.sh phase5b-calibration-001",
+        "/usr/lib/git-core/git remote-https origin https://github.com/satish9177/rlvr-rollout-allocation-research.git",
+        "/usr/lib/git-core/git-remote-https origin https://github.com/satish9177/rlvr-rollout-allocation-research.git"
+      ],
+      "intervention": "Terminated the Git remote helper after observing it blocked for at least 59 elapsed seconds.",
+      "console": [
+        "error: git-remote-https died of signal 15",
+        "fetch-pack: unexpected disconnect while reading sideband packet",
+        "fatal: early EOF",
+        "fatal: fetch-pack: invalid index-pack output",
+        "fatal: could not fetch 69295e2a1a74350bb02ce87a921304937b1815b9 from promisor remote",
+        "tar: This does not look like a tar archive",
+        "tar: Exiting with failure status due to previous errors"
+      ],
+      "exit": 1,
+      "generated_tokens": 0
+    },
+    {
+      "run_id": "phase5b-calibration-002",
+      "revision_short": "ec12626",
+      "last_operation": "Git source identity check before staging research/experiments/verifier.py",
+      "expected_blob": "2ed3d34bf6909565adb6ff390cc8d072cbb4fb9d",
+      "wsl_hash_without_windows_normalization": "0ed68a341f457e22abaf5a3bfd30069b303e808b",
+      "wsl_hash_with_core_autocrlf_true": "2ed3d34bf6909565adb6ff390cc8d072cbb4fb9d",
+      "exit": 1,
+      "generated_tokens": 0
+    }
+  ]
+}

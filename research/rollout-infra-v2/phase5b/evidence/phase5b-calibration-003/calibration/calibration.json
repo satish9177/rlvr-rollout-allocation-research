@@ -1,0 +1,75 @@
+{
+  "selected_cap": null,
+  "cells": [
+    {
+      "cap": 32,
+      "seconds": 126.388998797,
+      "groups": 32,
+      "responses": 128,
+      "informative": 0,
+      "correct": 0,
+      "parseable": 0,
+      "compliant": 0,
+      "cap_stops": 128,
+      "tokens": 4096,
+      "criteria": {
+        "informative": false,
+        "parseable": false,
+        "cap_stops": false
+      },
+      "passed": false
+    },
+    {
+      "cap": 48,
+      "seconds": 170.494152046,
+      "groups": 32,
+      "responses": 128,
+      "informative": 0,
+      "correct": 0,
+      "parseable": 0,
+      "compliant": 0,
+      "cap_stops": 128,
+      "tokens": 6144,
+      "criteria": {
+        "informative": false,
+        "parseable": false,
+        "cap_stops": false
+      },
+      "passed": false
+    },
+    {
+      "cap": 64,
+      "seconds": 249.808767569,
+      "groups": 32,
+      "responses": 128,
+      "informative": 0,
+      "correct": 0,
+      "parseable": 0,
+      "compliant": 0,
+      "cap_stops": 128,
+      "tokens": 8192,
+      "criteria": {
+        "informative": false,
+        "parseable": false,
+        "cap_stops": false
+      },
+      "passed": false
+    }
+  ],
+  "policy": {
+    "version": 0,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "70fab4bb199b0b180f9c4a49463fbeb155628ef69c2cf571ac5ab00368dad1d9"
+  },
+  "generated_tokens": 18432,
+  "elapsed_s": 552.5921460300001,
+  "memory": {
+    "free": 4932501504,
+    "total": 8546484224,
+    "peak_allocated": 2425043968,
+    "peak_reserved": 2445279232,
+    "peak_rss_kib": 5328764,
+    "guest_available_kib": 15718820
+  },
+  "prompt_digest": "b5591d8262c635b9c0fe8f58383dfa679e662992e8f3a087f94edecd60f0be12"
+}

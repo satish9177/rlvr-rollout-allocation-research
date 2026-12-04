@@ -1,0 +1,33 @@
+{"sequence":1,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.list","state":"begin","utc":"2026-12-04T16:11:05.050305+00:00","elapsed_s":5.241476,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":2,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.list","state":"end","utc":"2026-12-04T16:11:05.052793+00:00","elapsed_s":5.243966,"seconds":0.000527,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":3,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T16:11:05.054580+00:00","elapsed_s":5.245759,"file":"config.json"}
+{"sequence":4,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T16:11:05.057099+00:00","elapsed_s":5.248265,"seconds":0.000468,"file":"config.json","bytes":726}
+{"sequence":5,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T16:11:05.058559+00:00","elapsed_s":5.249734,"file":"generation_config.json"}
+{"sequence":6,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T16:11:05.060734+00:00","elapsed_s":5.251903,"seconds":0.000525,"file":"generation_config.json","bytes":239}
+{"sequence":7,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T16:11:05.062106+00:00","elapsed_s":5.253274,"file":"tokenizer.json"}
+{"sequence":8,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T16:11:05.075752+00:00","elapsed_s":5.266922,"seconds":0.012387,"file":"tokenizer.json","bytes":11422654}
+{"sequence":9,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T16:11:05.077625+00:00","elapsed_s":5.2688,"file":"tokenizer_config.json"}
+{"sequence":10,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T16:11:05.081599+00:00","elapsed_s":5.272769,"seconds":0.00083,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":11,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T16:11:05.083891+00:00","elapsed_s":5.275137,"file":"merges.txt"}
+{"sequence":12,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T16:11:05.088757+00:00","elapsed_s":5.279926,"seconds":0.002717,"file":"merges.txt","bytes":1671853}
+{"sequence":13,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T16:11:05.090759+00:00","elapsed_s":5.281933,"file":"vocab.json"}
+{"sequence":14,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T16:11:05.097037+00:00","elapsed_s":5.28822,"seconds":0.004337,"file":"vocab.json","bytes":2776833}
+{"sequence":15,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-04T16:11:05.099618+00:00","elapsed_s":5.290791,"file":"model.safetensors"}
+{"sequence":16,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-04T16:11:06.611862+00:00","elapsed_s":6.803041,"seconds":1.510363,"file":"model.safetensors","bytes":1503300328}
+{"sequence":17,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"cuda.initialize","state":"begin","utc":"2026-12-04T16:11:06.618290+00:00","elapsed_s":6.809461}
+{"sequence":18,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"cuda.initialize","state":"end","utc":"2026-12-04T16:11:07.687759+00:00","elapsed_s":7.878942,"seconds":1.067977}
+{"sequence":19,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"hf.load_weights","state":"begin","utc":"2026-12-04T16:11:08.100057+00:00","elapsed_s":8.291241,"dtype":"torch.float32"}
+{"sequence":20,"pid":563,"scope":"phase5b-hf-fp32-feasibility-v1","stage":"hf.load_weights","state":"end","utc":"2026-12-04T16:11:10.915492+00:00","elapsed_s":11.106659,"seconds":2.81306,"dtype":"torch.float32"}
+{"cap": 32, "groups": 8, "responses": 32, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 32, "tokens": 1024}
+{"cap": 32, "groups": 16, "responses": 64, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 64, "tokens": 2048}
+{"cap": 32, "groups": 24, "responses": 96, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 96, "tokens": 3072}
+{"cap": 32, "groups": 32, "responses": 128, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 128, "tokens": 4096}
+{"cap": 48, "groups": 8, "responses": 32, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 32, "tokens": 1536}
+{"cap": 48, "groups": 16, "responses": 64, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 64, "tokens": 3072}
+{"cap": 48, "groups": 24, "responses": 96, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 96, "tokens": 4608}
+{"cap": 48, "groups": 32, "responses": 128, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 128, "tokens": 6144}
+{"cap": 64, "groups": 8, "responses": 32, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 32, "tokens": 2048}
+{"cap": 64, "groups": 16, "responses": 64, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 64, "tokens": 4096}
+{"cap": 64, "groups": 24, "responses": 96, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 96, "tokens": 6144}
+{"cap": 64, "groups": 32, "responses": 128, "informative": 0, "correct": 0, "parseable": 0, "compliant": 0, "cap_stops": 128, "tokens": 8192}
+Selected cap: None

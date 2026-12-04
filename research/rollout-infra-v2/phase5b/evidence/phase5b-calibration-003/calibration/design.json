@@ -1,0 +1,13 @@
+{
+  "version": "phase5b-hf-fp32-feasibility-v1",
+  "manifest_sha256": "919a0d1b8a3d3b6c82a22bedb6e1710ff374577e856dcddcf93a0360fd8b9b70",
+  "stage": "development_calibration",
+  "caps": [
+    32,
+    48,
+    64
+  ],
+  "wall_limit_s": 5400,
+  "token_limit": 18432,
+  "adapter": "frozen_base"
+}

@@ -1,0 +1,253 @@
+{
+  "selected_cap": null,
+  "panels": [
+    {
+      "cap": 32,
+      "groups": 32,
+      "responses": 128,
+      "informative": 0,
+      "correct": 0,
+      "parseable": 0,
+      "compliant": 0,
+      "cap_stops": 128,
+      "tokens": 4096,
+      "criteria": {
+        "informative": false,
+        "parseable": false,
+        "cap_stops": false
+      },
+      "passed": false
+    },
+    {
+      "cap": 48,
+      "groups": 32,
+      "responses": 128,
+      "informative": 0,
+      "correct": 0,
+      "parseable": 0,
+      "compliant": 0,
+      "cap_stops": 128,
+      "tokens": 6144,
+      "criteria": {
+        "informative": false,
+        "parseable": false,
+        "cap_stops": false
+      },
+      "passed": false
+    },
+    {
+      "cap": 64,
+      "groups": 32,
+      "responses": 128,
+      "informative": 0,
+      "correct": 0,
+      "parseable": 0,
+      "compliant": 0,
+      "cap_stops": 128,
+      "tokens": 8192,
+      "criteria": {
+        "informative": false,
+        "parseable": false,
+        "cap_stops": false
+      },
+      "passed": false
+    }
+  ],
+  "breakdown": {
+    "32": {
+      "by_family": {
+        "linear_equation": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 1024
+        },
+        "modular": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 1024
+        },
+        "precedence": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 1024
+        },
+        "signed_fraction": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 1024
+        }
+      },
+      "grading_status": {
+        "missing": 127,
+        "invalid": 1
+      },
+      "grading_by_finish": {
+        "eos": {},
+        "cap": {
+          "missing": 127,
+          "invalid": 1
+        }
+      },
+      "generation_s": 125.90404494199979,
+      "verification_s": 0.0034745879999604767,
+      "min_free_device_bytes": 4940890112,
+      "peak_allocated_device_bytes": 2416882688,
+      "peak_reserved_device_bytes": 2436890624,
+      "min_guest_available_kib": 15681000,
+      "max_worker_rss_kib": 5328764
+    },
+    "48": {
+      "by_family": {
+        "linear_equation": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 1536
+        },
+        "modular": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 1536
+        },
+        "precedence": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 1536
+        },
+        "signed_fraction": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 1536
+        }
+      },
+      "grading_status": {
+        "missing": 128
+      },
+      "grading_by_finish": {
+        "eos": {},
+        "cap": {
+          "missing": 128
+        }
+      },
+      "generation_s": 169.960395446,
+      "verification_s": 0.0040023679999308115,
+      "min_free_device_bytes": 4934598656,
+      "peak_allocated_device_bytes": 2420963328,
+      "peak_reserved_device_bytes": 2443182080,
+      "min_guest_available_kib": 15719180,
+      "max_worker_rss_kib": 5328764
+    },
+    "64": {
+      "by_family": {
+        "linear_equation": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 2048
+        },
+        "modular": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 2048
+        },
+        "precedence": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 2048
+        },
+        "signed_fraction": {
+          "groups": 8,
+          "responses": 32,
+          "informative": 0,
+          "correct": 0,
+          "parseable": 0,
+          "compliant": 0,
+          "cap_stops": 32,
+          "tokens": 2048
+        }
+      },
+      "grading_status": {
+        "missing": 128
+      },
+      "grading_by_finish": {
+        "eos": {},
+        "cap": {
+          "missing": 128
+        }
+      },
+      "generation_s": 249.2980523750001,
+      "verification_s": 0.0044107809994784475,
+      "min_free_device_bytes": 4932501504,
+      "peak_allocated_device_bytes": 2425043968,
+      "peak_reserved_device_bytes": 2445279232,
+      "min_guest_available_kib": 15690720,
+      "max_worker_rss_kib": 5328764
+    }
+  },
+  "prefixes": {
+    "32": {
+      "matching": 128,
+      "compared": 128,
+      "against_cap": 64
+    },
+    "48": {
+      "matching": 128,
+      "compared": 128,
+      "against_cap": 64
+    }
+  },
+  "max_capture_comparison_error": 2.039829269051552e-06
+}
