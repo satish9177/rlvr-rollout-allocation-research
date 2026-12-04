@@ -1,0 +1,7 @@
+2026-12-04T17:46:28Z
+job_id	name	created	status	runtime
+6b12fbe45f905d9800566344	phase5c-002-b-confirm	2026-12-04 17:44:04	ERROR	1m 35s
+6b12fb6c5f905d980056613b	phase5c-002-c-confirm	2026-12-04 17:42:04	ERROR	1m 42s
+6b12fb6adccc34da944e71b5	phase5c-002-b-confirm	2026-12-04 17:42:02	ERROR	36s
+6b12fb685f905d9800566130	phase5c-002-a-infra	2026-12-04 17:42:00	COMPLETED	1m 26s
+6b12f695dccc34da944e636e	phase5c-a100-001	2026-12-04 17:21:25	ERROR	3m 41s

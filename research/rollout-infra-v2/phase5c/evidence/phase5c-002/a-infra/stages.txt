@@ -1,0 +1,8 @@
+qualify-v0 start 2026-12-04T17:42:26Z
+qualify-v0 exit=0 2026-12-04T17:42:40Z
+qualify-synthetic start 2026-12-04T17:42:40Z
+qualify-synthetic exit=0 2026-12-04T17:42:55Z
+infra-first start 2026-12-04T17:42:55Z
+infra-first exit=0 2026-12-04T17:43:13Z
+infra-resume start 2026-12-04T17:43:13Z
+infra-resume exit=0 2026-12-04T17:43:26Z

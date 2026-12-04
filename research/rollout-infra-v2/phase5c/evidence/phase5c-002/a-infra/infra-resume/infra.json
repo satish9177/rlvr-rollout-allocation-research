@@ -1,0 +1,37 @@
+{
+  "phase": "resume",
+  "cap": 64,
+  "same_draws": true,
+  "update": {
+    "gradient_l2_preclip": 0.6330961585044861,
+    "parameter_delta_l2": 0.019921728211584153,
+    "autograd_forward_s": 0.1745590060018003,
+    "backward_s": 0.0982741900079418,
+    "optimizer_s": 0.01895559098920785
+  },
+  "policy": {
+    "version": 2,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "07c78845aa927f895bd577cd683fe0b82b8df5d695a4160e5bc21ba757cbcd5a"
+  },
+  "original_policy": {
+    "version": 2,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "07c78845aa927f895bd577cd683fe0b82b8df5d695a4160e5bc21ba757cbcd5a"
+  },
+  "identical_policy": true,
+  "max_adapter_diff": 0.0,
+  "max_moment_diff": 0.0,
+  "memory": {
+    "free": 81914691584,
+    "total": 85094825984,
+    "peak_allocated": 2577698304,
+    "peak_reserved": 2636120064,
+    "peak_rss_kib": 5402068,
+    "guest_available_kib": 1050302872
+  },
+  "passed": true,
+  "generated_tokens": 50,
+  "elapsed_s": 8.732240898010787,
+  "trainable": 327680
+}

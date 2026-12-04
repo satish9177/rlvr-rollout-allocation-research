@@ -1,0 +1,21 @@
+{
+  "queried_utc": "2026-12-04T17:46:31.474782+00:00",
+  "credits": {
+    "balanceUsd": 12.499996000000001,
+    "billingMode": "prepaid",
+    "balances": [
+      {
+        "name": "Free coupon hfxlexsi-hackathon-2026-participants",
+        "type": "granted",
+        "balanceUsd": 11,
+        "expiresAt": "2026-12-04T18:00:00.000Z"
+      },
+      {
+        "name": "PRO Included Credits (monthly)",
+        "type": "granted",
+        "balanceUsd": 1.4999959999999999,
+        "expiresAt": "2027-01-01T00:00:00.000Z"
+      }
+    ]
+  }
+}
