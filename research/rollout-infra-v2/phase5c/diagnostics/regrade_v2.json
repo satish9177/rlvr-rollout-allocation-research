@@ -1,0 +1,498 @@
+{
+  "note": "Diagnostic only. Archived development responses regraded after the V2 freeze; not admission evidence.",
+  "verifier": "phase5c-exact-arithmetic-statements-v2",
+  "cells": {
+    "phase5c-a100-001 answer-only": {
+      "32": {
+        "groups": 32,
+        "v1_informative": 6,
+        "v2_informative": 6,
+        "v1_parseable": 94,
+        "v2_parseable": 120,
+        "v1_correct": 12,
+        "v2_correct": 13,
+        "responses": 128,
+        "cap_stops": 4
+      },
+      "48": {
+        "groups": 32,
+        "v1_informative": 7,
+        "v2_informative": 7,
+        "v1_parseable": 95,
+        "v2_parseable": 121,
+        "v1_correct": 13,
+        "v2_correct": 14,
+        "responses": 128,
+        "cap_stops": 3
+      },
+      "64": {
+        "groups": 32,
+        "v1_informative": 7,
+        "v2_informative": 9,
+        "v1_parseable": 95,
+        "v2_parseable": 123,
+        "v1_correct": 13,
+        "v2_correct": 16,
+        "responses": 128,
+        "cap_stops": 1
+      }
+    },
+    "phase5b-calibration-003 original": {
+      "32": {
+        "groups": 32,
+        "v1_informative": 0,
+        "v2_informative": 0,
+        "v1_parseable": 0,
+        "v2_parseable": 0,
+        "v1_correct": 0,
+        "v2_correct": 0,
+        "responses": 128,
+        "cap_stops": 128
+      },
+      "48": {
+        "groups": 32,
+        "v1_informative": 0,
+        "v2_informative": 0,
+        "v1_parseable": 0,
+        "v2_parseable": 0,
+        "v1_correct": 0,
+        "v2_correct": 0,
+        "responses": 128,
+        "cap_stops": 128
+      },
+      "64": {
+        "groups": 32,
+        "v1_informative": 0,
+        "v2_informative": 0,
+        "v1_parseable": 0,
+        "v2_parseable": 0,
+        "v1_correct": 0,
+        "v2_correct": 0,
+        "responses": 128,
+        "cap_stops": 128
+      }
+    }
+  },
+  "changed_at_cap_64": [
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-modular-1-00",
+      "expected": "12",
+      "text": "Answer: 52 + 68 = 120, and 120 modulo 18 is 12 (since 18*6=108 and 120-108=12). So the least nonnegative remainder is 12.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        true,
+        "12"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-modular-1-02",
+      "expected": "2",
+      "text": "Answer: 68 + 69 = 137, 137 modulo 9 is 137 - 9*15 = 137 - 135 = 2. So the least nonnegative remainder is 2. Answer: 2.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        true,
+        "2"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-1-01",
+      "expected": "-14",
+      "text": "Answer: 16 - 6 * 5. An exact fraction is allowed.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        true,
+        "-14"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-2-00",
+      "expected": "-89",
+      "text": "Answer: <18>.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "18"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-2-00",
+      "expected": "-89",
+      "text": "Answer: <8>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "8"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-2-00",
+      "expected": "-89",
+      "text": "Answer: <7>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "7"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-2-01",
+      "expected": "144",
+      "text": "Answer: <20>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "20"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-2-01",
+      "expected": "144",
+      "text": "Answer: <12>.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "12"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-2-01",
+      "expected": "144",
+      "text": "Answer: <32>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "32"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-2-02",
+      "expected": "-19",
+      "text": "Answer: <28>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "28"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-2-03",
+      "expected": "-196",
+      "text": "Answer: <0.5>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "1/2"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-2-03",
+      "expected": "-196",
+      "text": "Answer: <6>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "6"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-precedence-2-03",
+      "expected": "-196",
+      "text": "Answer: <17/3>.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "17/3"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-signed_fraction-1-00",
+      "expected": "-1/5",
+      "text": "Answer: <7/10>.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "7/10"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-signed_fraction-1-01",
+      "expected": "10/7",
+      "text": "Answer: <3/7>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "3/7"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-signed_fraction-1-03",
+      "expected": "9/11",
+      "text": "Answer: <11/11>. An exact fraction is allowed.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "1"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-signed_fraction-2-00",
+      "expected": "-1/12",
+      "text": "Answer: <0.333333>.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "333333/1000000"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-1-00",
+      "expected": "1/3",
+      "text": "Answer: <3/1>.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "3"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-1-00",
+      "expected": "1/3",
+      "text": "Answer: <1>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "1"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-1-01",
+      "expected": "29/11",
+      "text": "Answer: <12>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "12"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-1-01",
+      "expected": "29/11",
+      "text": "Answer: <12>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "12"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-1-02",
+      "expected": "-10/3",
+      "text": "Answer: <10>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "10"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-1-02",
+      "expected": "-10/3",
+      "text": "Answer: <3>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "3"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-1-02",
+      "expected": "-10/3",
+      "text": "Answer: <4>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "4"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-1-03",
+      "expected": "-1/3",
+      "text": "Answer: <2>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "2"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-2-01",
+      "expected": "-91/6",
+      "text": "Answer: <12>.",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "12"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-2-01",
+      "expected": "-91/6",
+      "text": "Answer: <0.15>",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "3/20"
+      ]
+    },
+    {
+      "source": "phase5c-a100-001 answer-only",
+      "id": "development-linear_equation-2-02",
+      "expected": "-4",
+      "text": "Answer: $x = 11$",
+      "v1": [
+        "invalid",
+        false
+      ],
+      "v2": [
+        "parsed",
+        false,
+        "11"
+      ]
+    }
+  ]
+}
