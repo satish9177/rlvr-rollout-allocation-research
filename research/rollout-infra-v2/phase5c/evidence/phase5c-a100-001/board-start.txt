@@ -1,0 +1,6 @@
+2026-12-04T17:21:40Z
+name, driver_version, compute_cap, memory.total [MiB], memory.free [MiB]
+NVIDIA A100-SXM4-80GB, 595.112.13, 8.0, 81920 MiB, 81153 MiB
+3.11.13 | packaged by conda-forge | (main, Jun  4 2025, 14:48:23) [GCC 13.3.0]
+2.8.0+cu128 12.8
+setup_done 2026-12-04T17:21:52Z

@@ -1,0 +1,301 @@
+{
+  "version": "phase5c-hf-fp32-recovered-learning-v1",
+  "workload": "hf-arithmetic-answer-only-v1",
+  "workload_sha256": "ec4c33d5f21df95c1cccee44795444b65b73689d47efc957ce35f99d326d515d",
+  "selected_cap": null,
+  "cells": [
+    {
+      "cap": 32,
+      "groups": 32,
+      "responses": 128,
+      "informative": 6,
+      "correct": 12,
+      "parseable": 94,
+      "compliant": 1,
+      "cap_stops": 4,
+      "tokens": 1311,
+      "criteria": {
+        "informative": false,
+        "parseable": false,
+        "cap_stops": true
+      },
+      "passed": false
+    },
+    {
+      "cap": 48,
+      "groups": 32,
+      "responses": 128,
+      "informative": 7,
+      "correct": 13,
+      "parseable": 95,
+      "compliant": 1,
+      "cap_stops": 3,
+      "tokens": 1366,
+      "criteria": {
+        "informative": false,
+        "parseable": false,
+        "cap_stops": true
+      },
+      "passed": false
+    },
+    {
+      "cap": 64,
+      "groups": 32,
+      "responses": 128,
+      "informative": 7,
+      "correct": 13,
+      "parseable": 95,
+      "compliant": 1,
+      "cap_stops": 1,
+      "tokens": 1413,
+      "criteria": {
+        "informative": false,
+        "parseable": false,
+        "cap_stops": true
+      },
+      "passed": false
+    }
+  ],
+  "prefix_checks": [
+    {
+      "id": "development-modular-1-00",
+      "draw": 0,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-00",
+      "draw": 1,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-00",
+      "draw": 2,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-00",
+      "draw": 3,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-01",
+      "draw": 0,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-01",
+      "draw": 1,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-01",
+      "draw": 2,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-01",
+      "draw": 3,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-02",
+      "draw": 0,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-02",
+      "draw": 1,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-02",
+      "draw": 2,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-02",
+      "draw": 3,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-03",
+      "draw": 0,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-03",
+      "draw": 1,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-03",
+      "draw": 2,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-1-03",
+      "draw": 3,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-00",
+      "draw": 0,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-00",
+      "draw": 1,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-00",
+      "draw": 2,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-00",
+      "draw": 3,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-01",
+      "draw": 0,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-01",
+      "draw": 1,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-01",
+      "draw": 2,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-01",
+      "draw": 3,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-02",
+      "draw": 0,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-02",
+      "draw": 1,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-02",
+      "draw": 2,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-02",
+      "draw": 3,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-03",
+      "draw": 0,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-03",
+      "draw": 1,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-03",
+      "draw": 2,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    },
+    {
+      "id": "development-modular-2-03",
+      "draw": 3,
+      "equal_ids": true,
+      "equal_truncated": true,
+      "max_logp_diff": 0.0
+    }
+  ],
+  "policy": {
+    "version": 0,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "70fab4bb199b0b180f9c4a49463fbeb155628ef69c2cf571ac5ab00368dad1d9"
+  },
+  "generated_tokens": 1691,
+  "prompt_digest": "30b2a048c67fcb93a6787a187fa4fbb58023382f3d7669136b99b2d64a1d60bc",
+  "elapsed_s": 57.53038673798437,
+  "memory": {
+    "free": 82116018176,
+    "total": 85094825984,
+    "peak_allocated": 2425298432,
+    "peak_reserved": 2443182080,
+    "peak_rss_kib": 5402700,
+    "guest_available_kib": 1048240244
+  }
+}

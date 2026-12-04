@@ -1,0 +1,5 @@
+screen start 2026-12-04T17:21:52Z
+screen exit=0 2026-12-04T17:24:06Z
+confirm start 2026-12-04T17:24:06Z
+confirm exit=42 2026-12-04T17:25:08Z
+STOPPED at confirm (exit 42)

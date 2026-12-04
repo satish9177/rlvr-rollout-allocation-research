@@ -15,7 +15,7 @@ active=0
 
 sync_now() {
     if [[ -n ${PHASE5C_SYNC_REPO:-} ]]; then
-        "$py" -B "$here/sync.py" "$out" "$PHASE5C_SYNC_REPO" "$PHASE5C_SYNC_PATH" once || true
+        HF_HUB_OFFLINE=0 "$py" -B "$here/sync.py" "$out" "$PHASE5C_SYNC_REPO" "$PHASE5C_SYNC_PATH" once || true
     fi
 }
 
