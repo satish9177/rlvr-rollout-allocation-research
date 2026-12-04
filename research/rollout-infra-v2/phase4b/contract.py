@@ -74,7 +74,7 @@ def score_delta(reference, candidate):
                 passed=maximum <= MAX_ERROR and average <= MEAN_ERROR)
 
 
-def validate_records(rows, policy, expected, eos_ids):
+def validate_records(rows, policy, expected, eos_ids, *, cap=CAP):
     """Validate the exact controller request plan before trusting scores or rewards."""
     if len(rows) != len(expected) or len({r['request_id'] for r in rows}) != len(expected):
         raise ValueError('Incomplete or duplicate rollout records')
@@ -85,11 +85,12 @@ def validate_records(rows, policy, expected, eos_ids):
         if any(row.get(key) != value for key, value in request.items()):
             raise ValueError('Rollout does not match the controller request')
         ids = row['generated_ids']
-        if (not 0 < len(ids) <= CAP or any(type(x) is not int or x < 0 for x in ids)
+        if (not 0 < len(ids) <= cap or any(type(x) is not int or x < 0 for x in ids)
                 or any(x in eos_ids for x in ids[:-1])):
             raise ValueError('Invalid generated tokens or EOS position')
         finish = row['finish_reason']
-        if not ((finish == 'length' and len(ids) == CAP and ids[-1] not in eos_ids)
+        # V1 checks the length cap first, including when EOS lands on that step.
+        if not ((finish == 'length' and len(ids) == cap)
                 or (finish == 'stop' and ids[-1] in eos_ids)):
             raise ValueError('Rollout does not satisfy the frozen stopping rule')
         for key in ('behavior_logp', 'engine_logp', 'raw_logp'):

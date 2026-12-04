@@ -1,0 +1,2 @@
+start_unix=1796396298.996773431 timeout_s=235 kill_grace_s=5 host_available_kib=17639508
+end_unix=1796396306.924020240 exit=42 free_after_mib=7910 after_sample_unix=1796396306.956135817

@@ -1,0 +1,354 @@
+{
+  "version": "phase4e-integrate-v1",
+  "cap": 32,
+  "groups_limit": 8,
+  "token_limit": 2048,
+  "optimizer_steps": 1,
+  "precision": "float16",
+  "reduced_precision_reduction": false,
+  "temperature": 1,
+  "prefix_cache": false,
+  "reward": "phase4d-exact-arithmetic-answer-v1",
+  "suffix": " Reply with one short line in this format: Answer: <number>. An exact fraction is allowed. Do not include any explanation.",
+  "qualification": [
+    {
+      "id": "q0",
+      "question": "Calculate 81 − 26."
+    },
+    {
+      "id": "q1",
+      "question": "Calculate 16 × 7."
+    },
+    {
+      "id": "q2",
+      "question": "Evaluate 8 + 9 × 4."
+    },
+    {
+      "id": "q3",
+      "question": "Evaluate (31 − 12) × 4 + 5."
+    },
+    {
+      "id": "q4",
+      "question": "Give the exact value of 7/12 + 5/18."
+    },
+    {
+      "id": "q5",
+      "question": "What is 97 − 38 + 12?"
+    },
+    {
+      "id": "q6",
+      "question": "A box holds 9 pens. There are 7 full boxes and 4 loose pens. How many pens are there?"
+    },
+    {
+      "id": "q7",
+      "question": "Evaluate 144 ÷ 12 + 7."
+    }
+  ],
+  "preflight": [
+    {
+      "request_id": "pre-w1-q0",
+      "prompt_name": "q0",
+      "width": 1,
+      "seed": 91000
+    },
+    {
+      "request_id": "pre-w1-q1",
+      "prompt_name": "q1",
+      "width": 1,
+      "seed": 91001
+    },
+    {
+      "request_id": "pre-w1-q2",
+      "prompt_name": "q2",
+      "width": 1,
+      "seed": 91002
+    },
+    {
+      "request_id": "pre-w1-q3",
+      "prompt_name": "q3",
+      "width": 1,
+      "seed": 91003
+    },
+    {
+      "request_id": "pre-w1-q4",
+      "prompt_name": "q4",
+      "width": 1,
+      "seed": 91004
+    },
+    {
+      "request_id": "pre-w1-q5",
+      "prompt_name": "q5",
+      "width": 1,
+      "seed": 91005
+    },
+    {
+      "request_id": "pre-w1-q6",
+      "prompt_name": "q6",
+      "width": 1,
+      "seed": 91006
+    },
+    {
+      "request_id": "pre-w1-q7",
+      "prompt_name": "q7",
+      "width": 1,
+      "seed": 91007
+    },
+    {
+      "request_id": "pre-w4-q0",
+      "prompt_name": "q0",
+      "width": 4,
+      "seed": 91008
+    },
+    {
+      "request_id": "pre-w4-q1",
+      "prompt_name": "q1",
+      "width": 4,
+      "seed": 91009
+    },
+    {
+      "request_id": "pre-w4-q2",
+      "prompt_name": "q2",
+      "width": 4,
+      "seed": 91010
+    },
+    {
+      "request_id": "pre-w4-q3",
+      "prompt_name": "q3",
+      "width": 4,
+      "seed": 91011
+    },
+    {
+      "request_id": "pre-w4-q4",
+      "prompt_name": "q4",
+      "width": 4,
+      "seed": 91012
+    },
+    {
+      "request_id": "pre-w4-q5",
+      "prompt_name": "q5",
+      "width": 4,
+      "seed": 91013
+    },
+    {
+      "request_id": "pre-w4-q6",
+      "prompt_name": "q6",
+      "width": 4,
+      "seed": 91014
+    },
+    {
+      "request_id": "pre-w4-q7",
+      "prompt_name": "q7",
+      "width": 4,
+      "seed": 91015
+    }
+  ],
+  "training": [
+    {
+      "id": "r0",
+      "question": "Evaluate 13 + 6 × 7.",
+      "answer": "55",
+      "seeds": [
+        91100,
+        91101,
+        91102,
+        91103
+      ]
+    },
+    {
+      "id": "r1",
+      "question": "Evaluate (47 − 19) × 3 + 8.",
+      "answer": "92",
+      "seeds": [
+        91104,
+        91105,
+        91106,
+        91107
+      ]
+    },
+    {
+      "id": "r2",
+      "question": "Give the exact value of 5/8 + 7/12.",
+      "answer": "29/24",
+      "seeds": [
+        91108,
+        91109,
+        91110,
+        91111
+      ]
+    },
+    {
+      "id": "r3",
+      "question": "A tray holds 8 muffins. Four trays are full and 7 muffins are sold. How many remain?",
+      "answer": "25",
+      "seeds": [
+        91112,
+        91113,
+        91114,
+        91115
+      ]
+    },
+    {
+      "id": "r4",
+      "question": "Evaluate 58 − 7 × 6.",
+      "answer": "16",
+      "seeds": [
+        91116,
+        91117,
+        91118,
+        91119
+      ]
+    },
+    {
+      "id": "r5",
+      "question": "Give the exact value of 9/14 − 3/10.",
+      "answer": "12/35",
+      "seeds": [
+        91120,
+        91121,
+        91122,
+        91123
+      ]
+    },
+    {
+      "id": "r6",
+      "question": "Evaluate (38 + 16) ÷ 6 + 11.",
+      "answer": "20",
+      "seeds": [
+        91124,
+        91125,
+        91126,
+        91127
+      ]
+    },
+    {
+      "id": "r7",
+      "question": "Three packs contain 14 cards each. Twelve cards are given away and 9 new cards are added. How many cards are there?",
+      "answer": "39",
+      "seeds": [
+        91128,
+        91129,
+        91130,
+        91131
+      ]
+    }
+  ],
+  "postflight": [
+    {
+      "request_id": "post-w1-q0",
+      "prompt_name": "q0",
+      "width": 1,
+      "seed": 91200
+    },
+    {
+      "request_id": "post-w1-q1",
+      "prompt_name": "q1",
+      "width": 1,
+      "seed": 91201
+    },
+    {
+      "request_id": "post-w1-q2",
+      "prompt_name": "q2",
+      "width": 1,
+      "seed": 91202
+    },
+    {
+      "request_id": "post-w1-q3",
+      "prompt_name": "q3",
+      "width": 1,
+      "seed": 91203
+    },
+    {
+      "request_id": "post-w1-q4",
+      "prompt_name": "q4",
+      "width": 1,
+      "seed": 91204
+    },
+    {
+      "request_id": "post-w1-q5",
+      "prompt_name": "q5",
+      "width": 1,
+      "seed": 91205
+    },
+    {
+      "request_id": "post-w1-q6",
+      "prompt_name": "q6",
+      "width": 1,
+      "seed": 91206
+    },
+    {
+      "request_id": "post-w1-q7",
+      "prompt_name": "q7",
+      "width": 1,
+      "seed": 91207
+    },
+    {
+      "request_id": "post-w4-q0",
+      "prompt_name": "q0",
+      "width": 4,
+      "seed": 91208
+    },
+    {
+      "request_id": "post-w4-q1",
+      "prompt_name": "q1",
+      "width": 4,
+      "seed": 91209
+    },
+    {
+      "request_id": "post-w4-q2",
+      "prompt_name": "q2",
+      "width": 4,
+      "seed": 91210
+    },
+    {
+      "request_id": "post-w4-q3",
+      "prompt_name": "q3",
+      "width": 4,
+      "seed": 91211
+    },
+    {
+      "request_id": "post-w4-q4",
+      "prompt_name": "q4",
+      "width": 4,
+      "seed": 91212
+    },
+    {
+      "request_id": "post-w4-q5",
+      "prompt_name": "q5",
+      "width": 4,
+      "seed": 91213
+    },
+    {
+      "request_id": "post-w4-q6",
+      "prompt_name": "q6",
+      "width": 4,
+      "seed": 91214
+    },
+    {
+      "request_id": "post-w4-q7",
+      "prompt_name": "q7",
+      "width": 4,
+      "seed": 91215
+    }
+  ],
+  "probe": {
+    "before": "pre-w1-q0",
+    "after": "post-w1-q0",
+    "ids": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  "gates": {
+    "per_response_max": 0.05,
+    "per_response_mean": 0.02,
+    "actual_capture": 0.00001,
+    "free_gib": 1.25,
+    "worker_seconds": 240
+  }
+}

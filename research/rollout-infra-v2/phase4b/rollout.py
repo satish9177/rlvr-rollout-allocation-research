@@ -115,9 +115,11 @@ class Backend:
             raise
         return policy
 
-    def generate(self, prompts, policy, eos_ids, width):
+    def generate(self, prompts, policy, eos_ids, width, *, cap=CAP):
         """Prompt plans are supplied by the controller with explicit policy identity."""
-        if not 1 <= width <= 4 or max(len(r['prompt_ids']) for r in prompts.values()) * width > 512:
+        longest = max(len(r['prompt_ids']) for r in prompts.values())
+        if (not 1 <= width <= 4 or longest * width > 512 or cap < 1
+                or longest + cap > self.engine.vllm_config.model_config.max_model_len):
             raise ValueError('Wave exceeds the no-chunk sampling audit geometry')
         rows = []
         start = perf_counter()
@@ -127,7 +129,7 @@ class Backend:
                 wave = {}
                 for key, request in ordered[offset:offset + width]:
                     self.admission.submit(key, policy)
-                    plan = dict(SAMPLERS[request['sampler']], max_tokens=CAP, n=1, logprobs=0,
+                    plan = dict(SAMPLERS[request['sampler']], max_tokens=cap, n=1, logprobs=0,
                                 seed=request['seed'], min_p=0., stop_token_ids=eos_ids,
                                 detokenize=False, output_kind=self.delta)
                     self.engine.add_request(key, dict(prompt_token_ids=request['prompt_ids']), self.params(**plan),
@@ -160,7 +162,7 @@ class Backend:
                     if self.tap.rows:
                         raise RuntimeError('The sampler produced tokens not joined to output records')
                 rows.extend(wave.values())
-        validate_records(rows, policy, prompts, eos_ids)
+        validate_records(rows, policy, prompts, eos_ids, cap=cap)
         return rows, perf_counter() - start
 
 
