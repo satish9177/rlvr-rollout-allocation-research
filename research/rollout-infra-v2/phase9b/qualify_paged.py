@@ -49,7 +49,10 @@ ARMS = dict(slot=dict(kind='slot', max_active=SLOTS),
 MAIN = ('slot', 'paged_reservation', 'paged_optimistic')
 PRIMARY = ('sampled_steady_4', 'pressure_sampled')
 REPEATS = 3
-VALIDATION_ROWS, VALIDATION_TIGHT = 4, 24
+# Preemption validation: the smallest pool that fits the longest validation request (blocks(280 + 48 - 1) = 21)
+# with watermark 0, so admissions fill the pool and decode growth must preempt. Performance arms keep the frozen
+# watermark (blocks.WATERMARK).
+VALIDATION_ROWS, VALIDATION_TIGHT, VALIDATION_WATERMARK = 4, 21, 0
 EXIT_FAILED = 52
 
 
@@ -59,15 +62,16 @@ class Context(q9a.Context):
         self.pressure = json.loads((HERE / 'pressure.json').read_text(encoding='utf-8'))
 
 
-def paged_config(policy, total, rows):
-    return B.PagedConfig(policy, total_blocks=total, max_active=rows)
+def paged_config(policy, total, rows, watermark=B.WATERMARK):
+    return B.PagedConfig(policy, total_blocks=total, max_active=rows, watermark=watermark)
 
 
-def pserve(ctx, jobs, policy, total, rows, *, mode='sample', fill=0., observe=True, poison=False):
+def pserve(ctx, jobs, policy, total, rows, *, mode='sample', fill=0., observe=True, poison=False,
+           watermark=B.WATERMARK):
     eng = paged_engine.PagedEngine(ctx.model, total, ctx.eos, ctx.pad)
     eng.fill(fill)
     recorder = q9a.Logits() if observe else None
-    results, log = eng.run(jobs, paged_config(policy, total, rows), mode=mode, clock='iteration',
+    results, log = eng.run(jobs, paged_config(policy, total, rows, watermark), mode=mode, clock='iteration',
                            observe=recorder, poison_freed=poison)
     del eng
     torch.cuda.empty_cache()
@@ -102,9 +106,10 @@ def validate(ctx):
     del srecorder
     receipts += q9a.numerics(ctx, base, recorder, caps, 'PV1-reservation')
     del recorder
-    # PV2: optimistic admission on a tight 24-block pool: memory-pressure preemption, recomputation of
+    # PV2: optimistic admission on the tight 21-block pool (watermark 0): forced preemption, recomputation of
     # prompt + generated tokens, random-stream continuation; full numerics against serial.
-    tight, log, recorder = pserve(ctx, q9a.validation_jobs(ctx), 'optimistic', VALIDATION_TIGHT, 8)
+    tight, log, recorder = pserve(ctx, q9a.validation_jobs(ctx), 'optimistic', VALIDATION_TIGHT, 8,
+                                 watermark=VALIDATION_WATERMARK)
     logs['PV2'] = lifecycle(log, VALIDATION_TIGHT)
     receipts += q9a.numerics(ctx, tight, recorder, caps, 'PV2-preemption')
     del recorder
@@ -116,9 +121,10 @@ def validate(ctx):
         tokens_identical_to_unpreempted=sum(tight[k].generated_ids == base[k].generated_ids for k in base),
         no_duplicates=all(len(r.generated_ids) == len(r.token_times) <= caps[k] for k, r in tight.items()))
     # PV3: replay and poisoning (every block 1e3 at start, every freed block 1e3 on release), bitwise.
-    again, log3, _ = pserve(ctx, q9a.validation_jobs(ctx), 'optimistic', VALIDATION_TIGHT, 8, observe=False)
+    again, log3, _ = pserve(ctx, q9a.validation_jobs(ctx), 'optimistic', VALIDATION_TIGHT, 8, observe=False,
+                           watermark=VALIDATION_WATERMARK)
     dirty, log4, _ = pserve(ctx, q9a.validation_jobs(ctx), 'optimistic', VALIDATION_TIGHT, 8, observe=False,
-                            fill=1e3, poison=True)
+                            fill=1e3, poison=True, watermark=VALIDATION_WATERMARK)
     logs['PV3-replay'], logs['PV3-poison'] = lifecycle(log3, VALIDATION_TIGHT), lifecycle(log4, VALIDATION_TIGHT)
     checks['B3_replay_bitwise'] = q9a.bitwise(tight, again)
     checks['B3_poisoned_bitwise'] = q9a.bitwise(tight, dirty)
@@ -131,7 +137,7 @@ def validate(ctx):
     rids = sorted(caps)
     cancel = {rids[0]: 4, rids[-1]: 2, rids[len(rids) // 2]: 9} if not SMOKE else {rids[0]: 4}
     cut, log, _ = pserve(ctx, q9a.validation_jobs(ctx, cancel=cancel), 'optimistic', VALIDATION_TIGHT, 8,
-                         observe=False)
+                         observe=False, watermark=VALIDATION_WATERMARK)
     logs['PV5'] = lifecycle(log, VALIDATION_TIGHT)
     checks['N6_cancellation'] = dict(
         statuses={k: cut[k].status for k in cancel}, partial_tokens={k: len(cut[k].generated_ids) for k in cancel},
@@ -155,7 +161,7 @@ def validate(ctx):
                                                                 reference['generated_ids'], r.generated_ids)))
     del recorder
     # PV7: capacity rejection (a request larger than a 4-block pool) and duplicate-identity refusal.
-    big = engine9a.Job('big', list(range(10, 60)), 40, seed=1)
+    big = engine9a.Job('big', list(range(10, 110)), 40, seed=1)        # blocks(139) = 9 > 8
     small, log, _ = pserve(ctx, q9a.validation_jobs(ctx)[:2] + [big], 'optimistic', 8, 8, observe=False)
     logs['PV7'] = lifecycle(log, 8)
     try:
