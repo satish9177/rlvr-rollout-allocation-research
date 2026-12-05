@@ -1,0 +1,99 @@
+{
+  "status": "update_target_reached",
+  "state": {
+    "seed": 91578,
+    "cap": 32,
+    "version": 24,
+    "policy": {
+      "version": 24,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "4fd2c5a15d8a48352441e344b2ce515143d0ef1e61cc6e5bbad72987d229f754"
+    },
+    "next_group": 44,
+    "groups": 44,
+    "informative": 24,
+    "train_tokens": 2147,
+    "qualification_tokens": 811,
+    "elapsed_s": 182.73563960799993,
+    "optimizer_sha256": "185e6500ee666fff87d3b3f64aefe03e6836b73ff9473a677e78b7f64ba15c75",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "addsub-2": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "precedence-1": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "word-2": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "fraction-1": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "fraction-2": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "max_updates": 24,
+  "max_groups": 96,
+  "memory": {
+    "free": 4301258752,
+    "total": 8546484224,
+    "peak_allocated": 2561567744,
+    "peak_reserved": 3066036224,
+    "peak_rss_kib": 5340048,
+    "guest_available_kib": 15678040
+  },
+  "base_fingerprint": {
+    "start": "ae438cd41bea0b727b24f0eb596c7846d62df80d3661a36b8d55a363af11e230",
+    "end": "ae438cd41bea0b727b24f0eb596c7846d62df80d3661a36b8d55a363af11e230",
+    "unchanged": true
+  }
+}

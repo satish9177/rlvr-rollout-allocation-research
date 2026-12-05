@@ -1,0 +1,17 @@
+{
+  "policy": {
+    "version": 24,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "4fd2c5a15d8a48352441e344b2ce515143d0ef1e61cc6e5bbad72987d229f754"
+  },
+  "version": 24,
+  "seconds": 86.7390039500001,
+  "memory": {
+    "free": 4903141376,
+    "total": 8546484224,
+    "peak_allocated": 2425131008,
+    "peak_reserved": 2474639360,
+    "peak_rss_kib": 5340032,
+    "guest_available_kib": 15770872
+  }
+}

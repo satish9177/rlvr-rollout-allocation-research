@@ -1,0 +1,92 @@
+{
+  "policy": {
+    "version": 16,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "ca305c044262e231d705b2ec2aca98c70c7cd175fcf691c20f97f367acd04f7c"
+  },
+  "group": 35,
+  "training_seed": 10138,
+  "update": {
+    "gradient_l2_preclip": 2.4696829319000244,
+    "parameter_delta_l2": 0.00983836386127496,
+    "autograd_forward_s": 0.2255474960002175,
+    "backward_s": 0.09581373699984397,
+    "optimizer_s": 0.0008255120001194882,
+    "publication_and_reload_s": 0.08329929900014577,
+    "post_qualification_s": 0.8459779439999693
+  },
+  "state": {
+    "seed": 10138,
+    "cap": 32,
+    "version": 16,
+    "policy": {
+      "version": 16,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "ca305c044262e231d705b2ec2aca98c70c7cd175fcf691c20f97f367acd04f7c"
+    },
+    "next_group": 36,
+    "groups": 36,
+    "informative": 16,
+    "train_tokens": 1971,
+    "qualification_tokens": 577,
+    "elapsed_s": 70.29979635099994,
+    "optimizer_sha256": "d5304b97a87c4d470047965e2497f0355a0d873df182a3ef3f47cc7b157353a8",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "addsub-2": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "precedence-1": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "precedence-2": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "word-1": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "fraction-2": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "rollout_backend": "batched"
+  }
+}

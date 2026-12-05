@@ -1,0 +1,107 @@
+{
+  "policy": {
+    "version": 22,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "f033b5cf4a9d7e0de4dd78b194e1d19cd5b8e7f4b1dffcdf0e70df7fcb4f8fe4"
+  },
+  "group": 50,
+  "training_seed": 10138,
+  "update": {
+    "gradient_l2_preclip": 1.7049405574798584,
+    "parameter_delta_l2": 0.009823839838406666,
+    "autograd_forward_s": 0.2773969349998424,
+    "backward_s": 0.12722134599994206,
+    "optimizer_s": 0.0008558990000437916,
+    "publication_and_reload_s": 0.049314983999920514,
+    "post_qualification_s": 0.6971607059999769
+  },
+  "state": {
+    "seed": 10138,
+    "cap": 32,
+    "version": 22,
+    "policy": {
+      "version": 22,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "f033b5cf4a9d7e0de4dd78b194e1d19cd5b8e7f4b1dffcdf0e70df7fcb4f8fe4"
+    },
+    "next_group": 51,
+    "groups": 51,
+    "informative": 22,
+    "train_tokens": 2770,
+    "qualification_tokens": 771,
+    "elapsed_s": 94.72215166699993,
+    "optimizer_sha256": "f16c68fa8389f0bd30b3768beeb1e1b132d2267a67ce28a097edd6843db61db2",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "addsub-2": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "precedence-1": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "precedence-2": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "word-1": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "fraction-2": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "rollout_backend": "batched"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "policy": {
+    "version": 23,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "25bfd029a246db7bea9a90ca4d55f70971db3f21ed9ad91b8dea4404d7c6d82e"
+  },
+  "group": 42,
+  "training_seed": 91578,
+  "update": {
+    "gradient_l2_preclip": 1.4109618663787842,
+    "parameter_delta_l2": 0.009038907002076461,
+    "autograd_forward_s": 0.3201962210000602,
+    "backward_s": 0.09596664799960308,
+    "optimizer_s": 0.0005859679999957734,
+    "publication_and_reload_s": 0.056518392000043605,
+    "post_qualification_s": 1.7024570450000738
+  },
+  "state": {
+    "seed": 91578,
+    "cap": 32,
+    "version": 23,
+    "policy": {
+      "version": 23,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "25bfd029a246db7bea9a90ca4d55f70971db3f21ed9ad91b8dea4404d7c6d82e"
+    },
+    "next_group": 43,
+    "groups": 43,
+    "informative": 23,
+    "train_tokens": 2104,
+    "qualification_tokens": 780,
+    "elapsed_s": 173.35415797399992,
+    "optimizer_sha256": "e04b12fa7487295da44b795fedec01ad9fb5d14f33946260f5fc59e05a240649",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "addsub-2": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "precedence-1": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "word-2": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "fraction-1": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "fraction-2": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}

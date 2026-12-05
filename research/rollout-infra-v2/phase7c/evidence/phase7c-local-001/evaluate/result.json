@@ -1,0 +1,20 @@
+{
+  "status": "evaluated",
+  "targets": [
+    "control",
+    "serial-84121-v024",
+    "batched-84121-v024",
+    "serial-84143-v024",
+    "batched-84143-v024",
+    "serial-84163-v024",
+    "batched-84163-v024",
+    "serial-91578-v024",
+    "batched-91578-v024",
+    "serial-38882-v024",
+    "batched-38882-v024",
+    "serial-10138-v024",
+    "batched-10138-v024"
+  ],
+  "held_out_tokens": 27381,
+  "elapsed_s": 1279.680831733
+}

@@ -1,0 +1,60 @@
+{
+  "policy": {
+    "version": 4,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "378f04bf043fbdd8873ec697e343f040d9396bbbaeee1903cbe7c9fa9d1a14eb"
+  },
+  "group": 6,
+  "training_seed": 38882,
+  "update": {
+    "gradient_l2_preclip": 4.141985893249512,
+    "parameter_delta_l2": 0.015319669920696223,
+    "autograd_forward_s": 0.3041597950000323,
+    "backward_s": 0.07589863700013666,
+    "optimizer_s": 0.000704347000009875,
+    "publication_and_reload_s": 0.07002693399999771,
+    "post_qualification_s": 1.7326392249999572
+  },
+  "state": {
+    "seed": 38882,
+    "cap": 32,
+    "version": 4,
+    "policy": {
+      "version": 4,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "378f04bf043fbdd8873ec697e343f040d9396bbbaeee1903cbe7c9fa9d1a14eb"
+    },
+    "next_group": 7,
+    "groups": 7,
+    "informative": 4,
+    "train_tokens": 331,
+    "qualification_tokens": 161,
+    "elapsed_s": 33.41504041600001,
+    "optimizer_sha256": "af1d6adf21f51fd22372eeae543edac55affa24ca986a2124464ed44f5da7dcf",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        false
+      ],
+      "addsub-2": [
+        false
+      ],
+      "precedence-1": [
+        true
+      ],
+      "precedence-2": [
+        true
+      ],
+      "word-1": [
+        true
+      ],
+      "word-2": [
+        false
+      ],
+      "fraction-1": [
+        true
+      ]
+    }
+  }
+}

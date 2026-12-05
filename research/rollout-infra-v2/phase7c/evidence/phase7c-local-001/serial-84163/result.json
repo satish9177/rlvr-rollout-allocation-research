@@ -1,0 +1,111 @@
+{
+  "status": "update_target_reached",
+  "state": {
+    "seed": 84163,
+    "cap": 32,
+    "version": 24,
+    "policy": {
+      "version": 24,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "76c4672daebb11ff09ef16704a7e7ad8f805875f57c97658d4f6b222a324a0f3"
+    },
+    "next_group": 56,
+    "groups": 56,
+    "informative": 24,
+    "train_tokens": 2947,
+    "qualification_tokens": 816,
+    "elapsed_s": 224.80330719999995,
+    "optimizer_sha256": "869856d3a9b0aa7e9f62dbeb24a873ea823c0d90c6b5cef8fbf2ae0c631a423f",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "addsub-2": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "precedence-1": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "word-2": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "fraction-2": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  "max_updates": 24,
+  "max_groups": 96,
+  "memory": {
+    "free": 4439670784,
+    "total": 8546484224,
+    "peak_allocated": 2529661440,
+    "peak_reserved": 2927624192,
+    "peak_rss_kib": 5340908,
+    "guest_available_kib": 15632736
+  },
+  "base_fingerprint": {
+    "start": "ae438cd41bea0b727b24f0eb596c7846d62df80d3661a36b8d55a363af11e230",
+    "end": "ae438cd41bea0b727b24f0eb596c7846d62df80d3661a36b8d55a363af11e230",
+    "unchanged": true
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "policy": {
+    "version": 23,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "3e5140337bac6374ac3212c589f3c90adb7e1dba720ef53787795ed942d577be"
+  },
+  "group": 42,
+  "training_seed": 91578,
+  "update": {
+    "gradient_l2_preclip": 1.4109699726104736,
+    "parameter_delta_l2": 0.009038915920611144,
+    "autograd_forward_s": 0.20836182200014264,
+    "backward_s": 0.09036274000004596,
+    "optimizer_s": 0.0009449839999433607,
+    "publication_and_reload_s": 0.06661297999994531,
+    "post_qualification_s": 0.8121242470001562
+  },
+  "state": {
+    "seed": 91578,
+    "cap": 32,
+    "version": 23,
+    "policy": {
+      "version": 23,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "3e5140337bac6374ac3212c589f3c90adb7e1dba720ef53787795ed942d577be"
+    },
+    "next_group": 43,
+    "groups": 43,
+    "informative": 23,
+    "train_tokens": 2104,
+    "qualification_tokens": 780,
+    "elapsed_s": 86.07619871399993,
+    "optimizer_sha256": "6dca29b92b4197b3bdee78a3363c71165aba1b00af32872af5f869b233a10c64",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "addsub-2": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "precedence-1": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "word-2": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "fraction-1": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "fraction-2": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "rollout_backend": "batched"
+  }
+}
