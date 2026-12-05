@@ -1,5 +1,7 @@
 # Phase 7C (prepared, not frozen, not launched): multi-seed learning comparison, batched vs serial `fixed4`
 
+> **Update 2026-12-05:** approved by the user and frozen, with the bank, schedules, code change and analysis, as [`phase7c/PROTOCOL.md`](../phase7c/PROTOCOL.md). That document governs Phase 7C; this one is kept as written.
+
 **Status.**
 - Prepared under the Phase 7B decision rule. It has effect only if Phase 7B qualified the batched backend for bounded `fixed4` training; otherwise it is void.
 - Launching needs the user's approval.

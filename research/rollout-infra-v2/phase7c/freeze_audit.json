@@ -1,0 +1,287 @@
+{
+ "held_out": 96,
+ "cells": {
+  "addsub-1": 12,
+  "addsub-2": 12,
+  "precedence-1": 12,
+  "precedence-2": 12,
+  "word-1": 12,
+  "word-2": 12,
+  "fraction-1": 12,
+  "fraction-2": 12
+ },
+ "unique_within_bank": true,
+ "prior_questions": 1641,
+ "scanned_files": [
+  {
+   "file": "research/hard-math/manifest.json",
+   "questions": 108,
+   "sha256": "8313e21d6a46b58410f273d2750b222bb791c87ab0de02f77380a7e17a460c81"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase3/cap-calibration/manifest-budget-v2.json",
+   "questions": 7,
+   "sha256": "16defb0ddb1bee0d2a5b2c359b9b4ea3f9fd4fc08a60d3422119df724b361c22"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase3/cap-calibration/manifest.json",
+   "questions": 13,
+   "sha256": "147c20f3a40485569ba381f55211dc6ce16b0df8eaa4b0f377e1dfb9ffad474b"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/calibration/development.jsonl.gz",
+   "questions": 16,
+   "sha256": "4da8528a3ac0a61dfa7254fdb968078d95b37e5699f40c2dc28c59adb52c36a3"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/evaluation/71011-v1.jsonl.gz",
+   "questions": 24,
+   "sha256": "34bd46f8c76dc724e517e09ed7880e5a144503eeae3621e7960b3a0732ae39a2"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/evaluation/71011-v2.jsonl.gz",
+   "questions": 24,
+   "sha256": "d605a12ba11de23e69fc46d66a63e06b34409f092827b5480731c0b208b267f9"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/evaluation/71011-v3.jsonl.gz",
+   "questions": 24,
+   "sha256": "6576544fa9f1b6029bf6b0551c4adbc953645b95e3d891824cef8bce81cfa7d5"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/evaluation/71023-v1.jsonl.gz",
+   "questions": 24,
+   "sha256": "82a8d0e94cf61ff51062cc59e541cc964cf8e38d55807ab9c6391c7cd0c85ef2"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/evaluation/71023-v2.jsonl.gz",
+   "questions": 24,
+   "sha256": "543481a313622b022edb127d3be1f443ebfae371facc8a1254add583c0ed7ed1"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/evaluation/71023-v3.jsonl.gz",
+   "questions": 24,
+   "sha256": "ba090b4ae2af140ccdf10d6cfd94679e8c82fb64412a79bb8516d5838255177e"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/evaluation/71047-v1.jsonl.gz",
+   "questions": 24,
+   "sha256": "86d0c59f7213c8020de9a9321d202b399f4da83ab2960e1656a87425249008ea"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/evaluation/71047-v2.jsonl.gz",
+   "questions": 24,
+   "sha256": "842d7713a7df5c5b1b9a0694c99556ff8946d25b35a01c0aea4eefc837929a5b"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/evaluation/71047-v3.jsonl.gz",
+   "questions": 24,
+   "sha256": "a59e574e07b38c8f9a14525e7ac23001485a04ebec903c6cb93f35757c5949d7"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/evaluation/control.jsonl.gz",
+   "questions": 24,
+   "sha256": "72f8eec8a6235961c322cb5ee53d41eecf6ee5169684d650f9ab33e81f23d163"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/train-71011/groups.jsonl",
+   "questions": 3,
+   "sha256": "2a0550e714db4248cfa6d7b9557b1e6882ae10ca4abf6bd73e25aee0f558e121"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/train-71023/groups.jsonl",
+   "questions": 4,
+   "sha256": "d6cf163391a7c38ac2d80edbbdddd885fa534696f1d1208f8c33c62003a56b4d"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-answer-v2/train-71047/groups.jsonl",
+   "questions": 4,
+   "sha256": "83459256492fff3a07e5833d6e8620131de873c8b526e7d2bef2dde40525ebe4"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-v1/calibration/development.jsonl.gz",
+   "questions": 16,
+   "sha256": "b2b1223ae559e8d7b2ca6c0770d76511f528875e3c16eb3d0f3134c7b6d4ed59"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/evidence/phase4d-learning-v1/evaluation/control.jsonl.gz",
+   "questions": 24,
+   "sha256": "800149baf27ea907782fd89b2a9ab66b1d8290204e139041443d5226e43dd37e"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/learning_manifest.json",
+   "questions": 72,
+   "sha256": "0c4a74cbdfe20b8bbca23ec61b597c2ace7a86f20261f88b16e08df050947abe"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4d/learning_manifest_answer_v2.json",
+   "questions": 72,
+   "sha256": "8fdaa31563cb67264ff657aa483f35580b782c2af7dd0f73fa27679f79eb900b"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase4e/manifest.json",
+   "questions": 16,
+   "sha256": "ff5766c182a25ed9f0ebd8943c02dabb715ab11a253c893872a9330f9d9d9a6e"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5a/hf_arithmetic_bank_v3.json",
+   "questions": 320,
+   "sha256": "919a0d1b8a3d3b6c82a22bedb6e1710ff374577e856dcddcf93a0360fd8b9b70"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5b/evidence/phase5b-calibration-003/calibration/development.jsonl.gz",
+   "questions": 32,
+   "sha256": "7b805e38bddfd5fb4bab39c0029830cbb7265499b624f277f6525770a0edf54f"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5c/bank_b_v2.json",
+   "questions": 320,
+   "sha256": "12145f6cdae6f5170726007188d5eaec6e142302520a5255a9251bbb8e230d3b"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5c/bank_c_easy_v1.json",
+   "questions": 320,
+   "sha256": "b681538a9f4948e9a938f6d5e2b8761eed87c4b3b62612f2066e9cc83b4d1fc9"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5c/evidence/phase5c-002/b-confirm/calibration/development.jsonl.gz",
+   "questions": 32,
+   "sha256": "1b70f0ae9ba83c1c980638c777f409ca1c37d357465babc922bde614d042cfe7"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5c/evidence/phase5c-002/c-confirm/calibration/development.jsonl.gz",
+   "questions": 32,
+   "sha256": "391b755b64fc5841043201b8f94854a347edd7ef0dc6f07a5a739f5d2219db84"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5c/evidence/phase5c-a100-001/confirm/development.jsonl.gz",
+   "questions": 32,
+   "sha256": "0c1a183ee17293afb001ea129c23d9f61f05b9c6c81f301397a9bc68c9437313"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5d/bank_c_v2.json",
+   "questions": 320,
+   "sha256": "1a95339cef916c962a30d62a5b24bc757afbb14847f2b0001f7c27dace315b4b"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5d/evidence/phase5d-local-001/d-confirm/calibration/development.jsonl.gz",
+   "questions": 32,
+   "sha256": "197cdf38f9aa26e60353b575588669c6405e3368f6f879c45baf223ffe5b30a1"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5d/evidence/phase5d-local-001/train-84121/groups.jsonl.gz",
+   "questions": 60,
+   "sha256": "e69a0f1ef5a73ef70d4217a78155c78e8bc480e4f5021d4d79df0944669edcb2"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5d/evidence/phase5d-local-001/train-84143/groups.jsonl.gz",
+   "questions": 53,
+   "sha256": "bd3ddfe5367e140cc0c0df8157dda2bd07a12ee83b5b977bc3257cfb94f7b6be"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5d/evidence/phase5d-local-001/train-84163/groups.jsonl.gz",
+   "questions": 56,
+   "sha256": "e3d2235a9a7f186a81a6fbb162373f7faeac7ee2d11ab070433a080890f56f3d"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase5d/regrade_c_v2.json",
+   "questions": 6,
+   "sha256": "68046322a9d9487aa28156f9eed63336285d6dd4fd7c4514b1c910d38bb027e3"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase6a/bank_c_v2_heldout2.json",
+   "questions": 320,
+   "sha256": "8acda8bb6e520d3aca5339149510c7a9fb4c2aafeabdb3b27a92cbda9e5b49df"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase6b/evidence/phase6b-local-001/cellskip3/train-84121/groups.jsonl.gz",
+   "questions": 51,
+   "sha256": "3794935914db0c2f63f36347d359cf0b41d7a425e0046fc1b630573ab63014db"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase6b/evidence/phase6b-local-001/cellskip3/train-84143/groups.jsonl.gz",
+   "questions": 50,
+   "sha256": "19041cf04265ebe5e48e89203baecbf9d6455793b648cd0b957b1d5850876612"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase6b/evidence/phase6b-local-001/cellskip3/train-84163/groups.jsonl.gz",
+   "questions": 54,
+   "sha256": "eac994834bb0294e2dcf85ee0c34172820a6b3230f005700e49ef308fe0c9776"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/groups.jsonl.gz",
+   "questions": 60,
+   "sha256": "5ab1b6d4d278d7da8c42d6602d220e5b86f333cfd1c2936336393dd77b63cdff"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase6b/evidence/phase6b-local-001/fixed4/train-84143/groups.jsonl.gz",
+   "questions": 53,
+   "sha256": "fb2643c88eb93c45ef1a099598eed0dc8439b83d9175d827cb31c97f6fddc6d1"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase6b/evidence/phase6b-local-001/fixed4/train-84163/groups.jsonl.gz",
+   "questions": 56,
+   "sha256": "fcee73757ab42fcd5e162d6a70b57ec9adc7707fe4ec278e85671543da073247"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase6b/evidence/phase6b-local-001/until_mixed/train-84121/groups.jsonl.gz",
+   "questions": 53,
+   "sha256": "ea15c9e55496318a02929d9d84d03198c6fb80a130e5660f4da6cd7b68cc5110"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase6b/evidence/phase6b-local-001/until_mixed/train-84143/groups.jsonl.gz",
+   "questions": 56,
+   "sha256": "708ed9cc5e4e5f7a8cf096f7ee9ffe6aeef535e4a7000fef257ed265b23b0e06"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase6b/evidence/phase6b-local-001/until_mixed/train-84163/groups.jsonl.gz",
+   "questions": 53,
+   "sha256": "59e27a82600e36517d69d73bf558c462e7cf0720f4a3671d956a4a8de1507742"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase7a/evidence/phase7a-integration-001/batched/groups.jsonl",
+   "questions": 3,
+   "sha256": "298fba88a6fb0ea57343c2e020b9d6ac9870c03e399ab91d4bfcb52ce49b1b53"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase7a/evidence/phase7a-integration-001/serial/groups.jsonl",
+   "questions": 3,
+   "sha256": "0a5c546ad486e55fe34fd76e60be7758ea95ba42f208363465bcc10f6a831056"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase7b/bank_eval_smoke.json",
+   "questions": 224,
+   "sha256": "6e6dd28a3493fecde6274bd121aae15386f004943e7f582c1dcf920da6cf22c9"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase7b/evidence/phase7b-local-001/batched/groups.jsonl.gz",
+   "questions": 60,
+   "sha256": "b85edb954882874502be64bc7d0c81ffe0b060ce3c3659ab3528cc8d34f42137"
+  },
+  {
+   "file": "research/rollout-infra-v2/phase7b/evidence/phase7b-local-001/serial/groups.jsonl.gz",
+   "questions": 60,
+   "sha256": "91d5d36e4e2aba07eb74169701858dfd960f39697b266518e2424e641adbc674"
+  },
+  {
+   "file": "research/sara-grpo-training/manifest.json",
+   "questions": 600,
+   "sha256": "0b95db5ed3c2c0cb4acb94f8ba3dbef3231e8057d704af5cb0de1922b69b8e77"
+  }
+ ],
+ "exact_overlap": [],
+ "normalized_overlap": [],
+ "prior_seed_values": 7297,
+ "seed_collisions": [],
+ "new_training_seeds": [
+  91578,
+  38882,
+  10138
+ ],
+ "new_draw_seeds": 2464,
+ "historical_schedules_unchanged": true,
+ "development_training_calibration_unchanged": true,
+ "extension_errors": [],
+ "bank_sha256": "a7d97f7c4869b91e78142de06ba7d36ccaf0b2d5dd5dfd745a897701f947bb2f",
+ "workload_sha256": "7473d9b6acd4d46867894a3dac7634066cc79e7eaa6670d27261b2018b7808ed"
+}

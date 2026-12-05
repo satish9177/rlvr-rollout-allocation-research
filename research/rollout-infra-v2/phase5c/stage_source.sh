@@ -89,7 +89,14 @@ inputs=(
     "$v2/phase3/infra_v1.py" "$v2/phase3/startup_timing.py" "$v2/phase2a/protocol.json"
     "$v2/grpo_update.py" "$v2/collector.py" "$v2/rollout_policy.py" "$v2/sampling_contract.py"
     research/experiments/verifier.py research/sara-grpo-training/grpo_core.py
+    "$v2/phase7c/schedules.py" "$v2/phase7c/freeze.py" "$v2/phase7c/analyze.py" "$v2/phase7c/test_phase7c.py"
+    "$v2/phase7c/run_local.sh" "$v2/phase7c/bank_c_v2_heldout3.json" "$v2/phase7c/workload_c_v2_heldout3.json"
+    "$v2/phase7c/freeze_audit.json" "$v2/phase5c/freeze_banks.py" "$v2/phase4d/learning_manifest.json"
 )
+# Phase 7C: the archived Phase 6B fixed4 runs of the other two historical seeds, for the reproduction gate.
+for seed in 84143 84163; do
+    while IFS= read -r path; do inputs+=("$path"); done         < <(git -C "$repo" ls-files "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-$seed")
+done
 revision=$(git -C "$repo" rev-parse HEAD)
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT

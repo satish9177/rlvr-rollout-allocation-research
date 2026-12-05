@@ -13,7 +13,7 @@ from time import monotonic, perf_counter
 HERE = Path(__file__).resolve().parent
 V2 = HERE.parent
 sys.path[:0] = [str(V2 / 'phase4c'), str(V2 / 'phase5b'), str(V2 / 'phase5a'), str(V2 / 'phase4d'), str(HERE),
-                str(V2 / 'phase6b'), str(V2 / 'phase7a')]
+                str(V2 / 'phase6b'), str(V2 / 'phase7a'), str(V2 / 'phase7c')]
 from common import GIB, STARTED, append, digest, file_sha, memory, read_json, write_json  # noqa: E402
 from infra_v1 import verify_snapshot  # noqa: E402
 from startup_timing import StartupLog  # noqa: E402
@@ -30,6 +30,7 @@ import design  # noqa: E402
 import adapter8  # noqa: E402
 import allocation  # noqa: E402
 import batched  # noqa: E402
+import schedules as extension  # noqa: E402
 
 import torch  # noqa: E402
 from transformers import AutoTokenizer  # noqa: E402
@@ -140,12 +141,17 @@ def workload(path=WORKLOAD):
             or (source and file_sha(V2 / source['file']) != source['sha256'])):
         raise ValueError('Workload no longer matches its frozen sources')
     raw = read_json(bank_path)
+    errors = extension.extension_errors(raw, SEEDS)
+    if errors:
+        raise ValueError(f'Training-schedule extension rejected: {errors}')
+    # Phase 7C: extension seeds come from their own key; the historical schedules are read exactly as before.
+    added = raw.get('training_extension', {}).get('schedules', {})
     return dict(frozen=frozen, workload_sha256=file_sha(path), instruction=raw.get('instruction'),
                 families=raw.get('families', list(FAMILIES)), grade=verifier.grade, verifier=verifier.VERSION,
                 development={r['id']: r for r in raw['banks']['development']},
                 training={r['id']: r for r in raw['banks']['training']},
                 held_out={r['id']: r for r in raw['banks']['held_out']}, calibration=raw['calibration'],
-                evaluation=raw['evaluation'], schedules={str(s): raw['training'][str(s)] for s in SEEDS})
+                evaluation=raw['evaluation'], schedules={**{str(s): raw['training'][str(s)] for s in SEEDS}, **added})
 
 
 def prompt(tokenizer, task, data, arm='answer_only'):
@@ -369,9 +375,12 @@ def admission_equivalent(confirmed, candidate):
     a, b = read_json(confirmed), read_json(candidate)
     banks = [read_json(V2 / w['bank']) for w in (a, b)]
     keys = ('suffix', 'verifier', 'verifier_source', 'caps', 'admission')
+    # A training-schedule extension (Phase 7C) is admitted only when it regenerates exactly from the training bank
+    # compared here; the historical schedules stay inside the comparison.
     return (all(a.get(k) == b.get(k) for k in keys)
             and all(banks[0][k] == banks[1][k] for k in ('calibration', 'training', 'families'))
-            and all(banks[0]['banks'][k] == banks[1]['banks'][k] for k in ('development', 'training')))
+            and all(banks[0]['banks'][k] == banks[1]['banks'][k] for k in ('development', 'training'))
+            and not any(extension.extension_errors(bank, SEEDS) for bank in banks))
 
 
 def selected_cap(args):
@@ -490,6 +499,8 @@ def save_optimizer(optimizer, path):
 def train(args):
     if args.rollout_backend == 'batched' and args.allocation == 'until_mixed':
         raise ValueError('until_mixed draws sequentially and cannot use the batched backend')
+    if str(args.seed) not in workload(args.workload)['schedules']:
+        raise ValueError(f'No frozen training schedule for seed {args.seed}')
     stage = Stage(args, 'train')
     cap = selected_cap(args)
     seed = args.seed
@@ -950,7 +961,7 @@ def main():
     parser.add_argument('--calibration', type=Path)
     parser.add_argument('--runs', type=Path)
     parser.add_argument('--kind', choices=('v0', 'synthetic'))
-    parser.add_argument('--seed', type=int, choices=SEEDS)
+    parser.add_argument('--seed', type=int, help='a historical seed, or an extension seed of the workload (Phase 7C)')
     parser.add_argument('--max-updates', type=int, choices=range(1, SEED_UPDATES + 1))
     parser.add_argument('--max-groups', type=int, choices=range(1, SEED_GROUPS + 1))
     parser.add_argument('--workload', type=Path, default=WORKLOAD)
