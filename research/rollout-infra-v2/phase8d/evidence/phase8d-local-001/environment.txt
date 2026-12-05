@@ -1,0 +1,66 @@
+torch 2.8.0+cu128 transformers 4.57.1
+== batched-84121 2026-12-05T15:43:06Z
+power online: 1 
+P4, 13.71 W, 70.00 W, 51, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 0.52 0.15 0.04 1/279 206899
+== graph-84121 2026-12-05T15:44:23Z
+power online: 1 
+P4, 13.18 W, 70.00 W, 68, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 0.89 0.35 0.12 1/279 207138
+== graph-84143 2026-12-05T15:45:29Z
+power online: 1 
+P4, 13.45 W, 70.00 W, 71, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.02 0.50 0.19 1/280 207348
+== batched-84143 2026-12-05T15:46:35Z
+power online: 1 
+P4, 13.59 W, 70.00 W, 72, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.03 0.61 0.26 1/282 207554
+== graph-84163 2026-12-05T15:47:57Z
+power online: 1 
+P4, 13.86 W, 66.95 W, 73, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.14 0.75 0.34 1/278 207810
+== batched-84163 2026-12-05T15:49:08Z
+power online: 1 
+P4, 13.97 W, 66.21 W, 74, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.17 0.85 0.41 1/279 208046
+== batched-91578 2026-12-05T15:50:35Z
+power online: 1 
+P4, 14.01 W, 70.00 W, 74, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.04 0.89 0.46 1/270 208318
+== graph-91578 2026-12-05T15:51:51Z
+power online: 1 
+P4, 14.06 W, 70.00 W, 74, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.07 0.95 0.52 1/271 208562
+== graph-38882 2026-12-05T15:52:55Z
+power online: 1 
+P4, 14.38 W, 67.53 W, 75, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.08 0.99 0.56 1/274 208772
+== batched-38882 2026-12-05T15:53:58Z
+power online: 1 
+P4, 14.15 W, 69.73 W, 75, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.14 1.03 0.61 1/275 208975
+== batched-10138 2026-12-05T15:55:08Z
+power online: 1 
+P4, 14.03 W, 70.00 W, 75, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.04 1.02 0.64 1/273 209197
+== graph-10138 2026-12-05T15:56:36Z
+power online: 1 
+P4, 14.10 W, 70.00 W, 75, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.05 1.03 0.68 1/273 209468
+== evaluate 2026-12-05T15:57:52Z
+power online: 1 
+P4, 16.01 W, 70.00 W, 77, 180 MHz, 9001 MHz, 0 %, 0 MiB
+gpu processes: 0
+load: 1.04 1.03 0.72 1/269 209724

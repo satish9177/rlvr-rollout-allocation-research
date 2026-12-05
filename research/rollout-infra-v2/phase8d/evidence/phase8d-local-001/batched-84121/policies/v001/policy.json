@@ -1,0 +1,12 @@
+{
+  "protocol": "phase5c-lora-r8-qv-l20-27-v1",
+  "policy": {
+    "version": 1,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "e91e5a4bcceeabe178e543d392649282981ef1de439390f8a7408c1082d682a2"
+  },
+  "sha256": {
+    "adapter_config.json": "af282835f251f7940ddbf0b57811fd222362dae9f2050186653ae47a2df87f87",
+    "adapter_model.safetensors": "217c64507193e035d254d63d2167eb7456a9506bb3d79fce4c047fd7ca9ef9cb"
+  }
+}

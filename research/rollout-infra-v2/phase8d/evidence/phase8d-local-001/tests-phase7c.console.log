@@ -1,0 +1,19 @@
+test_identical_arms_are_non_inferior_with_a_zero_interval (__main__.Decision.test_identical_arms_are_non_inferior_with_a_zero_interval) ... ok
+test_large_loss_is_inferior_and_noise_is_inconclusive (__main__.Decision.test_large_loss_is_inferior_and_noise_is_inconclusive) ... ok
+test_rule (__main__.Decision.test_rule) ... ok
+test_passes_and_detects_faults (__main__.EvaluationIntegrity.test_passes_and_detects_faults) ... ok
+test_audit_matches_the_frozen_files (__main__.FrozenBank.test_audit_matches_the_frozen_files) ... ok
+test_fresh_held_out_from_the_same_generator (__main__.FrozenBank.test_fresh_held_out_from_the_same_generator) ... ok
+test_unchanged_inputs (__main__.FrozenBank.test_unchanged_inputs) ... ok
+test_divergence_additions (__main__.Gates.test_divergence_additions) ... ok
+test_qualification_seeds_follow_the_run_seed (__main__.Gates.test_qualification_seeds_follow_the_run_seed) ... ok
+test_frozen_extension_is_valid_and_tampering_is_rejected (__main__.Schedules.test_frozen_extension_is_valid_and_tampering_is_rejected) ... ok
+test_generator_reproduces_the_historical_schedules (__main__.Schedules.test_generator_reproduces_the_historical_schedules) ... ok
+test_admission_inheritance_is_checked_not_bypassed (__main__.SeedHandling.test_admission_inheritance_is_checked_not_bypassed) ... ok
+test_historical_schedules_unchanged_and_extension_loaded (__main__.SeedHandling.test_historical_schedules_unchanged_and_extension_loaded) ... ok
+test_unknown_seed_is_refused_before_any_model_load (__main__.SeedHandling.test_unknown_seed_is_refused_before_any_model_load) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 4.022s
+
+OK

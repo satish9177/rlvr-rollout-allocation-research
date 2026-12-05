@@ -1,0 +1,99 @@
+{
+  "policy": {
+    "version": 23,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "8c56a04059b1205ed75e612eb1caa2d0cd7b86f35047dc12ecc79f23d63f7e2e"
+  },
+  "group": 42,
+  "training_seed": 91578,
+  "update": {
+    "gradient_l2_preclip": 1.4109575748443604,
+    "parameter_delta_l2": 0.009038925898922766,
+    "autograd_forward_s": 0.19886464700175566,
+    "backward_s": 0.09268946399970446,
+    "optimizer_s": 0.0012204660015413538,
+    "publication_and_reload_s": 0.04574286799834226,
+    "post_qualification_s": 0.570908658002736
+  },
+  "state": {
+    "seed": 91578,
+    "cap": 32,
+    "version": 23,
+    "policy": {
+      "version": 23,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "8c56a04059b1205ed75e612eb1caa2d0cd7b86f35047dc12ecc79f23d63f7e2e"
+    },
+    "next_group": 43,
+    "groups": 43,
+    "informative": 23,
+    "train_tokens": 2104,
+    "qualification_tokens": 780,
+    "elapsed_s": 53.32996916100092,
+    "optimizer_sha256": "427f87deb45e8e6f3082c80e59354a26eef1fc48612d70530a8428a54b5778c0",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "addsub-2": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "precedence-1": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "word-2": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "fraction-1": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "fraction-2": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "rollout_backend": "graph"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "policy": {
+    "version": 16,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "88571b1667596dd98f6bab9b5e67827e50bc886497cf9bf2bc16ede3351e54d8"
+  },
+  "group": 35,
+  "training_seed": 10138,
+  "update": {
+    "gradient_l2_preclip": 2.4696922302246094,
+    "parameter_delta_l2": 0.00983836963002829,
+    "autograd_forward_s": 0.2163429320025898,
+    "backward_s": 0.1222126299944648,
+    "optimizer_s": 0.0005893630004720762,
+    "publication_and_reload_s": 0.058960793998267036,
+    "post_qualification_s": 0.6798430809976708
+  },
+  "state": {
+    "seed": 10138,
+    "cap": 32,
+    "version": 16,
+    "policy": {
+      "version": 16,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "88571b1667596dd98f6bab9b5e67827e50bc886497cf9bf2bc16ede3351e54d8"
+    },
+    "next_group": 36,
+    "groups": 36,
+    "informative": 16,
+    "train_tokens": 1971,
+    "qualification_tokens": 577,
+    "elapsed_s": 46.89478484099891,
+    "optimizer_sha256": "7a3834f8cce390c14092e6c0f0d4d90c05e0fd49683af5aebc6f90a5f60d205f",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "addsub-2": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "precedence-1": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "precedence-2": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "word-1": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "fraction-2": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "rollout_backend": "graph"
+  }
+}

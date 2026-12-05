@@ -1,0 +1,20 @@
+{
+  "status": "evaluated",
+  "targets": [
+    "control",
+    "batched-84121-v024",
+    "graph-84121-v024",
+    "batched-84143-v024",
+    "graph-84143-v024",
+    "batched-84163-v024",
+    "graph-84163-v024",
+    "batched-91578-v024",
+    "graph-91578-v024",
+    "batched-38882-v024",
+    "graph-38882-v024",
+    "batched-10138-v024",
+    "graph-10138-v024"
+  ],
+  "held_out_tokens": 29002,
+  "elapsed_s": 985.766407299001
+}

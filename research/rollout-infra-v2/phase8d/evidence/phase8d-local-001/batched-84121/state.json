@@ -1,0 +1,98 @@
+{
+  "seed": 84121,
+  "cap": 32,
+  "version": 24,
+  "policy": {
+    "version": 24,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "adf8097adb9034ae6fd29b274760dcf9309ab2397137f885671038b17db14f6c"
+  },
+  "next_group": 60,
+  "groups": 60,
+  "informative": 24,
+  "train_tokens": 3200,
+  "qualification_tokens": 815,
+  "elapsed_s": 68.61453811799947,
+  "optimizer_sha256": "932ec02c026d932634735c0f33a5e059c9330e4263b142d78850054d66da088c",
+  "allocation": "fixed4",
+  "skipped": 0,
+  "cell_history": {
+    "addsub-1": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "addsub-2": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "precedence-1": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "precedence-2": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    "word-1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "word-2": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fraction-1": [
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    "fraction-2": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "rollout_backend": "batched"
+}

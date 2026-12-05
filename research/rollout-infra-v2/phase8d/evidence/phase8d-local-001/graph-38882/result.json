@@ -1,0 +1,95 @@
+{
+  "status": "update_target_reached",
+  "state": {
+    "seed": 38882,
+    "cap": 32,
+    "version": 24,
+    "policy": {
+      "version": 24,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "158a6883971efdae36933df327870279756f51f7f274a0c244beeebab185d268"
+    },
+    "next_group": 39,
+    "groups": 39,
+    "informative": 24,
+    "train_tokens": 2120,
+    "qualification_tokens": 865,
+    "elapsed_s": 55.80473963500117,
+    "optimizer_sha256": "dbfe6425e0faef387411a54f5fb9b73f2bd4eb93b067e9f23caafe752afb9085",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "addsub-2": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "precedence-1": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precedence-2": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "word-1": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "fraction-2": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "rollout_backend": "graph"
+  },
+  "max_updates": 24,
+  "max_groups": 96,
+  "memory": {
+    "free": 4167041024,
+    "total": 8546484224,
+    "peak_allocated": 2674153472,
+    "peak_reserved": 3166699520,
+    "peak_rss_kib": 5344844,
+    "guest_available_kib": 15295988
+  },
+  "base_fingerprint": {
+    "start": "ae438cd41bea0b727b24f0eb596c7846d62df80d3661a36b8d55a363af11e230",
+    "end": "ae438cd41bea0b727b24f0eb596c7846d62df80d3661a36b8d55a363af11e230",
+    "unchanged": true
+  }
+}

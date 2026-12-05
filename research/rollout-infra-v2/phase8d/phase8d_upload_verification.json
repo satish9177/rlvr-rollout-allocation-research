@@ -1,0 +1,115 @@
+{
+ "dataset": "AILegend123/rlvr-phase5c-evidence",
+ "uploads": [
+  {
+   "local": "phase8d-runs/phase8d-local-001/runs",
+   "path_in_repo": "runs/phase8d-local-001",
+   "local_files": 1948,
+   "remote_files": 1948,
+   "lfs_files": 589,
+   "mismatches": 0,
+   "extra": 0
+  }
+ ],
+ "method": "size plus LFS SHA-256 or git blob id per file (hf_evidence.py verify)",
+ "receipt_checks": {
+  "batched-10138": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "batched-38882": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "batched-84121": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "batched-84143": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "batched-84163": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "batched-91578": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "graph-10138": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "graph-38882": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "graph-84121": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "graph-84143": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "graph-84163": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  },
+  "graph-91578": {
+   "optimizer_states_match_updates_jsonl": 24,
+   "optimizer_states_match_checkpoints_sha256": 24,
+   "adapters_match_checkpoints_sha256": 25,
+   "policies_match_policy_json": 25,
+   "updates": 24,
+   "policies": 25
+  }
+ },
+ "repository_manifest": "phase8d/evidence/phase8d-local-001/checkpoints.sha256",
+ "verified_utc": "2026-12-05"
+}

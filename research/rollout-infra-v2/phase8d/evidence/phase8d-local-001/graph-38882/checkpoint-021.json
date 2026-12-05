@@ -1,0 +1,91 @@
+{
+  "policy": {
+    "version": 21,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "b0a3caab41e2e0a439efbd315a577b5e86ff4091661e4a82d33b829a3d3d0876"
+  },
+  "group": 34,
+  "training_seed": 38882,
+  "update": {
+    "gradient_l2_preclip": 1.894728183746338,
+    "parameter_delta_l2": 0.008713331233215998,
+    "autograd_forward_s": 0.1998312529976829,
+    "backward_s": 0.09289665799951763,
+    "optimizer_s": 0.0006869359967822675,
+    "publication_and_reload_s": 0.045673099000850925,
+    "post_qualification_s": 0.5624100390014064
+  },
+  "state": {
+    "seed": 38882,
+    "cap": 32,
+    "version": 21,
+    "policy": {
+      "version": 21,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "b0a3caab41e2e0a439efbd315a577b5e86ff4091661e4a82d33b829a3d3d0876"
+    },
+    "next_group": 35,
+    "groups": 35,
+    "informative": 21,
+    "train_tokens": 1842,
+    "qualification_tokens": 748,
+    "elapsed_s": 48.542942370000674,
+    "optimizer_sha256": "e0715cb99b3627969ba845f02d5fb744889025b759548cd7aa94807956a2a639",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "addsub-2": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "precedence-1": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precedence-2": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "word-1": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "fraction-2": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "rollout_backend": "graph"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "policy": {
+    "version": 18,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "cdd65a0d9a2f2c95a0f44d5c108e8f830464754d3f3e39d2fcdd1a64c2874c38"
+  },
+  "group": 34,
+  "training_seed": 84121,
+  "update": {
+    "gradient_l2_preclip": 1.539838433265686,
+    "parameter_delta_l2": 0.009641620146159588,
+    "autograd_forward_s": 0.1730201800019131,
+    "backward_s": 0.0820228929987934,
+    "optimizer_s": 0.000791042999480851,
+    "publication_and_reload_s": 0.03900291899844888,
+    "post_qualification_s": 0.44998271099757403
+  },
+  "state": {
+    "seed": 84121,
+    "cap": 32,
+    "version": 18,
+    "policy": {
+      "version": 18,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "cdd65a0d9a2f2c95a0f44d5c108e8f830464754d3f3e39d2fcdd1a64c2874c38"
+    },
+    "next_group": 35,
+    "groups": 35,
+    "informative": 18,
+    "train_tokens": 1871,
+    "qualification_tokens": 630,
+    "elapsed_s": 46.18490658399969,
+    "optimizer_sha256": "1ffdfe7c115553e0c4664d6c029d3a95dfff0902c1c35eaa3a4eab05c8262f3a",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "addsub-2": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "precedence-1": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "fraction-2": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "rollout_backend": "batched"
+  }
+}

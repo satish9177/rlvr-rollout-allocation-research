@@ -1,0 +1,116 @@
+{
+  "status": "update_target_reached",
+  "state": {
+    "seed": 84121,
+    "cap": 32,
+    "version": 24,
+    "policy": {
+      "version": 24,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "c9e92a379e2ccee3dfdfe9fdd5f7d76d2c68b28cd0d87ff8d3e25cdcd18a9296"
+    },
+    "next_group": 60,
+    "groups": 60,
+    "informative": 24,
+    "train_tokens": 3200,
+    "qualification_tokens": 815,
+    "elapsed_s": 59.52940272200067,
+    "optimizer_sha256": "036c8d12ab4979dc87231df8b98ab38f9a0523ad3463a8c01a37ca5f68cb0fad",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "addsub-2": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "precedence-1": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "precedence-2": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "fraction-2": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "rollout_backend": "graph"
+  },
+  "max_updates": 24,
+  "max_groups": 96,
+  "memory": {
+    "free": 4125097984,
+    "total": 8546484224,
+    "peak_allocated": 2701682688,
+    "peak_reserved": 3208642560,
+    "peak_rss_kib": 5344984,
+    "guest_available_kib": 15318792
+  },
+  "base_fingerprint": {
+    "start": "ae438cd41bea0b727b24f0eb596c7846d62df80d3661a36b8d55a363af11e230",
+    "end": "ae438cd41bea0b727b24f0eb596c7846d62df80d3661a36b8d55a363af11e230",
+    "unchanged": true
+  }
+}

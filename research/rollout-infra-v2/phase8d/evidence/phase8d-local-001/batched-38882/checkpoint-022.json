@@ -1,0 +1,92 @@
+{
+  "policy": {
+    "version": 22,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "5f90aa9aebcadba7c363c62e9c441f13d15fd9ca004022d2411268acf9892d6f"
+  },
+  "group": 35,
+  "training_seed": 38882,
+  "update": {
+    "gradient_l2_preclip": 0.9774253964424133,
+    "parameter_delta_l2": 0.009415805100736148,
+    "autograd_forward_s": 0.20393306099504116,
+    "backward_s": 0.09555039800397935,
+    "optimizer_s": 0.0006505780002044048,
+    "publication_and_reload_s": 0.04030166899974574,
+    "post_qualification_s": 0.6731871279989718
+  },
+  "state": {
+    "seed": 38882,
+    "cap": 32,
+    "version": 22,
+    "policy": {
+      "version": 22,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "5f90aa9aebcadba7c363c62e9c441f13d15fd9ca004022d2411268acf9892d6f"
+    },
+    "next_group": 36,
+    "groups": 36,
+    "informative": 22,
+    "train_tokens": 1934,
+    "qualification_tokens": 793,
+    "elapsed_s": 57.23049476199958,
+    "optimizer_sha256": "7368232391901d5fab062e9a45f42784b2bf20097216d715ca683dab9c36e4ef",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "addsub-2": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "precedence-1": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precedence-2": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "word-1": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "fraction-2": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "rollout_backend": "batched"
+  }
+}

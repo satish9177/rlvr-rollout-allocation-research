@@ -1,0 +1,82 @@
+{
+  "seed": 91578,
+  "cap": 32,
+  "version": 24,
+  "policy": {
+    "version": 24,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "bf1c08edef7854b11fa7612a59950909ff8d18611563ae60e8151c847940c688"
+  },
+  "next_group": 44,
+  "groups": 44,
+  "informative": 24,
+  "train_tokens": 2147,
+  "qualification_tokens": 811,
+  "elapsed_s": 69.3723199470005,
+  "optimizer_sha256": "907c1ab2e2d1b9fad1bbafc45cda57d7da02272855f5e9c94710af1495d54301",
+  "allocation": "fixed4",
+  "skipped": 0,
+  "cell_history": {
+    "addsub-1": [
+      true,
+      false,
+      false,
+      true,
+      true,
+      true
+    ],
+    "addsub-2": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "precedence-1": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    "precedence-2": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    "word-1": [
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "word-2": [
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "fraction-1": [
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "fraction-2": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "rollout_backend": "batched"
+}

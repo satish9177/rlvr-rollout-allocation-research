@@ -1,0 +1,91 @@
+{
+  "policy": {
+    "version": 18,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "a77a9bb1e25d0bc58f3e2d92f496f2aceb3b44e6146fd8d656c06e2871692716"
+  },
+  "group": 34,
+  "training_seed": 84121,
+  "update": {
+    "gradient_l2_preclip": 1.5398399829864502,
+    "parameter_delta_l2": 0.009641613345099389,
+    "autograd_forward_s": 0.19603101299799164,
+    "backward_s": 0.09850239399747807,
+    "optimizer_s": 0.0014118159997451585,
+    "publication_and_reload_s": 0.05352351799956523,
+    "post_qualification_s": 0.6023512889987614
+  },
+  "state": {
+    "seed": 84121,
+    "cap": 32,
+    "version": 18,
+    "policy": {
+      "version": 18,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "a77a9bb1e25d0bc58f3e2d92f496f2aceb3b44e6146fd8d656c06e2871692716"
+    },
+    "next_group": 35,
+    "groups": 35,
+    "informative": 18,
+    "train_tokens": 1871,
+    "qualification_tokens": 630,
+    "elapsed_s": 40.301463875999616,
+    "optimizer_sha256": "37d12367786dbdf9b0e7cec4dca39f69940a74fd85b3220cb92162a63c1d3a5a",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "addsub-2": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "precedence-1": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "fraction-2": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "rollout_backend": "graph"
+  }
+}
