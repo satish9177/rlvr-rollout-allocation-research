@@ -1,0 +1,3 @@
+{"purpose": "Phase 7B evaluation-integration smoke on development prompts only",
+ "runs": [{"name": "serial-84121", "dir": "/home/hp/phase3-local-vllm-0110-cu128/phase7b-runs/phase7b-local-001/runs/serial", "versions": [24]},
+          {"name": "batched-84121", "dir": "/home/hp/phase3-local-vllm-0110-cu128/phase7b-runs/phase7b-local-001/runs/batched", "versions": [24]}]}

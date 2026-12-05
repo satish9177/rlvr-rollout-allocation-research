@@ -1,0 +1,85 @@
+{
+ "gates": {
+  "serial.capture": true,
+  "serial.teacher": true,
+  "serial.backend_tag": true,
+  "serial.published_and_read_back": true,
+  "serial.fresh_qualification": true,
+  "serial.no_stale_policy": true,
+  "serial.finite_updates": true,
+  "serial.frozen_base_unchanged": true,
+  "serial.updates_within_budget": true,
+  "serial.groups_are_complete": true,
+  "batched.capture": true,
+  "batched.teacher": true,
+  "batched.backend_tag": true,
+  "batched.published_and_read_back": true,
+  "batched.fresh_qualification": true,
+  "batched.no_stale_policy": true,
+  "batched.finite_updates": true,
+  "batched.frozen_base_unchanged": true,
+  "batched.updates_within_budget": true,
+  "batched.groups_are_complete": true,
+  "serial.reproduces_phase6b": true,
+  "timing.archived": true,
+  "timing.same_session": true,
+  "evaluation_smoke": true
+ },
+ "decision": {
+  "bounded_fixed4_training": "QUALIFIED",
+  "blockers": []
+ },
+ "timing": {
+  "archived_serial_loop_s": 140.34391088799995,
+  "fresh_serial_loop_s": 124.87309484800012,
+  "batched_loop_s": 59.474142405000066,
+  "limit_archived_s": 105.25793316599996,
+  "limit_same_session_s": 93.6548211360001,
+  "batched_over_archived": 0.423774298640308,
+  "batched_over_fresh": 0.47627667495062936,
+  "fresh_serial_over_archived": 0.8897649642074877
+ },
+ "speedups": {
+  "rollout_generation": 2.7806733652656224,
+  "rollout_generation_per_token": 2.7806733652656224,
+  "qualification": 1.985508859722398,
+  "teacher_forward": 0.9881061357770051,
+  "update": 0.9748028379808267,
+  "publication": 0.9651690771758945,
+  "training_loop": 2.099619932266596,
+  "process_wall": 1.9189189189189189,
+  "loop_vs_archived_serial": 2.3597466934840754
+ },
+ "divergence": {
+  "first_token_divergence": null,
+  "first_logp_difference": {
+   "position": 0,
+   "group": 0
+  },
+  "first_decision_difference": null,
+  "first_task_difference": null,
+  "groups_compared": 60,
+  "token_identical_prefix_groups": 60,
+  "max_behavior_logp_difference_in_identical_prefix": 1.5497207641601562e-05,
+  "first_update_target_difference": 1,
+  "update_groups_equal": true,
+  "first_qualification_token_difference": null,
+  "matched_prefix_generation": {
+   "groups": 60,
+   "serial_s": 83.7454747240001,
+   "batched_s": 30.116976617999995,
+   "speedup": 2.7806733652656224
+  }
+ },
+ "smoke": {
+  "greedy_identical": 90,
+  "greedy_total": 90,
+  "sampled_identical": 90,
+  "sampled_total": 90,
+  "grading_identical": 180,
+  "prompts_identical": true,
+  "seconds_serial": 76.55226524500006,
+  "seconds_batched": 24.771988573999977,
+  "speedup": 3.090275333218395
+ }
+}

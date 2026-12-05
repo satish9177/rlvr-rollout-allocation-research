@@ -1,0 +1,98 @@
+{
+  "policy": {
+    "version": 20,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "641d4bc174993b1deccc22771646e47167f14ba0fe9ccb60b1ef29d0365cb592"
+  },
+  "group": 42,
+  "training_seed": 84121,
+  "update": {
+    "gradient_l2_preclip": 2.603971242904663,
+    "parameter_delta_l2": 0.010093800318581612,
+    "autograd_forward_s": 0.1524932520000135,
+    "backward_s": 0.07259278400000824,
+    "optimizer_s": 0.0005694820000030631,
+    "publication_and_reload_s": 0.03878791299999307,
+    "post_qualification_s": 1.0234280669999976
+  },
+  "state": {
+    "seed": 84121,
+    "cap": 32,
+    "version": 20,
+    "policy": {
+      "version": 20,
+      "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+      "adapter": "641d4bc174993b1deccc22771646e47167f14ba0fe9ccb60b1ef29d0365cb592"
+    },
+    "next_group": 43,
+    "groups": 43,
+    "informative": 20,
+    "train_tokens": 2366,
+    "qualification_tokens": 691,
+    "elapsed_s": 102.71511879299999,
+    "optimizer_sha256": "7769a5014de8340dcd2739c04141cc78109520101c1954167eae12731d9c9fee",
+    "allocation": "fixed4",
+    "skipped": 0,
+    "cell_history": {
+      "addsub-1": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "addsub-2": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "precedence-1": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "precedence-2": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "word-1": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "word-2": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "fraction-1": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "fraction-2": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ]
+    }
+  }
+}

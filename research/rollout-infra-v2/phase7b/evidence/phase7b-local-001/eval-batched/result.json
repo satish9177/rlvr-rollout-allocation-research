@@ -1,0 +1,10 @@
+{
+  "status": "evaluated",
+  "targets": [
+    "control",
+    "serial-84121-v024",
+    "batched-84121-v024"
+  ],
+  "held_out_tokens": 2910,
+  "elapsed_s": 29.871224083000016
+}
