@@ -92,6 +92,7 @@ inputs=(
     "$v2/phase7c/schedules.py" "$v2/phase7c/freeze.py" "$v2/phase7c/analyze.py" "$v2/phase7c/test_phase7c.py"
     "$v2/phase7c/run_local.sh" "$v2/phase7c/bank_c_v2_heldout3.json" "$v2/phase7c/workload_c_v2_heldout3.json"
     "$v2/phase7c/freeze_audit.json" "$v2/phase5c/freeze_banks.py" "$v2/phase4d/learning_manifest.json"
+    "$v2/phase8a/profile_gpu.py" "$v2/phase8a/instrumented.py" "$v2/phase8a/run_local.sh"
 )
 # Phase 7C: the archived Phase 6B fixed4 runs of the other two historical seeds, for the reproduction gate.
 for seed in 84143 84163; do
