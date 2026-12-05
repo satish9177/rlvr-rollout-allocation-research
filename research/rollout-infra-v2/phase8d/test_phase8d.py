@@ -50,7 +50,9 @@ class Freeze(unittest.TestCase):
         for seed in analyze.SEEDS:
             self.assertEqual(new['schedules'][str(seed)], old['schedules'][str(seed)])
         self.assertEqual(len(new['held_out']), 96)
-        self.assertFalse(set(new['held_out']) & set(old['held_out']))
+        # Held-out IDs are positional (family-level-index) in every bank; freshness is about the questions.
+        self.assertFalse({t['question'] for t in new['held_out'].values()}
+                         & {t['question'] for t in old['held_out'].values()})
 
 
 class Decision(unittest.TestCase):
