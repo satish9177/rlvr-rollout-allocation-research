@@ -1,0 +1,3 @@
+qualify start 2026-12-05T18:10:48Z
+qualify exit=52 2026-12-05T18:12:56Z
+analyze exit=52 2026-12-05T18:12:56Z

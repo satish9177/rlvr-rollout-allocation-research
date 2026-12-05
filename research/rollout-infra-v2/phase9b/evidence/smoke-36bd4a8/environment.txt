@@ -1,0 +1,7 @@
+kernel 6.18.58.1-microsoft-standard-WSL2
+NVIDIA GeForce RTX 5050 Laptop GPU, 592.82, 12.0, 8151 MiB, 60.00 W, 70.00 W, P4, 49, 180 MHz, 0 %, 0 MiB
+gpu processes: 0
+power online: 1 
+load: 0.00 0.19 0.22 1/284 308410
+torch 2.8.0+cu128 transformers 4.57.1
+power online after: 1 

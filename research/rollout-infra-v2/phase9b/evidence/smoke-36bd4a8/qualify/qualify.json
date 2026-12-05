@@ -1,0 +1,157 @@
+{
+  "version": "phase9b-paged-kv-v1",
+  "smoke": true,
+  "policy": {
+    "version": 24,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "327d4869450b518de39183dbaf776894356244f19cde27100d6c0582ab996211"
+  },
+  "startup_s": 5.733802665003168,
+  "model_memory": {
+    "allocated": 2386035200,
+    "reserved": 2386558976,
+    "peak_allocated": 2386297344,
+    "peak_reserved": 2386558976
+  },
+  "sections": {
+    "validate": {
+      "result": {
+        "gates": {
+          "N1_capture": true,
+          "N2_teacher": true,
+          "N3_identical_history": true,
+          "N4_random_stream": true,
+          "N5_greedy_near_ties": true,
+          "N6_lifecycle": true,
+          "B1_ownership_B2_conservation": true,
+          "B3_stale_blocks": true,
+          "B4_equivalence_to_slot_engine": true,
+          "B5_preemption_resume": true,
+          "B6_zero_relocation": true
+        },
+        "passed": true,
+        "summary": {
+          "rows": {
+            "sampled": 8,
+            "light": 7,
+            "greedy": 4
+          },
+          "sampled_identical_to_serial": 8,
+          "greedy_identical_to_serial": 4,
+          "light_identical_to_reference": 7,
+          "divergences": 0,
+          "greedy_flips": 0,
+          "max_capture": 1.7881409348774469e-06,
+          "max_teacher": 5.2928924560546875e-05,
+          "max_teacher_mean": 5.859322754986351e-06,
+          "max_history_chosen": 1.4336738217934908e-05,
+          "max_history_tv": 3.105906493061376e-06,
+          "resumed_rows_first_token_bitwise": 4
+        },
+        "checks": {
+          "B4_vs_slot_engine": {
+            "tokens_identical": 4,
+            "requests": 4,
+            "bitwise_logits": 4,
+            "max_chosen": 0.0,
+            "max_tv": 0.0
+          },
+          "B5_preemption": {
+            "preemptions": 2,
+            "recompute_tokens": 322,
+            "preempted_requests": 2,
+            "rng_roundtrips": 2,
+            "rng_exact": true,
+            "tokens_identical_to_unpreempted": 4,
+            "no_duplicates": true
+          },
+          "B3_replay_bitwise": true,
+          "B3_poisoned_bitwise": true,
+          "N6_cancellation": {
+            "statuses": {
+              "v00": "cancelled"
+            },
+            "partial_tokens": {
+              "v00": 5
+            },
+            "prefixes": true,
+            "others_finished": true
+          },
+          "N6_capacity": {
+            "rejected": true,
+            "duplicate_refused": true
+          },
+          "lifecycle": {
+            "PV1": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0,
+              "preemptions": 0
+            },
+            "PV2": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0,
+              "preemptions": 2
+            },
+            "PV3-replay": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0,
+              "preemptions": 2
+            },
+            "PV3-poison": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0,
+              "preemptions": 2
+            },
+            "PV4": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0,
+              "preemptions": 0
+            },
+            "PV5": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0,
+              "preemptions": 2
+            },
+            "PV6": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0,
+              "preemptions": 0
+            },
+            "PV7": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0,
+              "preemptions": 0
+            }
+          },
+          "policy_unchanged": true
+        }
+      },
+      "seconds": 53.6081360629978,
+      "finished": "2026-12-05T18:19:37.910326+00:00",
+      "peak_reserved": 3498049536
+    }
+  },
+  "elapsed_s": 59.34604590800154,
+  "memory_gate": {
+    "cap_bytes": 5555214745.6,
+    "peak_reserved_bytes": 3498049536,
+    "passed": true
+  },
+  "policy_unchanged": true
+}

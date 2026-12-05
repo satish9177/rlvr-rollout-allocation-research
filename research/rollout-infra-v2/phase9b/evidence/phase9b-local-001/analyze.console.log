@@ -1,0 +1,109 @@
+{
+ "numerical": {
+  "passed": true,
+  "gates": {
+   "N1_capture": true,
+   "N2_teacher": true,
+   "N3_identical_history": true,
+   "N4_random_stream": true,
+   "N5_greedy_near_ties": true,
+   "N6_lifecycle": true,
+   "B1_ownership_B2_conservation": true,
+   "B3_stale_blocks": true,
+   "B4_equivalence_to_slot_engine": true,
+   "B5_preemption_resume": true,
+   "B6_zero_relocation": true,
+   "N7_memory": true
+  }
+ },
+ "capacity": {
+  "mean_live_ratio": 2.0,
+  "max_decoding_ratio": 3.125,
+  "passed": true
+ },
+ "performance": {
+  "per_policy": {
+   "paged_reservation": {
+    "traces": {
+     "sampled_steady_4": {
+      "throughput_ratio": 1.1239863015213771,
+      "e2e_p95_ratio": 0.9797204393071376,
+      "itl_p99_ratio": 1.2086533058944802,
+      "memory_ratio": 1.1029411764705883,
+      "peak_reserved": 4089446400,
+      "throughput": false,
+      "e2e": true,
+      "itl": true,
+      "memory": false,
+      "passed": false
+     },
+     "pressure_sampled": {
+      "throughput_ratio": 1.3552948208302538,
+      "e2e_p95_ratio": 0.7378465703548532,
+      "itl_p99_ratio": 1.4565783918326503,
+      "memory_ratio": 1.1229050279329609,
+      "peak_reserved": 3793747968,
+      "throughput": true,
+      "e2e": true,
+      "itl": false,
+      "memory": false,
+      "passed": false
+     }
+    },
+    "passed": false
+   },
+   "paged_optimistic": {
+    "traces": {
+     "sampled_steady_4": {
+      "throughput_ratio": 1.1231254138916342,
+      "e2e_p95_ratio": 0.9847390464842954,
+      "itl_p99_ratio": 1.302013746545804,
+      "memory_ratio": 1.1323529411764706,
+      "peak_reserved": 4198498304,
+      "throughput": false,
+      "e2e": true,
+      "itl": false,
+      "memory": false,
+      "passed": false
+     },
+     "pressure_sampled": {
+      "throughput_ratio": 1.6156397681835342,
+      "e2e_p95_ratio": 0.6170440054083051,
+      "itl_p99_ratio": 2.448641370667589,
+      "memory_ratio": 1.127870887647424,
+      "peak_reserved": 3810525184,
+      "throughput": true,
+      "e2e": true,
+      "itl": false,
+      "memory": false,
+      "passed": false
+     }
+    },
+    "passed": false
+   }
+  },
+  "any_policy_passed": false,
+  "best_policy": null,
+  "best_policy_selection": "exploratory (chosen on the same measurements: higher product of primary throughput ratios)"
+ },
+ "gather_bound": {
+  "shares_w8": {
+   "64": 0.027465216112268185,
+   "256": 0.04036214807773921,
+   "448": 0.05341157906851973
+  },
+  "passed": true
+ },
+ "frozen": {
+  "capacity_min": 1.5,
+  "throughput_min": 1.15,
+  "e2e_p95_max": 1.0,
+  "itl_p99_max": 1.25,
+  "memory_max": 1.05,
+  "gather_share_max": 0.15,
+  "primary": [
+   "sampled_steady_4",
+   "pressure_sampled"
+  ]
+ }
+}
