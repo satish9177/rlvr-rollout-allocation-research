@@ -1,0 +1,74 @@
+{
+ "decision": {
+  "outcome": "NO-GO: the frozen throughput, latency or memory criteria are not all met",
+  "numerical": true,
+  "benefit": false,
+  "itl_tail": false,
+  "frozen": {
+   "primary": [
+    "forced_uneven",
+    "sampled_bursty",
+    "sampled_steady_4"
+   ],
+   "throughput_min": 1.2,
+   "e2e_p95_max": 1.0,
+   "ttft_p95_max": 1.0,
+   "itl_p99_max": 2.0,
+   "memory_margin": 1.05
+  }
+ },
+ "numerical": {
+  "passed": true,
+  "gates": {
+   "N1_capture": true,
+   "N2_teacher": true,
+   "N3_identical_history": true,
+   "N4_random_stream": true,
+   "N5_greedy_near_ties": true,
+   "N6_lifecycle": true,
+   "N7_memory": true
+  }
+ },
+ "criteria": {
+  "forced_uneven": {
+   "throughput_ratio": 1.2469994640182684,
+   "e2e_p95_ratio": 0.7715686902750195,
+   "ttft_p95_ratio": 0.4839274880495632,
+   "itl_p99_ratio": 1.1409134281913387,
+   "memory_ratio": 1.0,
+   "P1_throughput": true,
+   "P2_latency": true,
+   "P3_itl_tail": true,
+   "P4_memory": true
+  },
+  "sampled_bursty": {
+   "throughput_ratio": 1.0687866586992043,
+   "e2e_p95_ratio": 0.8749680460092146,
+   "ttft_p95_ratio": 0.8016402435605093,
+   "itl_p99_ratio": 2.185500010336357,
+   "memory_ratio": 1.0,
+   "P1_throughput": false,
+   "P2_latency": true,
+   "P3_itl_tail": false,
+   "P4_memory": true
+  },
+  "sampled_steady_4": {
+   "throughput_ratio": 1.2028710010608887,
+   "e2e_p95_ratio": 0.7410843988150789,
+   "ttft_p95_ratio": 0.6855719142088647,
+   "itl_p99_ratio": 2.293791813124746,
+   "memory_ratio": 1.0,
+   "P1_throughput": true,
+   "P2_latency": true,
+   "P3_itl_tail": false,
+   "P4_memory": true
+  }
+ },
+ "fidelity": {
+  "forced_a_priori_median_abs_makespan_error": 0.10103975911059308,
+  "post_hoc_median_abs_makespan_error": 0.10745779586774684,
+  "post_hoc_median_abs_e2e_p95_error": 0.11739834365552224,
+  "ranking_agreement": 6,
+  "traces": 7
+ }
+}

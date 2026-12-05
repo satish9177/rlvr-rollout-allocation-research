@@ -1,0 +1,92 @@
+{
+  "version": "phase9a-continuous-batching-v1",
+  "smoke": true,
+  "policy": {
+    "version": 24,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "327d4869450b518de39183dbaf776894356244f19cde27100d6c0582ab996211"
+  },
+  "startup_s": 5.4303202660012175,
+  "startup_memory": {
+    "allocated": 2386035200,
+    "reserved": 2386558976,
+    "peak_allocated": 2386297344,
+    "peak_reserved": 2386558976
+  },
+  "sections": {
+    "validate": {
+      "result": {
+        "gates": {
+          "N1_capture": true,
+          "N2_teacher": true,
+          "N3_identical_history": true,
+          "N4_random_stream": true,
+          "N5_greedy_near_ties": true,
+          "N6_lifecycle": true
+        },
+        "passed": true,
+        "summary": {
+          "rows": {
+            "sampled": 8,
+            "light": 17,
+            "greedy": 4
+          },
+          "sampled_identical_to_serial": 8,
+          "sampled_bitwise_serial": 0,
+          "light_identical_to_reference": 17,
+          "greedy_identical_to_serial": 4,
+          "divergences": 0,
+          "greedy_flips": 0,
+          "max_capture": 1.7881409348774469e-06,
+          "max_teacher": 4.553794860839844e-05,
+          "max_teacher_mean": 5.900630640098825e-06,
+          "max_history_chosen": 1.4065698119125614e-05,
+          "max_history_full": 4.810523606479933e-05,
+          "max_history_tv": 3.105906493061376e-06,
+          "min_divergence_margin": null,
+          "max_flip_gap": null
+        },
+        "checks": {
+          "V1_slot_reuse": {
+            "moves": 3,
+            "max_width": 4,
+            "joined_running_batch": 1,
+            "eos_stops": 1,
+            "cap_stops": 3
+          },
+          "V2_replay_bitwise": true,
+          "V3_poisoned_slots_bitwise": true,
+          "V4_reordered_tokens_identical": 4,
+          "V5_unchanged_requests_identical": 2,
+          "V5_unchanged_requests": 2,
+          "V6_cancellation": {
+            "statuses": {
+              "v00": "cancelled"
+            },
+            "partial_tokens": {
+              "v00": 5
+            },
+            "prefixes": true,
+            "others_finished": true
+          },
+          "V8_phase7_batched": {
+            "identical_to_engine": 4,
+            "identical_to_serial": 4,
+            "requests": 4
+          },
+          "V10_capacity": {
+            "rejected": true,
+            "refusals": [
+              true,
+              true
+            ]
+          },
+          "policy_unchanged": true
+        }
+      },
+      "seconds": 57.93028593000054,
+      "finished": "2026-12-05T17:07:36.553223+00:00",
+      "peak_reserved": 3481272320
+    }
+  }
+}

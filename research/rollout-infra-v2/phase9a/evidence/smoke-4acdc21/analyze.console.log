@@ -1,0 +1,60 @@
+{
+ "decision": {
+  "outcome": "NO-GO: the prototype failed numerical or lifecycle validation",
+  "numerical": false,
+  "benefit": false,
+  "itl_tail": false,
+  "frozen": {
+   "primary": [
+    "forced_uneven",
+    "sampled_bursty",
+    "sampled_steady_4"
+   ],
+   "throughput_min": 1.2,
+   "e2e_p95_max": 1.0,
+   "ttft_p95_max": 1.0,
+   "itl_p99_max": 2.0,
+   "memory_margin": 1.05
+  }
+ },
+ "numerical": {
+  "passed": false,
+  "gates": {
+   "N7_memory": true
+  }
+ },
+ "criteria": {
+  "forced_uneven": {
+   "throughput_ratio": 0.9990162057449279,
+   "e2e_p95_ratio": 1.000984887905699,
+   "ttft_p95_ratio": 1.0116388010269861,
+   "itl_p99_ratio": 0.9914579963384599,
+   "memory_ratio": 1.0,
+   "P1_throughput": false,
+   "P2_latency": false,
+   "P3_itl_tail": true,
+   "P4_memory": true
+  },
+  "sampled_bursty": {
+   "measured": false
+  },
+  "sampled_steady_4": {
+   "throughput_ratio": 1.4581997764704306,
+   "e2e_p95_ratio": 0.6342697981808694,
+   "ttft_p95_ratio": 0.026261086818487454,
+   "itl_p99_ratio": 0.9806576466947081,
+   "memory_ratio": 1.0,
+   "P1_throughput": true,
+   "P2_latency": true,
+   "P3_itl_tail": true,
+   "P4_memory": true
+  }
+ },
+ "fidelity": {
+  "forced_a_priori_median_abs_makespan_error": 0.12323836357643073,
+  "post_hoc_median_abs_makespan_error": 0.1442009757987219,
+  "post_hoc_median_abs_e2e_p95_error": 0.15792384966188522,
+  "ranking_agreement": 2,
+  "traces": 2
+ }
+}

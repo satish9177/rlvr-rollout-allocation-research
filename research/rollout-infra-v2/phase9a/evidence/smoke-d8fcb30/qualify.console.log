@@ -1,0 +1,35 @@
+{"sequence":1,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.list","state":"begin","utc":"2026-12-05T17:06:33.192410+00:00","elapsed_s":2.476368,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":2,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.list","state":"end","utc":"2026-12-05T17:06:33.196771+00:00","elapsed_s":2.480731,"seconds":0.000439,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":3,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T17:06:33.198527+00:00","elapsed_s":2.482479,"file":"config.json"}
+{"sequence":4,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T17:06:33.200857+00:00","elapsed_s":2.484808,"seconds":0.000488,"file":"config.json","bytes":726}
+{"sequence":5,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T17:06:33.202186+00:00","elapsed_s":2.486136,"file":"generation_config.json"}
+{"sequence":6,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T17:06:33.203747+00:00","elapsed_s":2.487696,"seconds":0.000353,"file":"generation_config.json","bytes":239}
+{"sequence":7,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T17:06:33.205038+00:00","elapsed_s":2.488995,"file":"tokenizer.json"}
+{"sequence":8,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T17:06:33.220232+00:00","elapsed_s":2.504199,"seconds":0.013616,"file":"tokenizer.json","bytes":11422654}
+{"sequence":9,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T17:06:33.222041+00:00","elapsed_s":2.505995,"file":"tokenizer_config.json"}
+{"sequence":10,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T17:06:33.223663+00:00","elapsed_s":2.507611,"seconds":0.000383,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":11,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T17:06:33.224767+00:00","elapsed_s":2.508716,"file":"merges.txt"}
+{"sequence":12,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T17:06:33.228896+00:00","elapsed_s":2.512846,"seconds":0.002497,"file":"merges.txt","bytes":1671853}
+{"sequence":13,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T17:06:33.230360+00:00","elapsed_s":2.514317,"file":"vocab.json"}
+{"sequence":14,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T17:06:33.236307+00:00","elapsed_s":2.52027,"seconds":0.004478,"file":"vocab.json","bytes":2776833}
+{"sequence":15,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T17:06:33.238027+00:00","elapsed_s":2.521978,"file":"model.safetensors"}
+{"sequence":16,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T17:06:34.848071+00:00","elapsed_s":4.132036,"seconds":1.608612,"file":"model.safetensors","bytes":1503300328}
+{"sequence":17,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"cuda.initialize","state":"begin","utc":"2026-12-05T17:06:34.856104+00:00","elapsed_s":4.14007}
+{"sequence":18,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"cuda.initialize","state":"end","utc":"2026-12-05T17:06:35.305271+00:00","elapsed_s":4.589239,"seconds":0.447634}
+{"sequence":19,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"hf.load_weights","state":"begin","utc":"2026-12-05T17:06:35.701327+00:00","elapsed_s":4.985285}
+{"sequence":20,"pid":294928,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"hf.load_weights","state":"end","utc":"2026-12-05T17:06:38.585092+00:00","elapsed_s":7.869065,"seconds":2.880634}
+validate done in 57.9s
+Traceback (most recent call last):
+  File "/home/hp/phase3-local-vllm-0110-cu128/phase9a-runs/smoke-d8fcb30/src/research/rollout-infra-v2/phase9a/qualify.py", line 516, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/hp/phase3-local-vllm-0110-cu128/phase9a-runs/smoke-d8fcb30/src/research/rollout-infra-v2/phase9a/qualify.py", line 492, in main
+    result = calibrate(ctx)
+             ^^^^^^^^^^^^^^
+  File "/home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hp/phase3-local-vllm-0110-cu128/phase9a-runs/smoke-d8fcb30/src/research/rollout-infra-v2/phase9a/qualify.py", line 351, in calibrate
+    decode={k: (v, float(c + dw * w + e * w * t)) for k, (w, t) in zip(decode, rows)})
+                ^
+NameError: name 'v' is not defined
