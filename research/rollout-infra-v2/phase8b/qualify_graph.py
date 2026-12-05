@@ -47,6 +47,7 @@ SMOKE = os.environ.get('PHASE8B_SMOKE') == '1'
 NS = 'phase8b-smoke' if SMOKE else 'phase8b'
 LENGTH = 128  # static cache length: every training prompt plus the cap 32 fits (checked at startup)
 SPEED_GATE = 1.4
+MEMORY_FRACTION = .65  # the process cap set by phase5c/run.setup (5.17 GiB on this GPU)
 EXIT_FAILED = 45
 
 
@@ -195,8 +196,9 @@ def lifecycle(ctx):
     recaptures = graph.stats['recaptures']
     tick = perf_counter()
     refreshed = logits_of(graph, probe, TRAIN_CAP, eos, pad, mode='forced', forced=forced)
+    # The eager prefill reads the new storage and the stale graph the old one, so a stale replay is a mixture;
+    # the hazard is that it differs from decoding with the current weights.
     checks['L8_storage_replacement'] = dict(
-        stale_replay_used_old_storage=bitwise(stale[2], synthetic[2]),
         stale_replay_differs_from_current=max_diff(stale[2], current[2]),
         recaptured=graph.stats['recaptures'] == recaptures + 1, recapture_and_decode_s=perf_counter() - tick,
         bitwise=bitwise(refreshed[2], current[2]))
@@ -216,8 +218,7 @@ def lifecycle(ctx):
         checks['L6_inplace_optimizer_step']['bitwise'], checks['L6_inplace_optimizer_step']['recaptures'] == 0,
         checks['L6_inplace_optimizer_step']['moved'] > 0,
         checks['L7_publish_and_reload']['bitwise'], checks['L7_publish_and_reload']['equals_pre_publication'],
-        checks['L8_storage_replacement']['stale_replay_used_old_storage'],
-        checks['L8_storage_replacement']['stale_replay_differs_from_current'] > 0,
+        checks['L8_storage_replacement']['stale_replay_differs_from_current'] > 1e-3,
         checks['L8_storage_replacement']['recaptured'], checks['L8_storage_replacement']['bitwise'],
         checks['L9_restore_trained_checkpoint']['bitwise']])
     graph.release()
@@ -415,7 +416,8 @@ def bench(ctx, out_dir):
     decoder = GraphDecoder(ctx.model, LENGTH)
     _, capture_s = timed(decoder.ensure)
     result['setup'] = dict(capture_s=capture_s, widths=decoder.rows, before=before, after_capture=memory(),
-                           graph_pool_reserved_delta=memory()['reserved'] - before['reserved'])
+                           allocated_delta=memory()['allocated'] - before['allocated'],
+                           reserved_delta=memory()['reserved'] - before['reserved'])
 
     def graph_fn(policy=policy, admission=admission):
         rows = []
@@ -516,12 +518,16 @@ def main():
         tick = monotonic()
         result = dict(lifecycle=lambda: lifecycle(ctx), equivalence=lambda: equivalence(ctx, args.out),
                       bench=lambda: bench(ctx, args.out), nsys=lambda: nsys(ctx, args.out))[name]()
-        report['sections'][name] = dict(result=result, seconds=monotonic() - tick, memory=runner.snapshot())
+        report['sections'][name] = dict(result=result, seconds=monotonic() - tick, memory=runner.snapshot(),
+                                        peak_reserved=torch.cuda.max_memory_reserved())
         write_json(args.out / 'qualify.json', report)
         print(f'{name} done in {monotonic() - tick:.1f}s', flush=True)
     report['elapsed_s'] = monotonic() - started
     sections = report['sections']
-    report['decision_inputs'] = dict(
+    cap = MEMORY_FRACTION * torch.cuda.get_device_properties(0).total_memory
+    peak = max(v['peak_reserved'] for v in sections.values())
+    report['memory_gate'] = dict(cap_bytes=cap, peak_reserved_bytes=peak, passed=peak <= cap)
+    report['decision_inputs'] = dict(memory=report['memory_gate']['passed'],
         lifecycle=sections.get('lifecycle', {}).get('result', {}).get('passed'),
         numerical=sections.get('equivalence', {}).get('result', {}).get('passed'),
         speed=sections.get('bench', {}).get('result', {}).get('speed_gate'))
