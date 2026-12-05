@@ -1,0 +1,46 @@
+{
+  "version": "phase8b-cuda-graph-decode-v1",
+  "smoke": false,
+  "length": 128,
+  "longest_training_prompt": 71,
+  "fits": true,
+  "startup_s": 5.034193264000351,
+  "sections": {
+    "nsys": {
+      "result": {
+        "eager_b4_group": {
+          "seconds": 0.27729861099942354,
+          "steps": 8,
+          "tokens": 31
+        },
+        "graph_b4_group": {
+          "seconds": 0.16914662700219196,
+          "steps": 8,
+          "tokens": 31
+        }
+      },
+      "seconds": 4.153256613000849,
+      "memory": {
+        "free": 4685037568,
+        "total": 8546484224,
+        "peak_allocated": 2594699776,
+        "peak_reserved": 2646605824,
+        "peak_rss_kib": 6132092,
+        "guest_available_kib": 14508956
+      },
+      "peak_reserved": 2646605824
+    }
+  },
+  "elapsed_s": 9.19245882100222,
+  "memory_gate": {
+    "cap_bytes": 5555214745.6,
+    "peak_reserved_bytes": 2646605824,
+    "passed": true
+  },
+  "decision_inputs": {
+    "memory": true,
+    "lifecycle": null,
+    "numerical": null,
+    "speed": null
+  }
+}

@@ -1,0 +1,249 @@
+{
+ "source": "phase8b.sqlite",
+ "cases": {
+  "eager_b4_group": {
+   "wall_ms": 277.554295,
+   "kernels": 14487,
+   "kernel_ms": 101.05443,
+   "gpu_busy_share": 0.364088871332364,
+   "launches": 14487,
+   "launch_api_ms": 103.541234,
+   "d2h_copies": 16,
+   "categories": {
+    "gemm_gemv": {
+     "kernels": 2288,
+     "ms": 83.67413,
+     "share": 0.828010508792143
+    },
+    "elementwise": {
+     "kernels": 8895,
+     "ms": 8.750403,
+     "share": 0.08659098863849908
+    },
+    "copy_cat_index": {
+     "kernels": 1600,
+     "ms": 5.084876,
+     "share": 0.05031818991013061
+    },
+    "reduce": {
+     "kernels": 1348,
+     "ms": 2.6323,
+     "share": 0.026048338504309015
+    },
+    "other": {
+     "kernels": 99,
+     "ms": 0.563512,
+     "share": 0.005576321592234997
+    },
+    "softmax": {
+     "kernels": 224,
+     "ms": 0.253465,
+     "share": 0.0025082027576623805
+    },
+    "sampling": {
+     "kernels": 33,
+     "ms": 0.095744,
+     "share": 0.0009474498050209179
+    }
+   }
+  },
+  "graph_b4_group": {
+   "wall_ms": 169.206377,
+   "kernels": 13484,
+   "kernel_ms": 119.449755,
+   "gpu_busy_share": 0.7059412128421141,
+   "launches": 2655,
+   "launch_api_ms": 23.037555,
+   "d2h_copies": 9,
+   "categories": {
+    "gemm_gemv": {
+     "kernels": 1896,
+     "ms": 82.394049,
+     "share": 0.6897799748521879
+    },
+    "attention": {
+     "kernels": 196,
+     "ms": 17.109722,
+     "share": 0.1432378157661353
+    },
+    "copy_cat_index": {
+     "kernels": 1577,
+     "ms": 9.489304,
+     "share": 0.07944180379440711
+    },
+    "elementwise": {
+     "kernels": 8511,
+     "ms": 7.676782,
+     "share": 0.06426787564361267
+    },
+    "reduce": {
+     "kernels": 1145,
+     "ms": 2.25952,
+     "share": 0.018916070610609455
+    },
+    "other": {
+     "kernels": 98,
+     "ms": 0.377276,
+     "share": 0.0031584493413150993
+    },
+    "sampling": {
+     "kernels": 33,
+     "ms": 0.095903,
+     "share": 0.0008028731410960198
+    },
+    "softmax": {
+     "kernels": 28,
+     "ms": 0.047199,
+     "share": 0.0003951368506364873
+    }
+   }
+  }
+ },
+ "launch_api_us": {
+  "calls": 17142,
+  "median": 6.633,
+  "p90": 8.806
+ },
+ "top_kernels": [
+  {
+   "name": "void gemmSN_TN_kernel<float, (int)128, (int)16, (int)2, (int)4, (int)4, (int)4, (bool)1, cublasGemvTensorStridedBatched<const float>, cublasGemvTensorStridedBat",
+   "category": "gemm_gemv",
+   "instances": 2748,
+   "ms": 114.263685,
+   "share": 0.5181928179730466
+  },
+  {
+   "name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_tn_align1>(T1::Params)",
+   "category": "gemm_gemv",
+   "instances": 296,
+   "ms": 21.645426,
+   "share": 0.09816333417889551
+  },
+  {
+   "name": "void gemmSN_TN_kernel<float, (int)128, (int)16, (int)2, (int)4, (int)4, (int)4, (bool)0, cublasGemvTensorStridedBatched<const float>, cublasGemvTensorStridedBat",
+   "category": "gemm_gemv",
+   "instances": 458,
+   "ms": 19.08248,
+   "share": 0.08654021691243638
+  },
+  {
+   "name": "fmha_cutlassF_f32_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, (bool)1, (int)64, (int)128, (int)128, (bool)1, (boo",
+   "category": "attention",
+   "instances": 196,
+   "ms": 17.109722,
+   "share": 0.07759363841552486
+  },
+  {
+   "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[la",
+   "category": "copy_cat_index",
+   "instances": 1066,
+   "ms": 9.415478,
+   "share": 0.04269977007465867
+  },
+  {
+   "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_",
+   "category": "elementwise",
+   "instances": 5408,
+   "ms": 5.949649,
+   "share": 0.026982023039608068
+  },
+  {
+   "name": "void gemv2T_kernel_val<int, int, float, float, float, float, (int)128, (int)16, (int)4, (int)4, (bool)0, (bool)0, cublasGemvParamsEx<int, cublasGemvTensorStride",
+   "category": "gemm_gemv",
+   "instances": 2,
+   "ms": 4.408083,
+   "share": 0.01999092670281972
+  },
+  {
+   "name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_64x64_8x5_tn_align1>(T1::Params)",
+   "category": "gemm_gemv",
+   "instances": 184,
+   "ms": 4.347834,
+   "share": 0.019717693793430722
+  },
+  {
+   "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, (int)4, (int)",
+   "category": "reduce",
+   "instances": 1808,
+   "ms": 2.829355,
+   "share": 0.012831298417306684
+  },
+  {
+   "name": "void at::native::<unnamed>::CatArrayBatchedCopy<at::native::<unnamed>::OpaqueType<(unsigned int)4>, unsigned int, (int)4, (int)64, (int)64>(T1 *, at::native::<u",
+   "category": "copy_cat_index",
+   "instances": 1008,
+   "ms": 1.866281,
+   "share": 0.008463698772882701
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<float>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+   "category": "elementwise",
+   "instances": 1968,
+   "ms": 1.623813,
+   "share": 0.007364091525065613
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase &, T2)::[l",
+   "category": "elementwise",
+   "instances": 1808,
+   "ms": 1.481384,
+   "share": 0.0067181672765077
+  },
+  {
+   "name": "void at::native::<unnamed>::CatArrayBatchedCopy_alignedK_contig<at::native::<unnamed>::OpaqueType<(unsigned int)4>, unsigned int, (int)4, (int)128, (int)1, (int",
+   "category": "copy_cat_index",
+   "instances": 392,
+   "ms": 1.46554,
+   "share": 0.006646313764974574
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[l",
+   "category": "elementwise",
+   "instances": 1808,
+   "ms": 1.200497,
+   "share": 0.005444327507888342
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+   "category": "elementwise",
+   "instances": 1808,
+   "ms": 1.174867,
+   "share": 0.005328093886290639
+  },
+  {
+   "name": "std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, float, float, float, float, (bool)0, (bool)1, (bool)0, (bool)0, (int)6, (bool)0, cublasGemvPar",
+   "category": "gemm_gemv",
+   "instances": 168,
+   "ms": 0.935956,
+   "share": 0.004244617851584087
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::arra",
+   "category": "elementwise",
+   "instances": 536,
+   "ms": 0.819602,
+   "share": 0.0037169453269106888
+  },
+  {
+   "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::neg_kernel_cuda(at::TensorIteratorBase &)::[lambda() (",
+   "category": "elementwise",
+   "instances": 896,
+   "ms": 0.808882,
+   "share": 0.0036683294695744662
+  },
+  {
+   "name": "void at::native::<unnamed>::indexSelectSmallIndex<float, long, unsigned int, (int)2, (int)2, (int)-2>(at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::Te",
+   "category": "copy_cat_index",
+   "instances": 70,
+   "ms": 0.767826,
+   "share": 0.0034821379920748443
+  },
+  {
+   "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[l",
+   "category": "elementwise",
+   "instances": 504,
+   "ms": 0.659283,
+   "share": 0.0029898888313616362
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{"sequence":1,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.list","state":"begin","utc":"2026-12-05T12:50:49.042453+00:00","elapsed_s":2.467773,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":2,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.list","state":"end","utc":"2026-12-05T12:50:49.045333+00:00","elapsed_s":2.47065,"seconds":3.6e-05,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":3,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T12:50:49.046873+00:00","elapsed_s":2.472196,"file":"config.json"}
+{"sequence":4,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T12:50:49.048150+00:00","elapsed_s":2.473466,"seconds":0.000106,"file":"config.json","bytes":726}
+{"sequence":5,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T12:50:49.049381+00:00","elapsed_s":2.474698,"file":"generation_config.json"}
+{"sequence":6,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T12:50:49.050721+00:00","elapsed_s":2.476039,"seconds":7.2e-05,"file":"generation_config.json","bytes":239}
+{"sequence":7,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T12:50:49.052522+00:00","elapsed_s":2.477844,"file":"tokenizer.json"}
+{"sequence":8,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T12:50:49.060039+00:00","elapsed_s":2.485359,"seconds":0.006094,"file":"tokenizer.json","bytes":11422654}
+{"sequence":9,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T12:50:49.061524+00:00","elapsed_s":2.486848,"file":"tokenizer_config.json"}
+{"sequence":10,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T12:50:49.062983+00:00","elapsed_s":2.488299,"seconds":8e-05,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":11,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T12:50:49.065273+00:00","elapsed_s":2.490594,"file":"merges.txt"}
+{"sequence":12,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T12:50:49.067482+00:00","elapsed_s":2.492799,"seconds":0.000954,"file":"merges.txt","bytes":1671853}
+{"sequence":13,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T12:50:49.068781+00:00","elapsed_s":2.494098,"file":"vocab.json"}
+{"sequence":14,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T12:50:49.071325+00:00","elapsed_s":2.496641,"seconds":0.001477,"file":"vocab.json","bytes":2776833}
+{"sequence":15,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-05T12:50:49.072875+00:00","elapsed_s":2.498194,"file":"model.safetensors"}
+{"sequence":16,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-05T12:50:49.857208+00:00","elapsed_s":3.282531,"seconds":0.783072,"file":"model.safetensors","bytes":1503300328}
+{"sequence":17,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"cuda.initialize","state":"begin","utc":"2026-12-05T12:50:49.863866+00:00","elapsed_s":3.289184}
+{"sequence":18,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"cuda.initialize","state":"end","utc":"2026-12-05T12:50:51.188255+00:00","elapsed_s":4.613578,"seconds":1.323061}
+{"sequence":19,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"hf.load_weights","state":"begin","utc":"2026-12-05T12:50:51.611073+00:00","elapsed_s":5.036399}
+{"sequence":20,"pid":160384,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"hf.load_weights","state":"end","utc":"2026-12-05T12:50:53.978283+00:00","elapsed_s":7.403605,"seconds":2.363052}
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-hp/nsys-report-196f.qdstrm'
+nsys done in 4.2s
+decision inputs {'memory': True, 'lifecycle': None, 'numerical': None, 'speed': None}
+Generated:
+	/home/hp/phase3-local-vllm-0110-cu128/phase8b-runs/phase8b-local-001/runs/nsys/phase8b.nsys-rep
+Processing 66448 events: 
+Processing [/home/hp/phase3-local-vllm-0110-cu128/phase8b-runs/phase8b-local-001/runs/nsys/phase8b.sqlite] with [/home/hp/phase8a-tools/nsys-2026.5.2/opt/nvidia/nsight-systems/2026.5.2/target-linux-x64/reports/cuda_gpu_kern_sum.py] to [/home/hp/phase3-local-vllm-0110-cu128/phase8b-runs/phase8b-local-001/runs/nsys/phase8b_cuda_gpu_kern_sum.csv]... PROCESSED
+Processing [/home/hp/phase3-local-vllm-0110-cu128/phase8b-runs/phase8b-local-001/runs/nsys/phase8b.sqlite] with [/home/hp/phase8a-tools/nsys-2026.5.2/opt/nvidia/nsight-systems/2026.5.2/target-linux-x64/reports/cuda_api_sum.py] to [/home/hp/phase3-local-vllm-0110-cu128/phase8b-runs/phase8b-local-001/runs/nsys/phase8b_cuda_api_sum.csv]... PROCESSED
+Processing [/home/hp/phase3-local-vllm-0110-cu128/phase8b-runs/phase8b-local-001/runs/nsys/phase8b.sqlite] with [/home/hp/phase8a-tools/nsys-2026.5.2/opt/nvidia/nsight-systems/2026.5.2/target-linux-x64/reports/nvtx_sum.py] to [/home/hp/phase3-local-vllm-0110-cu128/phase8b-runs/phase8b-local-001/runs/nsys/phase8b_nvtx_sum.csv]... PROCESSED

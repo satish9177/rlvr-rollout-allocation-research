@@ -1,0 +1,5 @@
+kernel 6.18.58.1-microsoft-standard-WSL2
+NVIDIA GeForce RTX 5050 Laptop GPU, 592.82, 12.0, 8151 MiB, 60.00 W, 70.00 W, P4, 48
+power online: 1 
+torch 2.8.0+cu128 transformers 4.57.1
+isolated nsys: NVIDIA Nsight Systems version 2026.5.2.323-265239015215v0

@@ -1,0 +1,4 @@
+qualify start 2026-12-05T12:40:23Z
+qualify exit=45 2026-12-05T12:41:33Z
+nsys start 2026-12-05T12:41:33Z
+nsys exit=0 2026-12-05T12:41:49Z

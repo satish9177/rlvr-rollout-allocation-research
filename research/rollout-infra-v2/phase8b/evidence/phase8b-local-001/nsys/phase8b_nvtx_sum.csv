@@ -1,0 +1,4 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+62.1,277554295,1,277554295.0,277554295.0,277554295,277554295,0.0,PushPop,:case/eager_b4_group
+37.9,169206377,1,169206377.0,169206377.0,169206377,169206377,0.0,PushPop,:case/graph_b4_group
+0.0,98123,2,49061.5,49061.5,46026,52097,4292.8,PushPop,CCCL:cub::DeviceScan::InclusiveScan
