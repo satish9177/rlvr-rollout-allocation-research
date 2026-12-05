@@ -1,0 +1,22 @@
+{
+ "serial": {
+  "groups": 3,
+  "updates": 2,
+  "versions": 2,
+  "identical_groups": true,
+  "identical_updates": true,
+  "identical_qualification": true,
+  "passed": true
+ },
+ "batched": {
+  "groups": 3,
+  "versions": 2,
+  "rollout_backend": "batched",
+  "all_rows_batched": true,
+  "max_capture": 1.7881372968986398e-06,
+  "max_teacher": 3.9577484130859375e-05,
+  "qualification_passed": true,
+  "passed": true
+ },
+ "passed": true
+}
