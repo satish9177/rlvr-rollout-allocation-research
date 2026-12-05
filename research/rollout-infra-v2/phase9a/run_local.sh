@@ -2,9 +2,9 @@
 # Phase 9A on the local RTX 5050 (Ubuntu WSL2), one GPU process, bounded, AC power only.
 # CPU tests (9A, 8B, 7A), environment check, then qualify.py (validate, calibrate, predict, perf) under a GPU
 # board monitor, then the CPU analysis. Inference only: no training, no held-out arithmetic data.
-# Usage (WSL): bash run_local.sh SOURCE_ARCHIVE.tar.gz NEW_RUN_ID [smoke]
+# Usage (WSL): bash run_local.sh SOURCE_ARCHIVE.tar.gz NEW_RUN_ID [full|smoke] [SECTIONS]
 set -uo pipefail
-archive=$1 run=$2 mode=${3:-full}
+archive=$1 run=$2 mode=${3:-full} sections=${4:-validate,calibrate,predict,perf}
 root=${LOCAL_WSL_ROOT:-"$HOME/phase3-local-vllm-0110-cu128"}
 py=$root/venv/bin/python
 model=$root/qwen3-0.6b
@@ -45,7 +45,7 @@ monitor=$!
 trap 'kill $monitor 2>/dev/null' EXIT
 printf 'qualify start %s\n' "$(date -u +%FT%TZ)" >> "$runs/campaign.txt"
 timeout --signal=TERM --kill-after=10s "$budget" "$py" -u -B "$src/phase9a/qualify.py" --model "$model" \
-    --bench "$src/phase9a/benchmark.json" --out "$runs/qualify" > "$runs/qualify.console.log" 2>&1
+    --bench "$src/phase9a/benchmark.json" --out "$runs/qualify" --sections "$sections" > "$runs/qualify.console.log" 2>&1
 status=$?
 printf 'qualify exit=%s %s\n' "$status" "$(date -u +%FT%TZ)" >> "$runs/campaign.txt"
 kill $monitor 2>/dev/null

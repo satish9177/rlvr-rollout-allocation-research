@@ -348,7 +348,7 @@ def calibrate(ctx):
     # Fitted prefill and step exclude sampling: the fixed part of sampling (softmax, host transfer) joins the
     # base terms and sample_per_row is added per row by the cost model.
     fit = dict(prefill={k: (v, float(a + b * k)) for k, v in prefill.items()},
-               decode={k: (v, float(c + dw * w + e * w * t)) for k, (w, t) in zip(decode, rows)})
+               decode={k: (decode[k], float(c + dw * w + e * w * t)) for k, (w, t) in zip(decode, rows)})
     del eng
     torch.cuda.empty_cache()
     return dict(prefill_s=prefill, decode_s=decode, sampling_s=sampling, move_256_s=move, cost=cost, fit=fit)
