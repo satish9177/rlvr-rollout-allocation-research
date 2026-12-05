@@ -13,21 +13,23 @@ from time import monotonic, perf_counter
 HERE = Path(__file__).resolve().parent
 V2 = HERE.parent
 sys.path[:0] = [str(V2 / 'phase4c'), str(V2 / 'phase5b'), str(V2 / 'phase5a'), str(V2 / 'phase4d'), str(HERE),
-                str(V2 / 'phase6b')]
+                str(V2 / 'phase6b'), str(V2 / 'phase7a')]
 from common import GIB, STARTED, append, digest, file_sha, memory, read_json, write_json  # noqa: E402
 from infra_v1 import verify_snapshot  # noqa: E402
 from startup_timing import StartupLog  # noqa: E402
 from contract import Admission, Policy  # noqa: E402
-from reference import compare, draw, step, validate_row  # noqa: E402
+from reference import CAPTURE_ERROR, compare, draw, step, validate_row  # noqa: E402
 from grpo_core import compute_group_advantages  # noqa: E402
 from grpo_update import assert_deterministic_forward, clipped_objective, parameter_delta_norm  # noqa: E402
 from rollout_policy import generate_batch, score_response  # noqa: E402
+from sampling_contract import compare_chosen_logprobs  # noqa: E402
 import arithmetic_v1  # noqa: E402
 import arithmetic_v2  # noqa: E402
 from freeze_hf_bank import FAMILIES, derived_seed  # noqa: E402
 import design  # noqa: E402
 import adapter8  # noqa: E402
 import allocation  # noqa: E402
+import batched  # noqa: E402
 
 import torch  # noqa: E402
 from transformers import AutoTokenizer  # noqa: E402
@@ -49,6 +51,8 @@ TOKENS = dict(screen=2 * 8 * GROUP * SCREEN_CAP, confirm=design.CALIBRATION_TOKE
               train=SEED_GROUPS * GROUP * 64, qualification=19_200 // 3, curve=5_120, held_out=40_960)
 WALL = dict(screen=1800, confirm=3600, qualify=1800, train=90 * 60, evaluate=90 * 60)
 SMOKE = os.environ.get('PHASE5C_SMOKE') == '1'
+BACKENDS = ('hf-serial', 'batched')  # Phase 7A: 'batched' is opt-in; the historical path stays the default.
+EVAL_BATCH = 8
 ENVELOPE = 192
 
 
@@ -109,7 +113,8 @@ def setup(args, stage):
         python=platform.python_version(), system=platform.platform(), gpu=torch.cuda.get_device_name(),
         capability=list(capability), device_class=DEVICES[capability], model=spec, memory=memory(torch),
         source_sha256={p.relative_to(V2).as_posix(): file_sha(p) for p in sorted(V2.glob('phase5c/*.py'))},
-        workload=str(args.workload.name), tf32_matmul=torch.backends.cuda.matmul.allow_tf32,
+        workload=str(args.workload.name), rollout_backend=getattr(args, 'rollout_backend', 'hf-serial'),
+        tf32_matmul=torch.backends.cuda.matmul.allow_tf32,
         tf32_cudnn=torch.backends.cudnn.allow_tf32, revision=os.environ.get('PHASE5C_REVISION')))
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, trust_remote_code=False)
     with log.span('hf.load_weights'):
@@ -226,6 +231,34 @@ class Stage:
                 raise RuntimeError('Actual FP32 multinomial capture failed')
         admission.finish(name)
         return row
+
+    def batch(self, policy, admission, names, prompts, seeds, cap, sink, ledger, *, greedy=False):
+        """Phase 7A batched decoding of several requests on one policy; each keeps its own seed and receipt."""
+        for name in names:
+            admission.submit(name, policy)
+        decoded, _ = batched.decode(self.model, prompts, cap, self.eos, self.tok.pad_token_id,
+                                    mode='greedy' if greedy else 'sample', seeds=None if greedy else seeds)
+        rows = []
+        for name, ids, seed, result in zip(names, prompts, seeds, decoded, strict=True):
+            row = dict(seed=seed, prompt_ids=list(ids), generated_ids=result.generated_ids,
+                       text=self.tok.decode(result.generated_ids, skip_special_tokens=True),
+                       truncated=result.truncated, policy=policy.receipt())
+            if not greedy:
+                row.update(behavior_logp=result.behavior_logp, phase1_logp=result.phase1_logp,
+                           capture=compare_chosen_logprobs(torch.tensor(result.behavior_logp),
+                                                           torch.tensor(result.phase1_logp),
+                                                           max_tol=CAPTURE_ERROR, mean_tol=CAPTURE_ERROR))
+            row.update(request_id=name, cap=cap, finish_reason='cap' if row['truncated'] else 'eos',
+                       backend='batched', batch_size=len(prompts))
+            ledger.charged += len(row['generated_ids'])
+            append(sink, row)
+            if not greedy:
+                validate_row(row, policy, self.eos, cap)
+                if not row['capture']['passed']:
+                    raise RuntimeError('Actual FP32 multinomial capture failed')
+            admission.finish(name)
+            rows.append(row)
+        return rows
 
     def group(self, policy, admission, label, ids, seeds, cap, ledger, sink):
         ledger.admit(len(seeds) * cap)
@@ -365,10 +398,16 @@ def qualification_rows(stage, policy, admission, cap, seed, label, ledger, sink)
     rows = []
     ledger.admit(GROUP * cap)
     stage.boundary()
-    for index, item in enumerate(stage.data['calibration'][:GROUP]):
-        ids = prompt(stage.tok, stage.data['development'][item['id']], stage.data)
-        rows.append(stage.sample(policy, admission, f'{label}/{index}', ids,
-                                 derived_seed('qualification', seed, label, index), cap, sink, ledger))
+    items = list(enumerate(stage.data['calibration'][:GROUP]))
+    prompts = [prompt(stage.tok, stage.data['development'][item['id']], stage.data) for _, item in items]
+    seeds = [derived_seed('qualification', seed, label, index) for index, _ in items]
+    if getattr(stage.args, 'rollout_backend', 'hf-serial') == 'batched':
+        rows = stage.batch(policy, admission, [f'{label}/{index}' for index, _ in items], prompts, seeds, cap, sink,
+                           ledger)
+    else:
+        for (index, _), ids, draw_seed in zip(items, prompts, seeds, strict=True):
+            rows.append(stage.sample(policy, admission, f'{label}/{index}', ids, draw_seed, cap, sink, ledger))
+    # The independent teacher stays the historical B = 1 no-cache forward for every backend.
     compare(stage.model, rows)
     return rows
 
@@ -436,6 +475,8 @@ def save_optimizer(optimizer, path):
 
 
 def train(args):
+    if args.rollout_backend == 'batched' and args.allocation == 'until_mixed':
+        raise ValueError('until_mixed draws sequentially and cannot use the batched backend')
     stage = Stage(args, 'train')
     cap = selected_cap(args)
     seed = args.seed
@@ -447,7 +488,8 @@ def train(args):
     root = out / 'policies'
     if state_path.exists():
         state = read_json(state_path)
-        if state['seed'] != seed or state['cap'] != cap or state.get('allocation', 'fixed4') != rule:
+        if (state['seed'] != seed or state['cap'] != cap or state.get('allocation', 'fixed4') != rule
+                or state.get('rollout_backend', 'hf-serial') != args.rollout_backend):
             raise ValueError('Resume state belongs to a different run')
         path = root / f'v{state["version"]:03}'
         policy, parameters = adapter8.attach(torch, stage.model, path, stage.base, trainable=True)
@@ -470,6 +512,8 @@ def train(args):
         state = dict(seed=seed, cap=cap, version=0, policy=policy.receipt(), next_group=0, groups=0, informative=0,
                      train_tokens=0, qualification_tokens=0, elapsed_s=0., optimizer_sha256=None,
                      allocation=rule, skipped=0, cell_history={})
+        if args.rollout_backend != 'hf-serial':
+            state['rollout_backend'] = args.rollout_backend
     admission = Admission()
     admission.activate(policy)
     train_ledger = Ledger('train', TOKENS['train'], state['train_tokens'])
@@ -514,6 +558,9 @@ def train(args):
                 row.update(grading=asdict(stage.data['grade'](row['text'], answer(task))))
                 row['reward'] = int(row['grading']['correct'])
                 rows.append(row)
+        elif args.rollout_backend == 'batched':
+            rows = stage.batch(policy, admission, [f'train-{index}/{i}' for i in range(GROUP)], [ids] * GROUP,
+                               item['seeds'], cap, out / 'draws.jsonl', train_ledger)
         else:
             rows = [stage.sample(policy, admission, f'train-{index}/{i}', ids, s, cap, out / 'draws.jsonl',
                                  train_ledger) for i, s in enumerate(item['seeds'])]
@@ -716,17 +763,29 @@ def evaluate_targets(args):
         admission.activate(policy)
         plan = [('greedy', r['id'], r['seed'], 0) for r in greedy]
         plan += [('sampled', r['id'], s, d) for r in sampled for d, s in enumerate(r['seeds'])]
-        for mode, ident, draw_seed, index in plan:
-            task = data['held_out'][ident]
-            held_ledger.admit(EVAL_CAP)
+        # The historical backend runs one request at a time; the batched one runs plan-order chunks of one mode.
+        size = EVAL_BATCH if args.rollout_backend == 'batched' else 1
+        chunks = [part[i:i + size] for part in ([e for e in plan if e[0] == 'greedy'],
+                                                [e for e in plan if e[0] == 'sampled'])
+                  for i in range(0, len(part), size)]
+        for chunk in chunks:
+            mode = chunk[0][0]
+            held_ledger.admit(EVAL_CAP * len(chunk))
             stage.boundary()
-            row = stage.sample(policy, admission, f'{name}/{mode}/{ident}/{index}', prompt(stage.tok, task, data),
-                               draw_seed, EVAL_CAP, args.out / f'{name}.draws.jsonl', held_ledger,
-                               greedy=mode == 'greedy')
-            append(args.out / f'{name}.jsonl', dict(target=name, version=policy.version, mode=mode, id=ident,
-                   draw=index, family=task['family'], level=task['level'], text=row['text'],
-                   tokens=len(row['generated_ids']), truncated=row['truncated'],
-                   grading=asdict(data['grade'](row['text'], answer(task)))))
+            names = [f'{name}/{mode}/{ident}/{index}' for _, ident, _, index in chunk]
+            prompts = [prompt(stage.tok, data['held_out'][ident], data) for _, ident, _, _ in chunk]
+            if size == 1:
+                rows = [stage.sample(policy, admission, names[0], prompts[0], chunk[0][2], EVAL_CAP,
+                                     args.out / f'{name}.draws.jsonl', held_ledger, greedy=mode == 'greedy')]
+            else:
+                rows = stage.batch(policy, admission, names, prompts, [e[2] for e in chunk], EVAL_CAP,
+                                   args.out / f'{name}.draws.jsonl', held_ledger, greedy=mode == 'greedy')
+            for (_, ident, _, index), row in zip(chunk, rows, strict=True):
+                task = data['held_out'][ident]
+                append(args.out / f'{name}.jsonl', dict(target=name, version=policy.version, mode=mode, id=ident,
+                       draw=index, family=task['family'], level=task['level'], text=row['text'],
+                       tokens=len(row['generated_ids']), truncated=row['truncated'],
+                       grading=asdict(data['grade'](row['text'], answer(task)))))
         write_json(args.out / f'{name}.json', dict(policy=policy.receipt(), version=policy.version,
                    seconds=perf_counter() - start, memory=snapshot()))
     write_json(args.out / 'result.json', dict(status='evaluated', targets=[t[0] for t in targets],
@@ -879,6 +938,7 @@ def main():
     parser.add_argument('--allocation', choices=allocation.ALLOCATIONS, default='fixed4')
     parser.add_argument('--admission-workload', type=Path)
     parser.add_argument('--targets', type=Path)
+    parser.add_argument('--rollout-backend', choices=BACKENDS, default='hf-serial')
     args = parser.parse_args()
     if args.action == 'pilot-gate':
         return pilot_gate(args)

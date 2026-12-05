@@ -1,0 +1,94 @@
+
+[zero] name: median_s (warmup) tok/s speedup occupancy util% board_MiB peak_alloc/reserved
+train/hf_serial                   11.18 (32.78)   39.5  1.00x 1.00  47.9 2944 2310/2834
+train/hf_plain                    11.18 (30.43)    0.0  1.00x 1.00  48.8 2944 2310/2834
+train/b1                          10.80 (18.12)   40.9  1.03x 1.00  50.5 2944 2310/2834
+train/b1_nocapture                10.73 (10.91)   41.2  1.04x 1.00  50.5 2944 2310/2834
+train/b2_shared                    6.34 ( 6.24)   69.8  1.76x 0.88  50.1 2944 2336/2834
+train/b4_shared                    3.77 ( 3.78)  117.4  2.97x 0.74  49.3 2944 2380/2834
+train/b4_nocapture                 4.38 ( 3.73)  100.9  2.55x 0.74  46.3 2944 2380/2834
+train/b8_two_groups                3.24 ( 2.91)  136.4  3.45x 0.58  51.3 2944 2449/2834
+eval_sampled/hf_serial            11.96 (11.77)   38.6  1.00x 1.00  46.9 2944 2314/2834
+eval_sampled/b1                   11.38 (11.23)   40.6  1.05x 1.00  48.5 2944 2314/2834
+eval_sampled/b2                    7.56 ( 7.66)   61.1  1.58x 0.82  50.6 2944 2349/2834
+eval_sampled/b4                    5.32 ( 5.29)   86.9  2.25x 0.65  53.4 2944 2415/2834
+eval_sampled/b8                    4.39 ( 4.27)  105.2  2.72x 0.47  56.5 2944 2541/2834
+eval_sampled/b8_joint_prefill      3.86 ( 3.64)  119.6  3.10x 0.47  57.6 2944 2443/2834
+eval_greedy/hf_serial             14.29 (12.99)   36.9  1.00x 1.00  46.6 2944 2313/2834
+eval_greedy/b1                    14.71 (12.69)   35.9  0.97x 1.00  45.6 2944 2313/2834
+eval_greedy/b2                     8.53 ( 8.34)   61.9  1.68x 0.83  49.2 2944 2349/2834
+eval_greedy/b4                     5.89 ( 5.29)   89.6  2.43x 0.71  51.5 2944 2415/2834
+eval_greedy/b8                     4.33 ( 4.38)  121.8  3.30x 0.51  57.8 2944 2541/2834
+eval_greedy/b8_joint_prefill       3.75 ( 3.72)  140.7  3.81x 0.51  60.4 2944 2441/2834
+qualify/hf_serial                  0.97 ( 0.97)   33.9  1.00x 1.00  48.1 2944 2323/2834
+qualify/b4_serial_teacher          0.48 ( 0.47)   68.2  2.01x 0.82  55.6 2944 2372/2834
+qualify/b4_batched_teacher         0.42 ( 0.41)   78.7  2.32x 0.82  58.0 2944 2422/2834
+teacher {'serial_teacher': {'median_s': 1.3109677409997857, 'tokens': 442}, 'group_teacher': {'median_s': 0.8045752080001876, 'tokens': 442}, 'speedup': 1.6293911718436644} overhead {'hf_instrumentation': -0.0, 'b1_capture': 0.007, 'b4_capture': -0.141}
+
+[trained] name: median_s (warmup) tok/s speedup occupancy util% board_MiB peak_alloc/reserved
+train/hf_serial                   13.41 (10.80)   31.9  1.00x 1.00  43.0 3368 2310/3258
+train/hf_plain                    11.85 (10.64)    0.0  1.13x 1.00  46.4 3368 2310/3258
+train/b1                          12.19 (10.88)   35.1  1.10x 1.00  44.4 3368 2310/3258
+train/b1_nocapture                11.55 (10.37)   37.1  1.16x 1.00  45.0 3368 2310/3258
+train/b2_shared                    6.65 ( 6.34)   64.3  2.01x 0.82  47.5 3368 2333/3258
+train/b4_shared                    3.73 ( 3.75)  114.7  3.59x 0.71  49.8 3368 2369/3258
+train/b4_nocapture                 3.71 ( 3.71)  115.4  3.61x 0.71  49.2 3368 2369/3258
+train/b8_two_groups                2.89 ( 2.79)  148.1  4.64x 0.56  55.8 3368 2449/3258
+eval_sampled/hf_serial            12.07 (10.58)   34.8  1.00x 1.00  45.3 3368 2310/3258
+eval_sampled/b1                   12.21 (10.30)   34.4  0.99x 1.00  45.9 3368 2310/3258
+eval_sampled/b2                    8.17 ( 6.69)   51.4  1.48x 0.86  45.4 3368 2349/3258
+eval_sampled/b4                    5.60 ( 4.71)   75.0  2.15x 0.69  47.8 3368 2415/3258
+eval_sampled/b8                    4.26 ( 3.59)   98.7  2.84x 0.55  52.6 3368 2541/3258
+eval_sampled/b8_joint_prefill      3.49 ( 3.11)  120.3  3.46x 0.55  55.9 3368 2438/3258
+eval_greedy/hf_serial             15.73 (12.97)   32.0  1.00x 1.00  42.0 3368 2311/3258
+eval_greedy/b1                    14.50 (12.70)   34.7  1.08x 1.00  44.1 3368 2311/3258
+eval_greedy/b2                     9.19 ( 8.18)   54.8  1.71x 0.83  47.1 3368 2349/3258
+eval_greedy/b4                     6.47 ( 5.33)   77.9  2.43x 0.69  47.1 3368 2415/3258
+eval_greedy/b8                     5.17 ( 4.35)   97.4  3.04x 0.51  51.4 3368 2541/3258
+eval_greedy/b8_joint_prefill       4.21 ( 3.62)  119.7  3.73x 0.51  54.5 3368 2438/3258
+qualify/hf_serial                  1.13 ( 0.96)   29.2  1.00x 1.00  41.3 3368 2323/3258
+qualify/b4_serial_teacher          0.59 ( 0.46)   55.6  1.91x 0.82  51.6 3368 2372/3258
+qualify/b4_batched_teacher         0.54 ( 0.42)   61.0  2.09x 0.82  53.1 3368 2422/3258
+teacher {'serial_teacher': {'median_s': 1.4679968099999314, 'tokens': 428}, 'group_teacher': {'median_s': 0.934459345000505, 'tokens': 428}, 'speedup': 1.5709584561960137} overhead {'hf_instrumentation': 0.132, 'b1_capture': 0.056, 'b4_capture': 0.006}
+
+decisions {
+ "fixed4_rollout": {
+  "speedups": {
+   "train/b4_shared / train/hf_serial": {
+    "zero": 2.968466622933876,
+    "trained": 3.5925824677624125
+   }
+  },
+  "meets_speed": true,
+  "gates_passed": true,
+  "promoted": true
+ },
+ "qualification": {
+  "speedups": {
+   "qualify/b4_serial_teacher / qualify/hf_serial": {
+    "zero": 2.0135112945113263,
+    "trained": 1.9065636809286874
+   }
+  },
+  "meets_speed": true,
+  "gates_passed": true,
+  "promoted": true
+ },
+ "evaluation": {
+  "speedups": {
+   "eval_greedy/b8 / eval_greedy/hf_serial": {
+    "zero": 3.2970040184505214,
+    "trained": 3.0402568627957365
+   },
+   "eval_sampled/b8 / eval_sampled/hf_serial": {
+    "zero": 2.722724782842296,
+    "trained": 2.835166103318399
+   }
+  },
+  "meets_speed": true,
+  "gates_passed": true,
+  "promoted": true
+ },
+ "bounded_end_to_end_comparison": "GO"
+}
+projection loop ratio 0.462 eval {'zero': 3.07, 'trained': 2.97} 571.7

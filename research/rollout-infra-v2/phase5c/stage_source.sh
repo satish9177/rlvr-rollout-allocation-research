@@ -19,6 +19,12 @@ inputs=(
     "$v2/phase7a/batched.py" "$v2/phase7a/hf_batched.py" "$v2/phase7a/diagnose_geometry.py" "$v2/phase7a/summarize.py"
     "$v2/phase7a/test_phase7a.py" "$v2/phase7a/run_local.sh" "$v2/phase7a/archive_timing.py"
     "$v2/phase7a/evidence/archive_timing.json"
+    "$v2/phase7a/integration_check.py" "$v2/phase7a/integration_local.sh"
+    "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/groups.jsonl.gz"
+    "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/updates.jsonl"
+    "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/qualified-v000.json"
+    "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/qualified-v001.json"
+    "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/qualified-v002.json"
     "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/policies/v024/policy.json"
     "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/policies/v024/adapter_config.json"
     "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/policies/v024/adapter_model.safetensors"
@@ -40,7 +46,7 @@ for path in "${inputs[@]}"; do
     mkdir -p "$stage/src/$(dirname "$path")"
     # Normalize text to LF so shell scripts and hashes match the committed blobs on Linux; copy binaries as is.
     case "$path" in
-        *.safetensors) cp "$repo/$path" "$stage/src/$path" ;;
+        *.safetensors|*.gz) cp "$repo/$path" "$stage/src/$path" ;;
         *) tr -d '\r' < "$repo/$path" > "$stage/src/$path" ;;
     esac
     [[ $(git -C "$repo" hash-object --no-filters "$stage/src/$path") == "$expected" ]] \
