@@ -539,20 +539,20 @@ def synchronization(ctx, budget):
         out['select'][f'b{size}'] = select_block(run.state['logits'], size)
     # 4. Deferred synchronization: one host copy per decode instead of one per step (uniform lengths, cap 64).
     out['deferred'] = {}
-    plans = {'b1_shared': ([short], 'shared'), 'b4_shared': ([short] * 4, 'shared'),
-             'b8_separate': ([p[i] for i, _ in evaluate], 'separate')}
+    # Identical prompts take the shared prefill and distinct ones the separate prefill (batched.decode's rule).
+    plans = {'b1_shared': [short], 'b4_shared': [short] * 4, 'b8_separate': [p[i] for i, _ in evaluate]}
     if SMOKE:
         plans = {'b4_shared': plans['b4_shared']}
-    for name, (prompts, prefill) in plans.items():
+    for name, prompts in plans.items():
         if budget.left() < 30:
             out['deferred'][name] = 'skipped (budget)'
             continue
         seeds = [derived_seed(NS, 'sync', name, j) for j in range(len(prompts))]
         variants = {
-            'per_step_sync': lambda: batched.decode(model, prompts, 64, set(), ctx.pad, seeds=seeds, prefill=prefill),
-            'deferred_sync': lambda: instrumented.decode_deferred(model, prompts, 64, ctx.pad, seeds, prefill=prefill),
+            'per_step_sync': lambda: batched.decode(model, prompts, 64, set(), ctx.pad, seeds=seeds),
+            'deferred_sync': lambda: instrumented.decode_deferred(model, prompts, 64, ctx.pad, seeds),
             'deferred_single_draw': lambda: instrumented.decode_deferred(model, prompts, 64, ctx.pad, seeds,
-                                                                         prefill=prefill, single_draw=True)}
+                                                                         single_draw=True)}
         times, rows = {}, {}
         for trial in range(3):  # first is warmup
             for label, fn in variants.items():
@@ -727,8 +727,7 @@ def matrix(ctx, budget):
         eos = set() if stop == 'uniform' else ctx.eos
         trials = []
         for _ in range(2):
-            (rows, trace), t = sync_timed(lambda: batched.decode(ctx.model, batch, cap, eos, ctx.pad, seeds=seeds,
-                                                                 prefill=prefill))
+            (rows, trace), t = sync_timed(lambda: batched.decode(ctx.model, batch, cap, eos, ctx.pad, seeds=seeds))
             trials.append(dict(t, steps=trace.steps, row_steps=trace.row_steps,
                                tokens=sum(len(r.generated_ids) for r in rows), prefill_tokens=trace.prefill_tokens))
         out.append(dict(size=size, length=length, cap=cap, prefill=prefill, stop=stop, trials=trials,
