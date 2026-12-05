@@ -1,0 +1,13 @@
+torch 2.8.0+cu128 transformers 4.57.1
+== before-batched 2026-12-05T13:27:42Z
+power online: 1 
+pstate, power.draw [W], enforced.power.limit [W], temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], utilization.gpu [%], memory.used [MiB]
+P4, 13.73 W, 70.00 W, 57, 180 MHz, 9001 MHz, 0 %, 0 MiB
+pid, process_name, used_gpu_memory [MiB]
+load: 0.47 0.36 0.25 1/272 166488
+== before-graph 2026-12-05T13:28:55Z
+power online: 1 
+pstate, power.draw [W], enforced.power.limit [W], temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], utilization.gpu [%], memory.used [MiB]
+P4, 13.08 W, 70.00 W, 68, 180 MHz, 9001 MHz, 0 %, 0 MiB
+pid, process_name, used_gpu_memory [MiB]
+load: 0.84 0.50 0.31 2/272 166661

@@ -1,0 +1,58 @@
+{
+ "gates": {
+  "batched": {
+   "capture": true,
+   "teacher": true,
+   "backend_tag": true,
+   "published_and_read_back": true,
+   "fresh_qualification": true,
+   "no_stale_policy": true,
+   "finite_updates": true,
+   "frozen_base_unchanged": true,
+   "updates_within_budget": true,
+   "groups_are_complete": true,
+   "memory": true
+  },
+  "graph": {
+   "capture": true,
+   "teacher": true,
+   "backend_tag": true,
+   "published_and_read_back": true,
+   "fresh_qualification": true,
+   "no_stale_policy": true,
+   "finite_updates": true,
+   "frozen_base_unchanged": true,
+   "updates_within_budget": true,
+   "groups_are_complete": true,
+   "memory": true
+  },
+  "graph_lifecycle": {
+   "one_capture_per_process": true,
+   "no_recapture": true,
+   "stable_fingerprint": true,
+   "every_group_on_graph": true,
+   "cache_reset_every_group": true
+  }
+ },
+ "decision": {
+  "correctness_and_resources_passed": true,
+  "qualification": "QUALIFIED for the bounded fixed4 configuration",
+  "performance_target_met": true
+ },
+ "speedups": {
+  "training_loop_vs_fresh": 1.3522728674411801,
+  "training_loop_including_capture_vs_fresh": 1.320645304276796,
+  "training_loop_vs_archived": 2.1356020787153125,
+  "generation_vs_fresh": 1.9253314787942157,
+  "generation_vs_archived": 3.0453605133375974,
+  "generation_ms_per_token": {
+   "batched": 10.115174070050905,
+   "graph": 5.253731204969324,
+   "archived": 15.999505559303135
+  },
+  "process_wall_vs_fresh": 1.2456140350877194,
+  "fresh_batched_vs_archived_loop": 1.5792686003945169,
+  "target": 1.15,
+  "target_met": true
+ }
+}
