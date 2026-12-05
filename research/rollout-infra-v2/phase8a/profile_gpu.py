@@ -9,10 +9,14 @@ Sections, in one process, each with its own time budget:
   steps      instrumented step decomposition (phase8a/instrumented.py), checked bit for bit against batched.decode.
   ops        legacy autograd profiler with per-operator CUDA-event timing (CUPTI is unavailable under WSL2 here),
              plus a Kineto CPU-only trace; traces are exported.
+  sync       controlled synchronization experiments: idle round trip, decoder-stack dispatch vs eager vs packed
+             (launch-gap-free) GPU time, sampler block per-request vs single draw, deferred host synchronization.
   matrix     uninstrumented sensitivity matrix: B x prompt length x cap x prefill x uniform/uneven lengths.
+  graph      CUDA graph capture probe of one decode forward (last: a failed capture can poison the context).
+  nsys       workloads for a separate Nsight Systems capture (run alone under nsys; see run_local.sh).
 Frozen inference diagnostics only: nothing is promoted and no reward reaches an optimizer that is kept.
 
-Usage: python profile_gpu.py --model MODEL --out OUT [--budget-s 1500]
+Usage: python profile_gpu.py --model MODEL --out OUT [--budget-s 1110] [--sections env,bench,...]
 """
 
 import argparse
@@ -22,6 +26,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+from statistics import median
 import sys
 import tempfile
 from time import monotonic, perf_counter
@@ -42,7 +47,7 @@ import adapter8  # noqa: E402
 
 import torch  # noqa: E402
 
-VERSION = 'phase8a-gpu-profiling-v1'
+VERSION = 'phase8a-gpu-profiling-v2'
 NS = 'phase8a'
 # Software smoke (PHASE8A_SMOKE=1): every code path once on a reduced plan, before the bounded run.
 SMOKE = os.environ.get('PHASE8A_SMOKE') == '1'
@@ -91,7 +96,7 @@ def environment(ctx):
     try:
         with torch.cuda.nvtx.range('phase8a-probe'):
             x @ x
-        out['nvtx'] = 'callable (no collector: Nsight Systems is not installed)'
+        out['nvtx'] = 'callable (collected only when run under Nsight Systems)'
     except Exception as exc:  # noqa: BLE001
         out['nvtx'] = f'error: {exc!r}'
     try:
@@ -124,7 +129,8 @@ def environment(ctx):
         b = torch.empty_like(a)
         double[(4,)](a, b, a.numel(), block=1024)
         torch.cuda.synchronize()
-        out['triton'] = dict(version=triton.__version__, kernel_ok=bool(torch.equal(b, 2 * a)))
+        out['triton'] = dict(version=triton.__version__, kernel_ok=bool(torch.equal(b, 2 * a)),
+                             cc=os.environ.get('CC', 'unset'))
     except Exception as exc:  # noqa: BLE001
         out['triton'] = f'error: {exc!r}'
     # Device references: copy bandwidth (read + write) and FP32 GEMM rate with TF32 off.
@@ -374,6 +380,310 @@ def ops(ctx, budget, out_dir):
     return result
 
 
+# ---------------------------------------------------------------------------------------------- sync
+
+def sleep_rate():
+    """torch.cuda._sleep cycles per GPU millisecond, measured now (clocks vary with the power state)."""
+    torch.cuda.synchronize()
+    start, stop = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+    start.record()
+    torch.cuda._sleep(50_000_000)
+    stop.record()
+    torch.cuda.synchronize()
+    return 50_000_000 / start.elapsed_time(stop)
+
+
+def stack(ctx, run, repeats=5):
+    """Decoder-stack timing of the one forward that run() issues: host dispatch time, eager GPU span (kernels
+    plus launch gaps) and packed GPU time (kernels only; a GPU sleep lets the host enqueue the window first).
+    Whole stack first; if the host cannot enqueue it within the sleep, chunks of 7 layers, then single layers."""
+    run()
+    torch.cuda.synchronize()
+    eager = []
+    for _ in range(repeats):
+        windows = instrumented.Windows(ctx.model)
+        run()
+        torch.cuda.synchronize()
+        windows.remove()
+        eager += windows.spans()
+    host = max(h for h, _, _ in eager)
+    out = dict(host_ms=1e3 * median(h for h, _, _ in eager), eager_gpu_ms=1e3 * median(g for _, g, _ in eager),
+               attempts=[])
+    cycles = int(sleep_rate() * (2e3 * host + 5))
+    for chunk in (None, 7, 1):
+        packed = []
+        for _ in range(repeats):
+            windows = instrumented.Windows(ctx.model, chunk, cycles)
+            run()
+            torch.cuda.synchronize()
+            windows.remove()
+            packed.append(windows.spans())
+        margin = max(h / s for spans in packed for h, _, s in spans)
+        attempt = dict(chunk=chunk or 'stack', windows=len(packed[0]), host_over_sleep=margin,
+                       packed_gpu_ms=1e3 * median(sum(g for _, g, _ in spans) for spans in packed))
+        out['attempts'].append(attempt)
+        if margin < 1:
+            out.update(packed_gpu_ms=attempt['packed_gpu_ms'], chunk=attempt['chunk'],
+                       idle_share=1 - attempt['packed_gpu_ms'] / out['eager_gpu_ms'])
+            break
+    return out
+
+
+def packed(fn, repeats=7):
+    """The same three numbers for a closure that never synchronizes (the sampler block)."""
+    fn()
+    eager = []
+    for _ in range(repeats):
+        torch.cuda.synchronize()
+        start, stop = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+        start.record()
+        tick = perf_counter()
+        fn()
+        host = perf_counter() - tick
+        stop.record()
+        torch.cuda.synchronize()
+        eager.append((host, start.elapsed_time(stop) / 1e3))
+    cycles = int(sleep_rate() * (2e3 * max(h for h, _ in eager) + 5))
+    runs = []
+    for _ in range(repeats):
+        torch.cuda.synchronize()
+        asleep, start, stop = (torch.cuda.Event(enable_timing=True) for _ in range(3))
+        asleep.record()
+        torch.cuda._sleep(cycles)
+        start.record()
+        tick = perf_counter()
+        fn()
+        host = perf_counter() - tick
+        stop.record()
+        torch.cuda.synchronize()
+        runs.append((host, start.elapsed_time(stop) / 1e3, asleep.elapsed_time(start) / 1e3))
+    return dict(host_ms=1e3 * median(h for h, _ in eager), eager_gpu_ms=1e3 * median(g for _, g in eager),
+                packed_gpu_ms=1e3 * median(g for _, g, _ in runs), valid=all(h < s for h, _, s in runs))
+
+
+def synchronization(ctx, budget):
+    """Controlled synchronization experiments (trained adapter, development prompts, outputs discarded)."""
+    from transformers import DynamicCache
+    train, evaluate = requests(ctx)
+    p = ctx.prompts
+    ctx.use('trained')
+    model, out = ctx.model, {}
+    # 1. Host round trip of a synchronization on an idle device.
+    x = torch.zeros(4, device='cuda')
+    trip, bare = [], []
+    for _ in range(50):
+        torch.cuda.synchronize()
+        tick = perf_counter()
+        (x + 1).tolist()
+        trip.append(perf_counter() - tick)
+        tick = perf_counter()
+        torch.cuda.synchronize()
+        bare.append(perf_counter() - tick)
+    out['round_trip_ms'] = dict(launch_and_tolist=1e3 * median(trip), idle_synchronize=1e3 * median(bare))
+    # 2. Decoder stack: dispatch, eager span and packed (launch-gap-free) GPU time, one forward at a time.
+    short, long_ids = p[train[0][0]], long_prompt(ctx, ctx.ids[0])
+
+    def decode_case(prompt, size):
+        cache, trace = DynamicCache(config=model.config), batched.Trace()
+        with torch.inference_mode():
+            logits, mask = batched._prefill(model, [prompt] * size, ctx.pad, cache, trace, 'shared')
+        state = dict(logits=logits, mask=mask, positions=(mask.cumsum(-1) - 1)[:, -1:], offset=mask.shape[1])
+
+        @torch.inference_mode()
+        def run():
+            tokens = state['logits'].argmax(dim=-1, keepdim=True)
+            state['mask'] = torch.cat((state['mask'], state['mask'].new_ones(size, 1)), dim=1)
+            state['positions'] = state['positions'] + 1
+            state['logits'] = batched._forward(model, tokens, state['mask'], state['positions'], cache,
+                                               state['offset'])
+            state['offset'] += 1
+        run.state = state
+        return run
+
+    def prefill_case(prompt):
+        @torch.inference_mode()
+        def run():
+            ids = torch.tensor([list(prompt)], device='cuda')
+            ones = torch.ones_like(ids)
+            batched._forward(model, ids, ones, ones.cumsum(-1) - 1, DynamicCache(config=model.config), 0)
+        return run
+
+    with torch.inference_mode():
+        generated = batched.decode(model, [short], 32, set(), ctx.pad, mode='greedy')[0][0].generated_ids
+
+    def teacher():
+        with torch.no_grad():
+            score_response(model, short, generated)
+
+    cases = {'decode_b1_short': lambda: decode_case(short, 1), 'decode_b4_short': lambda: decode_case(short, 4),
+             'decode_b8_short': lambda: decode_case(short, 8), 'decode_b8_long': lambda: decode_case(long_ids, 8),
+             'prefill_b1_short': lambda: prefill_case(short), 'prefill_b1_long': lambda: prefill_case(long_ids),
+             'teacher_b1_short_32': lambda: teacher}
+    if SMOKE:
+        cases = {k: cases[k] for k in ('decode_b4_short', 'teacher_b1_short_32')}
+    out['stack'] = {}
+    for name, make in cases.items():
+        if budget.left() < 20:
+            out['stack'][name] = 'skipped (budget)'
+            continue
+        run = make()
+        out['stack'][name] = stack(ctx, run)
+        _, whole = sync_timed(run)
+        out['stack'][name]['forward_wall_ms'] = 1e3 * whole['wall_s']
+    out['prompt_tokens'] = dict(short=len(short), long=len(long_ids), teacher_response=len(generated))
+    # 3. Sampler block on real decode logits: per-request [1, V] draws (qualified) vs one [B, V] draw (diagnostic).
+    out['select'] = {}
+    for size in (4,) if SMOKE else (1, 4, 8):
+        run = decode_case(short, size)
+        run()
+        out['select'][f'b{size}'] = select_block(run.state['logits'], size)
+    # 4. Deferred synchronization: one host copy per decode instead of one per step (uniform lengths, cap 64).
+    out['deferred'] = {}
+    plans = {'b1_shared': ([short], 'shared'), 'b4_shared': ([short] * 4, 'shared'),
+             'b8_separate': ([p[i] for i, _ in evaluate], 'separate')}
+    if SMOKE:
+        plans = {'b4_shared': plans['b4_shared']}
+    for name, (prompts, prefill) in plans.items():
+        if budget.left() < 30:
+            out['deferred'][name] = 'skipped (budget)'
+            continue
+        seeds = [derived_seed(NS, 'sync', name, j) for j in range(len(prompts))]
+        variants = {
+            'per_step_sync': lambda: batched.decode(model, prompts, 64, set(), ctx.pad, seeds=seeds, prefill=prefill),
+            'deferred_sync': lambda: instrumented.decode_deferred(model, prompts, 64, ctx.pad, seeds, prefill=prefill),
+            'deferred_single_draw': lambda: instrumented.decode_deferred(model, prompts, 64, ctx.pad, seeds,
+                                                                         prefill=prefill, single_draw=True)}
+        times, rows = {}, {}
+        for trial in range(3):  # first is warmup
+            for label, fn in variants.items():
+                (result, _), t = sync_timed(fn)
+                rows[label] = [asdict(r) for r in result]
+                if trial:
+                    times.setdefault(label, []).append(t['wall_s'])
+        out['deferred'][name] = dict(
+            steps=64, rows=len(prompts), wall_s={k: median(v) for k, v in times.items()},
+            spread_s={k: [min(v), max(v)] for k, v in times.items()},
+            deferred_identical_to_batched_decode=rows['deferred_sync'] == rows['per_step_sync'])
+    return out
+
+
+def select_block(logits, size):
+    """Sampler-block timing on real decode logits [size, V]."""
+    streams = batched.generators([derived_seed(NS, 'select', size, j) for j in range(size)], logits.device)
+
+    @torch.inference_mode()
+    def per_row():
+        probs = torch.softmax(logits, dim=-1)
+        tokens = torch.cat([torch.multinomial(probs[j:j+1], 1, generator=streams[j]) for j in range(size)])
+        behavior = probs.gather(1, tokens).log()
+        phase1 = logits.gather(1, tokens) - logits.logsumexp(dim=-1, keepdim=True)
+        return torch.cat((tokens.double(), behavior.double(), phase1.double()), dim=1)
+
+    @torch.inference_mode()
+    def single():
+        probs = torch.softmax(logits, dim=-1)
+        tokens = torch.multinomial(probs, 1, generator=streams[0])
+        behavior = probs.gather(1, tokens).log()
+        phase1 = logits.gather(1, tokens) - logits.logsumexp(dim=-1, keepdim=True)
+        return torch.cat((tokens.double(), behavior.double(), phase1.double()), dim=1)
+
+    @torch.inference_mode()
+    def greedy():
+        return logits.argmax(dim=-1, keepdim=True)
+
+    return dict(per_request_draws=packed(per_row), single_draw_diagnostic=packed(single), greedy=packed(greedy))
+
+
+# ---------------------------------------------------------------------------------------------- graph
+
+def graph(ctx, budget):
+    """CUDA graph capture probe of one decode forward (B = 4), with and without the 2-D attention mask.
+    Runs last: a failed capture can leave the CUDA context unusable. Replay of a successful capture does not
+    advance the cache (static addresses), so its time is a launch-overhead-free diagnostic, not a decoder."""
+    from transformers import DynamicCache
+    train, _ = requests(ctx)
+    prompt = ctx.prompts[train[0][0]]
+    ctx.use('trained')
+    out = {}
+    for label, with_mask in (('without_mask', False), ('with_mask', True)):
+        try:
+            with torch.inference_mode():
+                cache, trace = DynamicCache(config=ctx.model.config), batched.Trace()
+                logits, mask = batched._prefill(ctx.model, [prompt] * GROUP, ctx.pad, cache, trace, 'shared')
+                tokens = logits.argmax(dim=-1, keepdim=True)
+                mask = torch.cat((mask, mask.new_ones(GROUP, 1)), dim=1)
+                positions = mask.sum(-1, keepdim=True) - 1
+                offset = mask.shape[1] - 1
+                args = (ctx.model, tokens, mask if with_mask else None, positions, cache, offset)
+                _, eager = sync_timed(lambda: batched._forward(*args))
+                cache.crop(offset)
+                side = torch.cuda.Stream()
+                side.wait_stream(torch.cuda.current_stream())
+                with torch.cuda.stream(side):
+                    batched._forward(*args)
+                    cache.crop(offset)
+                torch.cuda.current_stream().wait_stream(side)
+                captured = torch.cuda.CUDAGraph()
+                with torch.cuda.graph(captured, capture_error_mode='thread_local'):
+                    batched._forward(*args)
+                captured.replay()
+                torch.cuda.synchronize()
+                replays = [sync_timed(captured.replay)[1] for _ in range(10)]
+            out[label] = dict(captured=True, eager_forward_ms=1e3 * eager['wall_s'],
+                              replay_wall_ms=1e3 * median(r['wall_s'] for r in replays),
+                              replay_gpu_ms=1e3 * median(r['gpu_span_s'] for r in replays))
+            del captured
+        except Exception as exc:  # noqa: BLE001
+            out[label] = dict(captured=False, error=f'{type(exc).__name__}: {str(exc)[:400]}')
+            break
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- nsys
+
+def nsys_capture(ctx, budget):
+    """Workloads for an Nsight Systems capture (run this section alone under
+    `nsys profile --capture-range=cudaProfilerApi`). Everything is warmed first; the capture range holds one
+    instance of each case inside an NVTX range `case/<name>`, with per-section NVTX ranges inside decode steps."""
+    train, evaluate = requests(ctx)
+    p = ctx.prompts
+    policy, admission = ctx.use('trained')
+    shared, seeds = [p[train[0][0]]] * GROUP, [s for _, s in train[:GROUP]]
+    distinct, eval_seeds = [p[i] for i, _ in evaluate], [s for _, s in evaluate]
+    rows, _ = hf_batched.batch_rows(ctx, policy, admission, shared, seeds, 32, 'nsys')
+    model = ctx.model
+    cases = {
+        'serial_hf_b1_cap32': lambda: hf_batched.serial_row(ctx, policy, admission, shared[0], seeds[0], 32, 'nsys'),
+        'b4_shared_sample_cap32': lambda: instrumented.decode_timed(model, shared, 32, ctx.eos, ctx.pad,
+                                                                    seeds=seeds, nvtx=True),
+        'b8_separate_sample_cap64': lambda: instrumented.decode_timed(model, distinct, 64, ctx.eos, ctx.pad,
+                                                                      seeds=eval_seeds, nvtx=True),
+        'b8_separate_greedy_cap64': lambda: instrumented.decode_timed(model, distinct, 64, ctx.eos, ctx.pad,
+                                                                      mode='greedy', nvtx=True),
+        'b8_separate_uniform_cap64': lambda: instrumented.decode_timed(model, distinct, 64, set(), ctx.pad,
+                                                                       seeds=eval_seeds, nvtx=True),
+        'teacher_singleton_4rows': lambda: [score_response(model, r['prompt_ids'], r['generated_ids']) for r in rows],
+        'update_step': lambda: update_step(ctx, rows),
+    }
+    for name, fn in cases.items():
+        with torch.enable_grad() if name == 'update_step' else torch.no_grad():
+            fn()
+    restored, _ = ctx.use('trained')  # the warm update moved the adapter; the capture starts from the file
+    torch.cuda.synchronize()
+    timings = {}
+    torch.cuda.profiler.start()
+    for name, fn in cases.items():
+        with torch.enable_grad() if name == 'update_step' else torch.no_grad():
+            with torch.cuda.nvtx.range(f'case/{name}'):
+                _, timings[name] = sync_timed(fn)
+    torch.cuda.profiler.stop()
+    if ctx.use('trained')[0] != policy or restored != policy:
+        raise RuntimeError('Adapter restore failed')
+    if admission.pending:
+        raise RuntimeError('Requests left outstanding')
+    return timings
+
+
 # ---------------------------------------------------------------------------------------------- matrix
 
 def long_prompt(ctx, ident, target=480):
@@ -397,14 +707,15 @@ def matrix(ctx, budget):
     prompts = dict(short={i: ctx.prompts[i] for i in ids}, long={i: long_prompt(ctx, i) for i in ids})
     lengths = {k: sorted(len(v) for v in d.values()) for k, d in prompts.items()}
     cells = []
-    for size in (1, 2, 4, 8):
-        for length in ('short', 'long'):
-            for cap in (32, 64, 128):
+    for cap in (32, 64, 128):  # cap outermost: if the budget runs out, the cap-128 cells are the ones skipped
+        for size in (1, 2, 4, 8):
+            for length in ('short', 'long'):
                 for prefill in (('shared',) if size == 1 else ('shared', 'separate')):
                     for stop in ('uneven', 'uniform'):
                         cells.append((size, length, cap, prefill, stop))
     if SMOKE:
         cells = cells[:2] + [c for c in cells if c[:2] == (8, 'long') and c[2] == 32 and c[4] == 'uniform']
+    batched.decode(ctx.model, [prompts['short'][ids[0]]] * 2, 16, set(), ctx.pad, seeds=[1, 2])  # global warmup
     out = []
     for size, length, cap, prefill, stop in cells:
         if budget.left() < 20:
@@ -415,12 +726,11 @@ def matrix(ctx, budget):
         seeds = [derived_seed(NS, 'matrix', size, length, cap, prefill, stop, j) for j in range(size)]
         eos = set() if stop == 'uniform' else ctx.eos
         trials = []
-        for trial in range(3):  # first is warmup
-            (rows, trace), t = sync_timed(lambda: batched.decode(ctx.model, batch, cap, eos, ctx.pad, seeds=seeds))
-            if trial:
-                trials.append(dict(t, steps=trace.steps, row_steps=trace.row_steps,
-                                   tokens=sum(len(r.generated_ids) for r in rows),
-                                   prefill_tokens=trace.prefill_tokens))
+        for _ in range(2):
+            (rows, trace), t = sync_timed(lambda: batched.decode(ctx.model, batch, cap, eos, ctx.pad, seeds=seeds,
+                                                                 prefill=prefill))
+            trials.append(dict(t, steps=trace.steps, row_steps=trace.row_steps,
+                               tokens=sum(len(r.generated_ids) for r in rows), prefill_tokens=trace.prefill_tokens))
         out.append(dict(size=size, length=length, cap=cap, prefill=prefill, stop=stop, trials=trials,
                         prompt_tokens=[len(b) for b in batch]))
     return dict(prompt_lengths=lengths, cells=out)
@@ -430,22 +740,29 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--budget-s', type=float, default=1320)
-    parser.add_argument('--sections', default='env,bench,steps,ops,matrix')
+    parser.add_argument('--budget-s', type=float, default=1110)
+    parser.add_argument('--sections', default='env,bench,steps,sync,ops,matrix,graph')
     args = parser.parse_args()
     args.workload = hf_batched.WORKLOAD
     args.out.mkdir(parents=True, exist_ok=False)
     started = monotonic()
     ctx = hf_batched.Context(args, 'phase8a-profile')
     total = Budget(args.budget_s)
-    shares = dict(env=60, bench=360, steps=180, ops=180, matrix=540)
+    shares = dict(env=60, bench=300, steps=150, sync=150, ops=120, matrix=300, graph=30, nsys=240)
     report = dict(version=VERSION, startup_s=monotonic() - started, sections={})
     for name in args.sections.split(','):
         budget = Budget(min(shares[name], total.left()))
         tick = monotonic()
         fn = dict(env=lambda: environment(ctx), bench=lambda: bench(ctx, budget), steps=lambda: steps(ctx, budget),
-                  ops=lambda: ops(ctx, budget, args.out), matrix=lambda: matrix(ctx, budget))[name]
-        report['sections'][name] = dict(result=fn(), seconds=monotonic() - tick, memory=runner.snapshot())
+                  sync=lambda: synchronization(ctx, budget), ops=lambda: ops(ctx, budget, args.out),
+                  matrix=lambda: matrix(ctx, budget), graph=lambda: graph(ctx, budget),
+                  nsys=lambda: nsys_capture(ctx, budget))[name]
+        result = fn()
+        try:
+            memory = runner.snapshot()
+        except Exception as exc:  # noqa: BLE001  (a failed graph capture can leave the context unusable)
+            memory = f'unavailable: {exc!r}'
+        report['sections'][name] = dict(result=result, seconds=monotonic() - tick, memory=memory)
         write_json(args.out / 'profile.json', report)
         print(f'{name} done in {monotonic() - tick:.1f}s', flush=True)
     report['elapsed_s'] = monotonic() - started
