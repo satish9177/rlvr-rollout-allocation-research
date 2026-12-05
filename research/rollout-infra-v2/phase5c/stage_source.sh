@@ -16,6 +16,12 @@ inputs=(
     "$v2/phase6a/bank_c_v2_heldout2.json" "$v2/phase6a/workload_c_v2_heldout2.json" "$v2/phase6a/replay_results.json"
     "$v2/phase6b/allocation.py" "$v2/phase6b/decide.py" "$v2/phase6b/endpoints.py" "$v2/phase6b/reproduce_check.py"
     "$v2/phase6b/analyze.py" "$v2/phase6b/run_local.sh"
+    "$v2/phase7a/batched.py" "$v2/phase7a/hf_batched.py" "$v2/phase7a/diagnose_geometry.py" "$v2/phase7a/summarize.py"
+    "$v2/phase7a/test_phase7a.py" "$v2/phase7a/run_local.sh" "$v2/phase7a/archive_timing.py"
+    "$v2/phase7a/evidence/archive_timing.json"
+    "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/policies/v024/policy.json"
+    "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/policies/v024/adapter_config.json"
+    "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-84121/policies/v024/adapter_model.safetensors"
     "$v2/phase5b/design.py" "$v2/phase5a/hf_arithmetic_bank_v3.json" "$v2/phase5a/freeze_hf_bank.py"
     "$v2/phase4d/arithmetic_v1.py" "$v2/phase4d/learning_manifest_answer_v2.json"
     "$v2/phase4c/common.py" "$v2/phase4c/reference.py" "$v2/phase4b/adapter.py" "$v2/phase4b/contract.py"
@@ -32,8 +38,11 @@ for path in "${inputs[@]}"; do
     actual=$(git -C "$repo" -c core.autocrlf=true hash-object --path="$path" "$repo/$path")
     [[ $actual == "$expected" ]] || { echo "Git identity mismatch for $path" >&2; exit 1; }
     mkdir -p "$stage/src/$(dirname "$path")"
-    # Normalize to LF so shell scripts and hashes match the committed blobs on Linux.
-    tr -d '\r' < "$repo/$path" > "$stage/src/$path"
+    # Normalize text to LF so shell scripts and hashes match the committed blobs on Linux; copy binaries as is.
+    case "$path" in
+        *.safetensors) cp "$repo/$path" "$stage/src/$path" ;;
+        *) tr -d '\r' < "$repo/$path" > "$stage/src/$path" ;;
+    esac
     [[ $(git -C "$repo" hash-object --no-filters "$stage/src/$path") == "$expected" ]] \
         || { echo "Staged bytes differ from the Git blob for $path" >&2; exit 1; }
 done
