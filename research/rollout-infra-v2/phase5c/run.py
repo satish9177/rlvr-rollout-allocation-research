@@ -13,7 +13,7 @@ from time import monotonic, perf_counter
 HERE = Path(__file__).resolve().parent
 V2 = HERE.parent
 sys.path[:0] = [str(V2 / 'phase4c'), str(V2 / 'phase5b'), str(V2 / 'phase5a'), str(V2 / 'phase4d'), str(HERE),
-                str(V2 / 'phase6b'), str(V2 / 'phase7a'), str(V2 / 'phase7c')]
+                str(V2 / 'phase6b'), str(V2 / 'phase7a'), str(V2 / 'phase7c'), str(V2 / 'phase8b')]
 from common import GIB, STARTED, append, digest, file_sha, memory, read_json, write_json  # noqa: E402
 from infra_v1 import verify_snapshot  # noqa: E402
 from startup_timing import StartupLog  # noqa: E402
@@ -31,6 +31,7 @@ import adapter8  # noqa: E402
 import allocation  # noqa: E402
 import batched  # noqa: E402
 import schedules as extension  # noqa: E402
+import graph_decode  # noqa: E402
 
 import torch  # noqa: E402
 from transformers import AutoTokenizer  # noqa: E402
@@ -52,7 +53,11 @@ TOKENS = dict(screen=2 * 8 * GROUP * SCREEN_CAP, confirm=design.CALIBRATION_TOKE
               train=SEED_GROUPS * GROUP * 64, qualification=19_200 // 3, curve=5_120, held_out=40_960)
 WALL = dict(screen=1800, confirm=3600, qualify=1800, train=90 * 60, evaluate=90 * 60)
 SMOKE = os.environ.get('PHASE5C_SMOKE') == '1'
-BACKENDS = ('hf-serial', 'batched')  # Phase 7A: 'batched' is opt-in; the historical path stays the default.
+BACKENDS = ('hf-serial', 'batched', 'graph')  # Opt-in batched (7A) and graph (8C); hf-serial stays the default.
+# Phase 8C: CUDA-graph decoding of shared-prefill fixed4 training groups only; qualification and evaluation of a
+# graph run use the Phase 7 eager batched decoder, the teacher stays the historical B = 1 forward.
+GRAPH_LENGTH = 128
+GRAPH_ACTIONS = ('train', 'evaluate', 'evaluate-targets')
 EVAL_BATCH = 8
 ENVELOPE = 192
 
@@ -209,6 +214,36 @@ def passes(cell):
                 cap_stops=4 * cell['cap_stops'] <= n)
 
 
+def graph_refusals(allocation_rule, cap, longest, group=None):
+    """Why a training run cannot use the graph backend (empty when it can)."""
+    group = GROUP if group is None else group
+    reasons = []
+    if allocation_rule != 'fixed4':
+        reasons.append(f'graph decoding serves fixed4 groups only, not {allocation_rule}')
+    if group > graph_decode.ROWS:
+        reasons.append(f'groups of {group} exceed the {graph_decode.ROWS} graph rows')
+    if longest + cap > GRAPH_LENGTH:
+        reasons.append(f'longest training prompt {longest} plus cap {cap} exceeds the static length {GRAPH_LENGTH}')
+    return reasons
+
+
+def graph_receipts(tok, policy, names, prompts, seeds, decoded, cap, backend, batch_size):
+    """Training-row receipts of one decoded group, exactly the fields Stage.batch writes for sampled rows."""
+    rows = []
+    for name, ids, seed, result in zip(names, prompts, seeds, decoded, strict=True):
+        row = dict(seed=seed, prompt_ids=list(ids), generated_ids=result.generated_ids,
+                   text=tok.decode(result.generated_ids, skip_special_tokens=True),
+                   truncated=result.truncated, policy=policy.receipt(),
+                   behavior_logp=result.behavior_logp, phase1_logp=result.phase1_logp,
+                   capture=compare_chosen_logprobs(torch.tensor(result.behavior_logp),
+                                                   torch.tensor(result.phase1_logp),
+                                                   max_tol=CAPTURE_ERROR, mean_tol=CAPTURE_ERROR))
+        row.update(request_id=name, cap=cap, finish_reason='cap' if row['truncated'] else 'eos',
+                   backend=backend, batch_size=batch_size)
+        rows.append(row)
+    return rows
+
+
 class Stage:
     def __init__(self, args, name):
         self.args, self.name, self.out = args, name, args.out
@@ -265,6 +300,36 @@ class Stage:
             admission.finish(name)
             rows.append(row)
         return rows
+
+    def graph_group(self, policy, admission, names, ids, seeds, cap, sink, ledger):
+        """Phase 8C: one fixed4 training group on the CUDA-graph decoder (shared prefill, own seed per request).
+        The static cache is reset first; the parameter-storage fingerprint is checked inside decode (recapture if it
+        moved). Returns the rows and the group's graph receipt."""
+        for name in names:
+            admission.submit(name, policy)
+        decoder = self.graph
+        before = dict(captures=decoder.stats['captures'], recaptures=decoder.stats['recaptures'],
+                      capture_s=len(decoder.stats['capture_s']))
+        tick = perf_counter()
+        decoder.reset()
+        reset_host = perf_counter() - tick
+        prompts = [ids] * len(seeds)
+        decoded, trace = decoder.decode(prompts, cap, self.eos, self.tok.pad_token_id, seeds=seeds)
+        receipt = dict(steps=trace.steps, row_steps=trace.row_steps, widths=trace.widths,
+                       reset_host_ms=1e3 * reset_host, **self.graph_timer.collect(),
+                       new_captures=decoder.stats['captures'] - before['captures'],
+                       new_recaptures=decoder.stats['recaptures'] - before['recaptures'],
+                       capture_s=decoder.stats['capture_s'][before['capture_s']:],
+                       fingerprint=decoder.fingerprint_sha())
+        rows = graph_receipts(self.tok, policy, names, prompts, seeds, decoded, cap, 'graph', len(prompts))
+        for row in rows:
+            ledger.charged += len(row['generated_ids'])
+            append(sink, row)
+            validate_row(row, policy, self.eos, cap)
+            if not row['capture']['passed']:
+                raise RuntimeError('Actual FP32 multinomial capture failed')
+            admission.finish(row['request_id'])
+        return rows, receipt
 
     def group(self, policy, admission, label, ids, seeds, cap, ledger, sink):
         ledger.admit(len(seeds) * cap)
@@ -410,7 +475,7 @@ def qualification_rows(stage, policy, admission, cap, seed, label, ledger, sink)
     items = list(enumerate(stage.data['calibration'][:GROUP]))
     prompts = [prompt(stage.tok, stage.data['development'][item['id']], stage.data) for _, item in items]
     seeds = [derived_seed('qualification', seed, label, index) for index, _ in items]
-    if getattr(stage.args, 'rollout_backend', 'hf-serial') == 'batched':
+    if getattr(stage.args, 'rollout_backend', 'hf-serial') in ('batched', 'graph'):
         rows = stage.batch(policy, admission, [f'{label}/{index}' for index, _ in items], prompts, seeds, cap, sink,
                            ledger)
     else:
@@ -497,8 +562,8 @@ def save_optimizer(optimizer, path):
 
 
 def train(args):
-    if args.rollout_backend == 'batched' and args.allocation == 'until_mixed':
-        raise ValueError('until_mixed draws sequentially and cannot use the batched backend')
+    if args.rollout_backend in ('batched', 'graph') and args.allocation == 'until_mixed':
+        raise ValueError(f'until_mixed draws sequentially and cannot use the {args.rollout_backend} backend')
     if str(args.seed) not in workload(args.workload)['schedules']:
         raise ValueError(f'No frozen training schedule for seed {args.seed}')
     stage = Stage(args, 'train')
@@ -538,6 +603,23 @@ def train(args):
                      allocation=rule, skipped=0, cell_history={})
         if args.rollout_backend != 'hf-serial':
             state['rollout_backend'] = args.rollout_backend
+    if args.rollout_backend == 'graph':
+        # One decoder per process, built after the adapter is attached (a resume attaches fresh parameters, so
+        # its capture sees the current storage and a new, empty static cache).
+        longest = max(len(prompt(stage.tok, task, stage.data)) for task in tasks.values())
+        reasons = graph_refusals(rule, cap, longest)
+        if reasons:
+            raise ValueError('; '.join(reasons))
+        torch.cuda.synchronize()
+        before = snapshot()
+        tick = perf_counter()
+        stage.graph = graph_decode.GraphDecoder(stage.model, GRAPH_LENGTH)
+        stage.graph.ensure()
+        stage.graph_timer = graph_decode.GroupTimer(stage.graph)
+        append(out / 'graph.jsonl', dict(event='capture', group=state['next_group'], version=state['version'],
+                                         seconds=perf_counter() - tick, capture_s=stage.graph.stats['capture_s'],
+                                         fingerprint=stage.graph.fingerprint_sha(), length=GRAPH_LENGTH,
+                                         longest_prompt=longest, memory_before=before, memory_after=snapshot()))
     fingerprint = dict(start=base_fingerprint(stage.model, parameters)) if args.base_fingerprint else None
     admission = Admission()
     admission.activate(policy)
@@ -586,6 +668,14 @@ def train(args):
         elif args.rollout_backend == 'batched':
             rows = stage.batch(policy, admission, [f'train-{index}/{i}' for i in range(GROUP)], [ids] * GROUP,
                                item['seeds'], cap, out / 'draws.jsonl', train_ledger)
+        elif args.rollout_backend == 'graph':
+            rows, graph_receipt = stage.graph_group(policy, admission, [f'train-{index}/{i}' for i in range(GROUP)],
+                                                    ids, item['seeds'], cap, out / 'draws.jsonl', train_ledger)
+            if graph_receipt['new_captures']:
+                append(out / 'graph.jsonl', dict(event='recapture', group=index, version=policy.version,
+                                                 recaptures=graph_receipt['new_recaptures'],
+                                                 capture_s=graph_receipt['capture_s'],
+                                                 fingerprint=graph_receipt['fingerprint']))
         else:
             rows = [stage.sample(policy, admission, f'train-{index}/{i}', ids, s, cap, out / 'draws.jsonl',
                                  train_ledger) for i, s in enumerate(item['seeds'])]
@@ -604,6 +694,8 @@ def train(args):
                        generated=sum(len(r['generated_ids']) for r in rows), generation_s=generated - begin,
                        reward_s=rewarded - generated, forward_s=forward - rewarded, allocation=rule,
                        group_size=len(rows))
+        if args.rollout_backend == 'graph':
+            receipt['graph'] = graph_receipt
         append(out / 'groups.jsonl', receipt)
         if not all(r['numerics']['passed'] for r in rows):
             raise RuntimeError('FP32 agreement failed on a training group')
@@ -796,7 +888,7 @@ def evaluate_targets(args):
         plan = [('greedy', r['id'], r['seed'], 0) for r in greedy]
         plan += [('sampled', r['id'], s, d) for r in sampled for d, s in enumerate(r['seeds'])]
         # The historical backend runs one request at a time; the batched one runs plan-order chunks of one mode.
-        size = EVAL_BATCH if args.rollout_backend == 'batched' else 1
+        size = EVAL_BATCH if args.rollout_backend in ('batched', 'graph') else 1  # graph runs evaluate batched
         chunks = [part[i:i + size] for part in ([e for e in plan if e[0] == 'greedy'],
                                                 [e for e in plan if e[0] == 'sampled'])
                   for i in range(0, len(part), size)]
@@ -974,6 +1066,8 @@ def main():
     parser.add_argument('--base-fingerprint', action='store_true',
                         help='Phase 7B: hash the frozen base weights in memory before and after training')
     args = parser.parse_args()
+    if args.rollout_backend == 'graph' and args.action not in GRAPH_ACTIONS:
+        parser.error('--rollout-backend graph is for ' + ', '.join(GRAPH_ACTIONS) + ' only')
     if args.action == 'pilot-gate':
         return pilot_gate(args)
     if args.action == 'train':

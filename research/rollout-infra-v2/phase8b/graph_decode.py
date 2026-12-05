@@ -136,6 +136,18 @@ class GraphDecoder:
     def release(self):
         self.graphs, self.outputs, self.pool, self.fingerprint = {}, {}, None, None
 
+    @torch.inference_mode()
+    def reset(self):
+        """Phase 8C: clear every static K/V slot and the mask before a group (hygiene: slots beyond the current
+        length are masked anyway, which Phase 8B L3 verified bitwise; buffer addresses do not change)."""
+        for t in self.keys + self.values:
+            t.zero_()
+        self.mask.fill_(False)
+
+    def fingerprint_sha(self):
+        import hashlib
+        return hashlib.sha256(repr(self.signature()).encode()).hexdigest()
+
     # -------------------------------------------------------------------------------------------- decoding
 
     def _step(self, w, tokens, offset):
@@ -239,3 +251,38 @@ class GraphDecoder:
                 active = [active[j] for j in keep]
             logits = self._step(len(active), tokens, offset)
             offset += 1
+
+
+class GroupTimer:
+    """Phase 8C: CUDA-event and host timing of one decoder's prompt loads, replay steps and compactions, collected
+    per group (read after the group's last host synchronization). Wraps the instance's methods; decoding is
+    unchanged."""
+
+    NAMES = dict(load='_load_prompt', step='_step', compact='_compact')
+
+    def __init__(self, decoder):
+        self.items = {name: [] for name in self.NAMES}
+        for name, attribute in self.NAMES.items():
+            setattr(decoder, attribute, self._wrap(name, getattr(decoder, attribute)))
+
+    def _wrap(self, name, fn):
+        def run(*args):
+            start, stop = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+            start.record()
+            tick = perf_counter()
+            value = fn(*args)
+            host = perf_counter() - tick
+            stop.record()
+            self.items[name].append((start, stop, host))
+            return value
+        return run
+
+    def collect(self):
+        torch.cuda.synchronize()
+        out = {}
+        for name, items in self.items.items():
+            out[f'{name}_count'] = len(items)
+            out[f'{name}_gpu_ms'] = sum(a.elapsed_time(b) for a, b, _ in items)
+            out[f'{name}_host_ms'] = 1e3 * sum(h for _, _, h in items)
+            items.clear()
+        return out
