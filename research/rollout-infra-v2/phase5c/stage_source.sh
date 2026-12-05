@@ -99,6 +99,8 @@ inputs=(
     "$v2/phase8d/freeze.py" "$v2/phase8d/analyze.py" "$v2/phase8d/test_phase8d.py" "$v2/phase8d/run_local.sh"
     "$v2/phase8d/bank_c_v2_heldout4.json" "$v2/phase8d/workload_c_v2_heldout4.json"
     "$v2/phase8d/freeze_audit.json" "$v2/phase8d/order.json"
+    "$v2/phase9a/simulator.py" "$v2/phase9a/engine.py" "$v2/phase9a/test_phase9a.py" "$v2/phase9a/freeze.py"
+    "$v2/phase9a/benchmark.json" "$v2/phase9a/qualify.py" "$v2/phase9a/analyze.py" "$v2/phase9a/run_local.sh"
 )
 # Phases 8C/8D: the archived Phase 7C batched receipts, reproduction references of the fresh batched arms.
 while IFS= read -r path; do inputs+=("$path"); done < <(git -C "$repo" ls-files "$v2/phase7c/evidence/phase7c-local-001/batched-*")

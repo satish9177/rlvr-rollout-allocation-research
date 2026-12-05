@@ -79,7 +79,7 @@ All passed before the first training process.
 | --- | --- | --- | --- | --- | --- | --- |
 | Groups | 60 | 53 | 56 | 44 | 39 | 56 |
 
-**Gates.** 16 per run × 12 runs, plus the counterbalanced-order gate and the evaluation-integrity gate: **164 of 164 passed.**
+**Gates.** 11 per batched run × 6, 16 per graph run × 6 (the 11 plus five graph-lifecycle gates), and two campaign gates (counterbalanced order, evaluation integrity): 66 + 96 + 2 = **164 of 164 passed.**
 
 | Gate | Batched (6 runs) | Graph (6 runs) |
 | --- | --- | --- |
