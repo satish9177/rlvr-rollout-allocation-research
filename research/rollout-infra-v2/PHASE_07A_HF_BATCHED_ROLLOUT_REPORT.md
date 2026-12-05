@@ -39,8 +39,8 @@ Source: [`phase7a/archive_timing.py`](phase7a/archive_timing.py), output in [`ph
 | Teacher forward (training rows) | 7.0–7.2% | B = 1 no-cache `score_response`, about 300 tok/s |
 | Update + publication | 5.2–5.8% | |
 
-- **Held-out evaluation:**
-  - 1,707 s of the 2,965 s Phase 6B campaign;
+- **Held-out evaluation (whole stage, 19 targets):**
+  - 1,707 s of the 2,965 s Phase 6B campaign (stage window; the per-target times sum to 1,696 s);
   - 3,040 requests at about 0.56 s each, 23.7 tok/s.
 - **GPU utilization (board):** 43.6% mean in training, 33.7% in evaluation. Board memory peaked at 3,028 MiB.
 - **Diagnosis:** the path is latency-bound. A 0.6B model at B = 1 cannot occupy the GPU, and every token pays for:
@@ -271,7 +271,7 @@ The `run.py` evaluation path (B = 8 chunks) is implemented, and its decoder geom
 | `fixed4` 24-update loop, seed 84121 | 140.3 s | 64.3 s (ratio 0.46) |
 | `fixed4` 24-update loop, seed 84143 | 127.0 s | 59.4 s |
 | `fixed4` 24-update loop, seed 84163 | 138.4 s | 63.8 s |
-| Held-out evaluation, per target | 1,696 s | 572 s (blended 2.97×) |
+| Complete Phase 6B held-out evaluation stage (19 targets, 3,040 requests; sum of per-target times) | 1,696 s | 572 s (blended 2.97×) |
 
 The projection ignores:
 - session-to-session variation (Phase 6B loop times varied between sessions);
@@ -279,6 +279,8 @@ The projection ignores:
 - the slightly different token streams that a batched run produces after its first update.
 
 The bounded comparison exists to replace it with a measurement.
+
+**Label correction (Phase 7B).** An earlier version of this table labelled the 1,696 s → 572 s evaluation projection "per target". It describes the **complete** Phase 6B held-out evaluation stage: 19 targets, 3,040 requests, the sum of per-target `seconds` from `archive_timing.json` → `evaluation.target_seconds`. One target averaged about 89 s, projected to about 30 s.
 
 ## GO / NO-GO
 

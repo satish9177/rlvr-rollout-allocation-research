@@ -467,6 +467,19 @@ def qualify(args):
     return 0
 
 
+def base_fingerprint(model, adapter):
+    """Phase 7B: SHA-256 over every frozen (non-adapter) parameter as held in memory, in module order."""
+    import hashlib
+    trainable = {id(p) for p in adapter}
+    sha = hashlib.sha256()
+    with torch.no_grad():
+        for name, parameter in model.named_parameters():
+            if id(parameter) not in trainable:
+                sha.update(name.encode())
+                sha.update(parameter.detach().cpu().contiguous().numpy().tobytes())
+    return sha.hexdigest()
+
+
 def save_optimizer(optimizer, path):
     torch.save(optimizer.state_dict(), path)
     with path.open('rb') as stream:
@@ -514,6 +527,7 @@ def train(args):
                      allocation=rule, skipped=0, cell_history={})
         if args.rollout_backend != 'hf-serial':
             state['rollout_backend'] = args.rollout_backend
+    fingerprint = dict(start=base_fingerprint(stage.model, parameters)) if args.base_fingerprint else None
     admission = Admission()
     admission.activate(policy)
     train_ledger = Ledger('train', TOKENS['train'], state['train_tokens'])
@@ -623,8 +637,15 @@ def train(args):
             # A resume always restarts from the latest qualified checkpoint and the following schedule row.
             write_json(state_path, state)
     state['elapsed_s'] = offset + monotonic() - stage.started
-    write_json(out / 'result.json', dict(status=status, state=state, max_updates=max_updates, max_groups=max_groups,
-                                         memory=snapshot()))
+    result = dict(status=status, state=state, max_updates=max_updates, max_groups=max_groups, memory=snapshot())
+    if fingerprint:
+        # Taken after the loop's elapsed time is recorded, so the check does not enter loop timing.
+        fingerprint['end'] = base_fingerprint(stage.model, parameters)
+        fingerprint['unchanged'] = fingerprint['end'] == fingerprint['start']
+        result['base_fingerprint'] = fingerprint
+    write_json(out / 'result.json', result)
+    if fingerprint and not fingerprint['unchanged']:
+        raise RuntimeError('Frozen base weights changed during training')
     return 0
 
 
@@ -939,6 +960,8 @@ def main():
     parser.add_argument('--admission-workload', type=Path)
     parser.add_argument('--targets', type=Path)
     parser.add_argument('--rollout-backend', choices=BACKENDS, default='hf-serial')
+    parser.add_argument('--base-fingerprint', action='store_true',
+                        help='Phase 7B: hash the frozen base weights in memory before and after training')
     args = parser.parse_args()
     if args.action == 'pilot-gate':
         return pilot_gate(args)
