@@ -9,14 +9,15 @@ Sections, in one process, each with its own time budget:
   steps      instrumented step decomposition (phase8a/instrumented.py), checked bit for bit against batched.decode.
   ops        legacy autograd profiler with per-operator CUDA-event timing (CUPTI is unavailable under WSL2 here),
              plus a Kineto CPU-only trace; traces are exported.
-  sync       controlled synchronization experiments: idle round trip, decoder-stack dispatch vs eager vs packed
-             (launch-gap-free) GPU time, sampler block per-request vs single draw, deferred host synchronization.
+  sync       controlled synchronization experiments: idle round trip, decoder-stack dispatch vs eager GPU span,
+             sampler block per-request vs single draw, deferred host synchronization, and decode forwards replayed
+             from CUDA graphs (kernel time without launch gaps).
   matrix     uninstrumented sensitivity matrix: B x prompt length x cap x prefill x uniform/uneven lengths.
   graph      CUDA graph capture probe of one decode forward (last: a failed capture can poison the context).
   nsys       workloads for a separate Nsight Systems capture (run alone under nsys; see run_local.sh).
 Frozen inference diagnostics only: nothing is promoted and no reward reaches an optimizer that is kept.
 
-Usage: python profile_gpu.py --model MODEL --out OUT [--budget-s 1110] [--sections env,bench,...]
+Usage: python profile_gpu.py --model MODEL --out OUT [--budget-s 1080] [--sections env,bench,...]
 """
 
 import argparse
@@ -393,10 +394,11 @@ def sleep_rate():
     return 50_000_000 / start.elapsed_time(stop)
 
 
-def stack(ctx, run, repeats=5):
-    """Decoder-stack timing of the one forward that run() issues: host dispatch time, eager GPU span (kernels
-    plus launch gaps) and packed GPU time (kernels only; a GPU sleep lets the host enqueue the window first).
-    Whole stack first; if the host cannot enqueue it within the sleep, chunks of 7 layers, then single layers."""
+def stack(ctx, run, repeats=7):
+    """Decoder-stack timing of the one forward that run() issues: host dispatch time and eager GPU span (kernels
+    plus launch gaps), and one packed attempt (a GPU sleep queued first so the host can enqueue the stack before
+    the GPU starts it). The packed time is kernel-only only if the host finished within the sleep
+    (host_over_sleep < 1); otherwise it is reported as invalid and the CUDA graph replay is the reference."""
     run()
     torch.cuda.synchronize()
     eager = []
@@ -406,26 +408,19 @@ def stack(ctx, run, repeats=5):
         torch.cuda.synchronize()
         windows.remove()
         eager += windows.spans()
-    host = max(h for h, _, _ in eager)
-    out = dict(host_ms=1e3 * median(h for h, _, _ in eager), eager_gpu_ms=1e3 * median(g for _, g, _ in eager),
-               attempts=[])
-    cycles = int(sleep_rate() * (2e3 * host + 5))
-    for chunk in (None, 7, 1):
-        packed = []
-        for _ in range(repeats):
-            windows = instrumented.Windows(ctx.model, chunk, cycles)
-            run()
-            torch.cuda.synchronize()
-            windows.remove()
-            packed.append(windows.spans())
-        margin = max(h / s for spans in packed for h, _, s in spans)
-        attempt = dict(chunk=chunk or 'stack', windows=len(packed[0]), host_over_sleep=margin,
-                       packed_gpu_ms=1e3 * median(sum(g for _, g, _ in spans) for spans in packed))
-        out['attempts'].append(attempt)
-        if margin < 1:
-            out.update(packed_gpu_ms=attempt['packed_gpu_ms'], chunk=attempt['chunk'],
-                       idle_share=1 - attempt['packed_gpu_ms'] / out['eager_gpu_ms'])
-            break
+    host = [h for h, _, _ in eager]
+    out = dict(host_ms=1e3 * median(host), eager_gpu_ms=1e3 * median(g for _, g, _ in eager))
+    cycles = int(sleep_rate() * (2e3 * max(host) + 5))
+    packed_runs = []
+    for _ in range(3):
+        windows = instrumented.Windows(ctx.model, None, cycles)
+        run()
+        torch.cuda.synchronize()
+        windows.remove()
+        packed_runs += windows.spans()
+    ratios = [h / s for h, _, s in packed_runs]
+    out['packed_attempt'] = dict(host_over_sleep=ratios, valid=max(ratios) < 1,
+                                 gpu_ms=1e3 * median(g for _, g, _ in packed_runs))
     return out
 
 
@@ -564,6 +559,18 @@ def synchronization(ctx, budget):
             steps=64, rows=len(prompts), wall_s={k: median(v) for k, v in times.items()},
             spread_s={k: [min(v), max(v)] for k, v in times.items()},
             deferred_identical_to_batched_decode=rows['deferred_sync'] == rows['per_step_sync'])
+    # 5. The stack's decode forwards replayed from a CUDA graph (kernel time without launch gaps).
+    out['graph_replay'] = {}
+    replay_cases = {'decode_b1_short': (short, 1), 'decode_b4_short': (short, 4), 'decode_b8_short': (short, 8),
+                    'decode_b8_long': (long_ids, 8)}
+    if SMOKE:
+        replay_cases = {'decode_b4_short': replay_cases['decode_b4_short']}
+    for name, (prompt, size) in replay_cases.items():
+        try:
+            out['graph_replay'][name] = capture_decode(ctx, prompt, size, with_mask=False)
+        except Exception as exc:  # noqa: BLE001
+            out['graph_replay'][name] = dict(captured=False, error=f'{type(exc).__name__}: {str(exc)[:400]}')
+            break
     return out
 
 
@@ -596,43 +603,54 @@ def select_block(logits, size):
 
 # ---------------------------------------------------------------------------------------------- graph
 
-def graph(ctx, budget):
-    """CUDA graph capture probe of one decode forward (B = 4), with and without the 2-D attention mask.
-    Runs last: a failed capture can leave the CUDA context unusable. Replay of a successful capture does not
-    advance the cache (static addresses), so its time is a launch-overhead-free diagnostic, not a decoder."""
+def capture_decode(ctx, prompt, size, with_mask, replays=10):
+    """Capture one decode forward (shared prompt, `size` rows, no padding) in a CUDA graph and time its replay.
+    Replay does not advance the cache (static addresses): its GPU time is the forward's kernel time without host
+    launch gaps, a diagnostic, not a decoder. Without padding the qualified path also gives SDPA no mask
+    (Transformers drops an all-ones mask after checking it with padding_mask.all(), a host synchronization), so
+    the mask-free capture runs the same kernels; with_mask=True keeps that check inside the capture."""
     from transformers import DynamicCache
+    with torch.inference_mode():
+        cache, trace = DynamicCache(config=ctx.model.config), batched.Trace()
+        logits, mask = batched._prefill(ctx.model, [prompt] * size, ctx.pad, cache, trace, 'shared')
+        tokens = logits.argmax(dim=-1, keepdim=True)
+        mask = torch.cat((mask, mask.new_ones(size, 1)), dim=1)
+        positions = mask.sum(-1, keepdim=True) - 1
+        offset = mask.shape[1] - 1
+        args = (ctx.model, tokens, mask if with_mask else None, positions, cache, offset)
+        eager = []
+        for _ in range(5):
+            _, t = sync_timed(lambda: batched._forward(*args))
+            cache.crop(offset)
+            eager.append(t)
+        side = torch.cuda.Stream()
+        side.wait_stream(torch.cuda.current_stream())
+        with torch.cuda.stream(side):
+            batched._forward(*args)
+            cache.crop(offset)
+        torch.cuda.current_stream().wait_stream(side)
+        captured = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(captured, capture_error_mode='thread_local'):
+            batched._forward(*args)
+        captured.replay()
+        torch.cuda.synchronize()
+        runs = [sync_timed(captured.replay)[1] for _ in range(replays)]
+    del captured
+    return dict(captured=True, cache_tokens=offset, eager_forward_ms=1e3 * median(t['wall_s'] for t in eager),
+                eager_gpu_span_ms=1e3 * median(t['gpu_span_s'] for t in eager),
+                replay_wall_ms=1e3 * median(r['wall_s'] for r in runs),
+                replay_gpu_ms=1e3 * median(r['gpu_span_s'] for r in runs))
+
+
+def graph(ctx, budget):
+    """CUDA graph capture probe of one decode forward (B = 4), without and with the 2-D attention mask.
+    Runs last: a failed capture can leave the CUDA context unusable."""
     train, _ = requests(ctx)
-    prompt = ctx.prompts[train[0][0]]
     ctx.use('trained')
     out = {}
     for label, with_mask in (('without_mask', False), ('with_mask', True)):
         try:
-            with torch.inference_mode():
-                cache, trace = DynamicCache(config=ctx.model.config), batched.Trace()
-                logits, mask = batched._prefill(ctx.model, [prompt] * GROUP, ctx.pad, cache, trace, 'shared')
-                tokens = logits.argmax(dim=-1, keepdim=True)
-                mask = torch.cat((mask, mask.new_ones(GROUP, 1)), dim=1)
-                positions = mask.sum(-1, keepdim=True) - 1
-                offset = mask.shape[1] - 1
-                args = (ctx.model, tokens, mask if with_mask else None, positions, cache, offset)
-                _, eager = sync_timed(lambda: batched._forward(*args))
-                cache.crop(offset)
-                side = torch.cuda.Stream()
-                side.wait_stream(torch.cuda.current_stream())
-                with torch.cuda.stream(side):
-                    batched._forward(*args)
-                    cache.crop(offset)
-                torch.cuda.current_stream().wait_stream(side)
-                captured = torch.cuda.CUDAGraph()
-                with torch.cuda.graph(captured, capture_error_mode='thread_local'):
-                    batched._forward(*args)
-                captured.replay()
-                torch.cuda.synchronize()
-                replays = [sync_timed(captured.replay)[1] for _ in range(10)]
-            out[label] = dict(captured=True, eager_forward_ms=1e3 * eager['wall_s'],
-                              replay_wall_ms=1e3 * median(r['wall_s'] for r in replays),
-                              replay_gpu_ms=1e3 * median(r['gpu_span_s'] for r in replays))
-            del captured
+            out[label] = capture_decode(ctx, ctx.prompts[train[0][0]], GROUP, with_mask)
         except Exception as exc:  # noqa: BLE001
             out[label] = dict(captured=False, error=f'{type(exc).__name__}: {str(exc)[:400]}')
             break
@@ -739,15 +757,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--budget-s', type=float, default=1110)
-    parser.add_argument('--sections', default='env,bench,steps,sync,ops,matrix,graph')
+    parser.add_argument('--budget-s', type=float, default=1080)
+    parser.add_argument('--sections', default='env,bench,steps,ops,matrix,sync,graph')
     args = parser.parse_args()
     args.workload = hf_batched.WORKLOAD
     args.out.mkdir(parents=True, exist_ok=False)
     started = monotonic()
     ctx = hf_batched.Context(args, 'phase8a-profile')
     total = Budget(args.budget_s)
-    shares = dict(env=60, bench=300, steps=150, sync=150, ops=120, matrix=300, graph=30, nsys=240)
+    shares = dict(env=60, bench=300, steps=150, ops=120, matrix=300, sync=120, graph=30, nsys=240)
     report = dict(version=VERSION, startup_s=monotonic() - started, sections={})
     for name in args.sections.split(','):
         budget = Budget(min(shares[name], total.left()))

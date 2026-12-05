@@ -26,7 +26,7 @@ export PHASE5C_REVISION=$(cat "$out/src/REVISION") CUDA_CACHE_PATH=$root/cache/p
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false TZ=UTC
 export CUDA_VISIBLE_DEVICES=0 CUDA_DEVICE_ORDER=PCI_BUS_ID OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 export CC=$root/bin/gcc TRITON_CACHE_DIR=$out/triton-cache
-budget=1110 sections=env,bench,steps,sync,ops,matrix,graph nsys_budget=240
+budget=1080 sections=env,bench,steps,ops,matrix,sync,graph nsys_budget=240
 if [[ $mode == smoke ]]; then export PHASE8A_SMOKE=1; budget=150 sections=sync,graph nsys_budget=120; fi
 smi=/usr/lib/wsl/lib/nvidia-smi
 {
