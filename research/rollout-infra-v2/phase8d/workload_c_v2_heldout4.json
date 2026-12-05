@@ -1,0 +1,27 @@
+{
+  "version": "hf-arithmetic-easy-v2-verifier-heldout4",
+  "job": "Phase 8D",
+  "status": "Frozen before any Phase 8D generation. Admission reused from Phase 5D: unchanged development set, calibration, training questions, all six schedules, verifier and suffix, selected cap 32. Fresh held-out bank and evaluation seeds.",
+  "bank": "phase8d/bank_c_v2_heldout4.json",
+  "bank_sha256": "063d27b18747825cd5c8a9400ce165e2eae0afe0261bdfab62052265140d10f2",
+  "verifier": "arithmetic_v2",
+  "verifier_source": {
+    "file": "phase5c/arithmetic_v2.py",
+    "sha256": "995ad55ff409a73411b2200a0730480038bdf7e0ef94dfe5d65f02efe0cbdbf2",
+    "tests": "phase5c/test_arithmetic_v2.py"
+  },
+  "prompt_rule": "user content = question + suffix, exactly as the Phase 4D answer-only runner concatenated them",
+  "suffix": " Reply with one short line in this format: Answer: <number>. An exact fraction is allowed. Do not include any explanation.",
+  "suffix_source": {
+    "file": "phase4d/learning_manifest_answer_v2.json",
+    "field": "prompt_suffix",
+    "sha256": "8fdaa31563cb67264ff657aa483f35580b782c2af7dd0f73fa27679f79eb900b"
+  },
+  "caps": [
+    32,
+    48,
+    64
+  ],
+  "admission": ">= 8/32 informative groups, >= 96/128 parseable, <= 32/128 cap stops; shortest passing cap; unchanged",
+  "unchanged": "adapter placement, optimizer, numerical gates, budgets, pilot and stop rules of HF_FP32_BASELINE_PROTOCOL_V1"
+}

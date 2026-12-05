@@ -1,0 +1,14 @@
+{
+ "dataset": "AILegend123/rlvr-phase5c-evidence",
+ "uploads": [
+  {"local": "phase8c-runs/phase8c-local-001/runs", "path_in_repo": "runs/phase8c-local-001", "local_files": 324, "remote_files": 324, "lfs_files": 98, "mismatches": 0, "extra": 0},
+  {"local": "phase8c-runs/smoke-e2e27a7/runs", "path_in_repo": "runs/phase8c-smoke-e2e27a7", "local_files": 36, "remote_files": 36, "lfs_files": 5, "mismatches": 0, "extra": 0}
+ ],
+ "method": "size plus LFS SHA-256 or git blob id per file (hf_evidence.py verify)",
+ "receipt_checks": {
+  "batched-84143": {"optimizer_states_match_updates_jsonl": 24, "optimizer_states_match_SHA256SUMS": 24, "policies_match_policy_json": 25},
+  "graph-84143": {"optimizer_states_match_updates_jsonl": 24, "optimizer_states_match_SHA256SUMS": 24, "policies_match_policy_json": 25},
+  "smoke graph-91578": {"optimizer_states_match_updates_jsonl": 2, "optimizer_states_match_SHA256SUMS": 2, "policies_match_policy_json": 3}
+ },
+ "verified_utc": "2026-12-05"
+}

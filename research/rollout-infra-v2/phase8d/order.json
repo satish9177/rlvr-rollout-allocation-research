@@ -1,0 +1,44 @@
+[
+ {
+  "seed": 84121,
+  "arms": [
+   "batched",
+   "graph"
+  ]
+ },
+ {
+  "seed": 84143,
+  "arms": [
+   "graph",
+   "batched"
+  ]
+ },
+ {
+  "seed": 84163,
+  "arms": [
+   "graph",
+   "batched"
+  ]
+ },
+ {
+  "seed": 91578,
+  "arms": [
+   "batched",
+   "graph"
+  ]
+ },
+ {
+  "seed": 38882,
+  "arms": [
+   "graph",
+   "batched"
+  ]
+ },
+ {
+  "seed": 10138,
+  "arms": [
+   "batched",
+   "graph"
+  ]
+ }
+]

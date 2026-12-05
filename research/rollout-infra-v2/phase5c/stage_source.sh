@@ -96,9 +96,12 @@ inputs=(
     "$v2/phase8b/graph_decode.py" "$v2/phase8b/qualify_graph.py" "$v2/phase8b/test_phase8b.py" "$v2/phase8b/run_local.sh"
     "$v2/phase8c/analyze.py" "$v2/phase8c/test_phase8c.py" "$v2/phase8c/run_local.sh"
     "$v2/phase7c/evidence/phase7c-local-001/phase7c.json"
+    "$v2/phase8d/freeze.py" "$v2/phase8d/analyze.py" "$v2/phase8d/test_phase8d.py" "$v2/phase8d/run_local.sh"
+    "$v2/phase8d/bank_c_v2_heldout4.json" "$v2/phase8d/workload_c_v2_heldout4.json"
+    "$v2/phase8d/freeze_audit.json" "$v2/phase8d/order.json"
 )
-# Phase 8C: the archived Phase 7C batched-84143 receipts, the reproduction reference of the fresh batched arm.
-while IFS= read -r path; do inputs+=("$path"); done < <(git -C "$repo" ls-files "$v2/phase7c/evidence/phase7c-local-001/batched-84143")
+# Phases 8C/8D: the archived Phase 7C batched receipts, reproduction references of the fresh batched arms.
+while IFS= read -r path; do inputs+=("$path"); done < <(git -C "$repo" ls-files "$v2/phase7c/evidence/phase7c-local-001/batched-*")
 # Phase 7C: the archived Phase 6B fixed4 runs of the other two historical seeds, for the reproduction gate.
 for seed in 84143 84163; do
     while IFS= read -r path; do inputs+=("$path"); done         < <(git -C "$repo" ls-files "$v2/phase6b/evidence/phase6b-local-001/fixed4/train-$seed")
