@@ -1,0 +1,23 @@
+{
+ "train/b4_shared": [
+  {
+   "seconds": 5.095755653001106,
+   "tokens": 428,
+   "ms_per_token": 11.905971151871743
+  },
+  {
+   "seconds": 4.399694142000953,
+   "tokens": 428,
+   "ms_per_token": 10.2796592102826
+  }
+ ],
+ "train/hf_serial": [
+  {
+   "seconds": 12.79210246599905,
+   "tokens": 428,
+   "ms_per_token": 29.888089873829557
+  }
+ ],
+ "copy_bandwidth_gb_s": 320.77580709250327,
+ "fp32_gemm_tflops": 7.947887870146184
+}

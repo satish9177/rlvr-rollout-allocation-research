@@ -113,20 +113,59 @@ def matrix(section):
     return dict(prompt_lengths=section['prompt_lengths'], cells=rows)
 
 
+def synchronization(section):
+    """Controlled synchronization experiments: stack dispatch vs eager span vs graph replay, sampler block,
+    deferred host synchronization."""
+    out = dict(round_trip_ms=section['round_trip_ms'], prompt_tokens=section['prompt_tokens'], stack={})
+    for name, r in section['stack'].items():
+        if isinstance(r, str):
+            out['stack'][name] = r
+            continue
+        out['stack'][name] = dict(host_ms=r['host_ms'], eager_gpu_ms=r['eager_gpu_ms'],
+                                  forward_wall_ms=r['forward_wall_ms'],
+                                  packed_valid=r['packed_attempt']['valid'],
+                                  packed_host_over_sleep_max=max(r['packed_attempt']['host_over_sleep']))
+    out['graph_replay'] = {}
+    for name, r in section.get('graph_replay', {}).items():
+        if r.get('captured'):
+            r = dict(r, launch_overhead_share=1 - r['replay_gpu_ms'] / r['eager_forward_ms'],
+                     forward_speedup_ceiling=r['eager_forward_ms'] / r['replay_gpu_ms'])
+        out['graph_replay'][name] = r
+    out['select'] = section['select']
+    out['deferred'] = {}
+    for name, r in section['deferred'].items():
+        if isinstance(r, str):
+            out['deferred'][name] = r
+            continue
+        w = r['wall_s']
+        out['deferred'][name] = dict(r, per_step_saving_ms=1e3 * (w['per_step_sync'] - w['deferred_sync']) / r['steps'],
+                                     saving_share=1 - w['deferred_sync'] / w['per_step_sync'],
+                                     single_draw_further_share=1 - w['deferred_single_draw'] / w['deferred_sync'])
+    return out
+
+
 def board(path):
     samples = []
     for line in Path(path).read_text().splitlines():
         parts = [p.strip() for p in line.split(',')]
         try:
             samples.append((datetime.strptime(parts[0], '%Y/%m/%d %H:%M:%S.%f').replace(tzinfo=timezone.utc),
-                            int(parts[1]), int(parts[4])))
+                            int(parts[1]), int(parts[4]), *parts[5:8]))
         except (ValueError, IndexError):
             continue
     if not samples:
         return None
     util = [s[2] for s in samples]
-    return dict(samples=len(samples), mean_utilization=sum(util) / len(util), median_utilization=median(util),
-                max_used_mib=max(s[1] for s in samples), histogram=dict(sorted(Counter(u // 10 * 10 for u in util).items())))
+    out = dict(samples=len(samples), mean_utilization=sum(util) / len(util), median_utilization=median(util),
+               max_used_mib=max(s[1] for s in samples),
+               histogram=dict(sorted(Counter(u // 10 * 10 for u in util).items())))
+    if len(samples[0]) > 3:  # pstate, power draw (W), temperature (C) columns (Phase 8A v2 monitor)
+        watts = [float(s[4]) for s in samples if s[4].replace('.', '', 1).isdigit() and float(s[4]) < 500]
+        temps = [int(s[5]) for s in samples if s[5].isdigit()]
+        out.update(pstates=dict(Counter(s[3] for s in samples)),
+                   power_w=dict(median=median(watts), max=max(watts)) if watts else None,
+                   temperature_c=dict(median=median(temps), max=max(temps)) if temps else None)
+    return out
 
 
 def main():
@@ -147,6 +186,10 @@ def main():
         summary['ops'] = ops(s['ops'], counts)
     if 'matrix' in s:
         summary['matrix'] = matrix(s['matrix'])
+    if 'sync' in s:
+        summary['sync'] = synchronization(s['sync'])
+    if 'graph' in s:
+        summary['graph'] = s['graph']
     if (args.runs / 'board.csv').exists():
         summary['board'] = board(args.runs / 'board.csv')
     args.out.write_text(json.dumps(summary, indent=1) + '\n', encoding='utf-8')

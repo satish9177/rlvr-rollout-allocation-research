@@ -1,0 +1,55 @@
+{
+  "version": "phase8a-gpu-profiling-v2",
+  "startup_s": 5.3865496429989435,
+  "sections": {
+    "nsys": {
+      "result": {
+        "serial_hf_b1_cap32": {
+          "wall_s": 0.2722019530010584,
+          "gpu_span_s": 0.27199700927734377,
+          "host_return_s": 0.2721645229994465
+        },
+        "b4_shared_sample_cap32": {
+          "wall_s": 0.28138364600090426,
+          "gpu_span_s": 0.28132211303710936,
+          "host_return_s": 0.28135298900087946
+        },
+        "b8_separate_sample_cap64": {
+          "wall_s": 0.8965568530002201,
+          "gpu_span_s": 0.8965203857421875,
+          "host_return_s": 0.8965036339996004
+        },
+        "b8_separate_greedy_cap64": {
+          "wall_s": 0.5985362469982647,
+          "gpu_span_s": 0.5984760131835938,
+          "host_return_s": 0.5985012219989585
+        },
+        "b8_separate_uniform_cap64": {
+          "wall_s": 2.7005122659993503,
+          "gpu_span_s": 2.700501953125,
+          "host_return_s": 2.700463293998837
+        },
+        "teacher_singleton_4rows": {
+          "wall_s": 0.15888381599870627,
+          "gpu_span_s": 0.15881535339355468,
+          "host_return_s": 0.15580958499958797
+        },
+        "update_step": {
+          "wall_s": 0.2614852480000991,
+          "gpu_span_s": 0.2614062194824219,
+          "host_return_s": 0.2614661419993354
+        }
+      },
+      "seconds": 13.880046257001595,
+      "memory": {
+        "free": 4502585344,
+        "total": 8546484224,
+        "peak_allocated": 2633513984,
+        "peak_reserved": 2852126720,
+        "peak_rss_kib": 6137108,
+        "guest_available_kib": 14311540
+      }
+    }
+  },
+  "elapsed_s": 19.27093550399877
+}

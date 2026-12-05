@@ -1,0 +1,10 @@
+kernel 6.18.58.1-microsoft-standard-WSL2
+NVIDIA GeForce RTX 5050 Laptop GPU, 592.82, 12.0, 8151 MiB, 60.00 W, 70.00 W
+nsys on PATH: not installed
+ncu on PATH: not installed
+nvcc on PATH: not installed
+isolated nsys: absent
+CC: /home/hp/phase3-local-vllm-0110-cu128/bin/gcc (gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0)
+torch 2.8.0+cu128 cuda 12.8 triton 3.4.0
+cupti wheel 12.8.90
+power: 1 

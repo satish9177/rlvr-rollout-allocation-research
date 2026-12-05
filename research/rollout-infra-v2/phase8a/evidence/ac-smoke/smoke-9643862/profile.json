@@ -1,0 +1,152 @@
+{
+  "version": "phase8a-gpu-profiling-v2",
+  "startup_s": 5.0623427069986064,
+  "sections": {
+    "sync": {
+      "result": {
+        "round_trip_ms": {
+          "launch_and_tolist": 0.09086449972528499,
+          "idle_synchronize": 0.006146499799797311
+        },
+        "stack": {
+          "decode_b4_short": {
+            "host_ms": 33.71331600101257,
+            "eager_gpu_ms": 35.32844924926758,
+            "attempts": [
+              {
+                "chunk": "stack",
+                "windows": 1,
+                "host_over_sleep": 1.3005608160246556,
+                "packed_gpu_ms": 29.02448081970215
+              },
+              {
+                "chunk": 7,
+                "windows": 5,
+                "host_over_sleep": 1.1249973520169685,
+                "packed_gpu_ms": 34.82051217556
+              },
+              {
+                "chunk": 1,
+                "windows": 29,
+                "host_over_sleep": 1.0292825898869227,
+                "packed_gpu_ms": 35.059520184993744
+              }
+            ],
+            "forward_wall_ms": 27.449302999229985
+          },
+          "teacher_b1_short_32": {
+            "host_ms": 31.19315399999323,
+            "eager_gpu_ms": 43.82166290283203,
+            "attempts": [
+              {
+                "chunk": "stack",
+                "windows": 1,
+                "host_over_sleep": 1.2860090825595278,
+                "packed_gpu_ms": 43.513248443603516
+              },
+              {
+                "chunk": 7,
+                "windows": 5,
+                "host_over_sleep": 2.1592027219933456,
+                "packed_gpu_ms": 44.075135707855225
+              },
+              {
+                "chunk": 1,
+                "windows": 29,
+                "host_over_sleep": 2.021308064754327,
+                "packed_gpu_ms": 46.629536390304565
+              }
+            ],
+            "forward_wall_ms": 45.69025299861096
+          }
+        },
+        "prompt_tokens": {
+          "short": 47,
+          "long": 490,
+          "teacher_response": 32
+        },
+        "select": {
+          "b4": {
+            "per_request_draws": {
+              "host_ms": 0.8026870000321651,
+              "eager_gpu_ms": 1.1659519672393799,
+              "packed_gpu_ms": 1.1754239797592163,
+              "valid": true
+            },
+            "single_draw_diagnostic": {
+              "host_ms": 0.3969310000684345,
+              "eager_gpu_ms": 0.4973120093345642,
+              "packed_gpu_ms": 0.41603198647499084,
+              "valid": true
+            },
+            "greedy": {
+              "host_ms": 0.018904998796642758,
+              "eager_gpu_ms": 0.025119999423623085,
+              "packed_gpu_ms": 0.011487999930977821,
+              "valid": true
+            }
+          }
+        },
+        "deferred": {
+          "b4_shared": {
+            "steps": 64,
+            "rows": 4,
+            "wall_s": {
+              "per_step_sync": 1.7622419769995759,
+              "deferred_sync": 1.7241901685010816,
+              "deferred_single_draw": 1.713937986000019
+            },
+            "spread_s": {
+              "per_step_sync": [
+                1.7588258249998034,
+                1.7656581289993483
+              ],
+              "deferred_sync": [
+                1.709228277000875,
+                1.7391520600012882
+              ],
+              "deferred_single_draw": [
+                1.7100162520000595,
+                1.7178597199999786
+              ]
+            },
+            "deferred_identical_to_batched_decode": true
+          }
+        }
+      },
+      "seconds": 44.97206269000162,
+      "memory": {
+        "free": 4712300544,
+        "total": 8546484224,
+        "peak_allocated": 2564825088,
+        "peak_reserved": 2665480192,
+        "peak_rss_kib": 5339580,
+        "guest_available_kib": 15633120
+      }
+    },
+    "graph": {
+      "result": {
+        "without_mask": {
+          "captured": true,
+          "eager_forward_ms": 26.946293999571935,
+          "replay_wall_ms": 12.354060500001651,
+          "replay_gpu_ms": 12.217088222503662
+        },
+        "with_mask": {
+          "captured": false,
+          "error": "AcceleratorError: CUDA error: operation failed due to a previous error during capture\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
+        }
+      },
+      "seconds": 0.8566451140013669,
+      "memory": {
+        "free": 4825546752,
+        "total": 8546484224,
+        "peak_allocated": 2564825088,
+        "peak_reserved": 2745171968,
+        "peak_rss_kib": 5339580,
+        "guest_available_kib": 15635248
+      }
+    }
+  },
+  "elapsed_s": 50.900373351998496
+}
