@@ -14,6 +14,8 @@ Sections (each checks the remaining process budget and the thermal stop before s
            (VarlenLayer) over the same pool, alternating per repetition: synchronized host latency, CUDA-event
            latency, peak allocated / reserved.
   cooling  idle cooling curve after the sustained sections (sets the formal cooling rule).
+  v1diag   (added after the first development run) every decode attention call of the smoke validation run
+           compared K1/FP64, A1/FP64 and K1/A1, to attribute the smoke's V1 (K1 vs A1) failure.
 
 Usage: python dev_gpu.py --model MODEL --out OUT [--sections kernel,k0,micro,decode,cooling] [--budget-s 300]
 """
@@ -331,6 +333,43 @@ def section_decode(ctx, reps=8, warm=2):
     return dict(shapes=rows, reps=reps, warmup=warm, note='pages may repeat across rows (timing only)')
 
 
+def section_v1diag(ctx):
+    """Development diagnostic for the smoke's V1 (K1 vs A1) failure: on the smoke validation run (the first 4 Phase
+    9A validation requests, staggered, K1 engine), every decode attention call is compared three ways under the
+    per-(row, head) bound: K1 vs FP64, A1 vs FP64 (A1 = the real Phase 9B PagedLayer + sdpa path on the same
+    inputs), K1 vs A1. Never formal evidence; the smoke's gate result is not changed by it."""
+    import qualify_chunked as qc
+    import varlen_engine
+    qc.SMOKE = True
+    nine_a, _ = qc.validation_requests(ctx)
+    calls = []
+
+    def probe(layer, q, keys, values, tables, lens, scale, out):
+        a1 = varlen.a1_attention(q, keys, values, tables, lens, scale)
+        truth = oracle.oracle(q, keys, values, tables, lens, scale)
+        e_k, e_a, e_ka = oracle.errors(out, truth), oracle.errors(a1, truth), oracle.errors(out, a1)
+        calls.append(dict(layer=layer, rows=int(q.shape[0]), max_len=int(lens.max()),
+                          k1_fp64=e_k['worst_fraction_of_bound'], a1_fp64=e_a['worst_fraction_of_bound'],
+                          k1_a1=e_ka['worst_fraction_of_bound'], k1_fp64_abs=e_k['max_abs'],
+                          a1_fp64_abs=e_a['max_abs'], k1_a1_abs=e_ka['max_abs'],
+                          ref_max=e_k['max_ref_magnitude']))
+    eng = varlen_engine.VarlenEngine(ctx.model, 256, ctx.eos, ctx.pad, kernel='k1')
+    eng.probe = probe
+    import blocks as B
+    eng.run(qc.jobs_of(nine_a), B.PagedConfig('reservation', total_blocks=256, max_active=4), clock='iteration')
+    del eng
+    torch.cuda.empty_cache()
+    over = [c for c in calls if c['k1_a1'] > 1.]
+
+    def stat(key):
+        v = sorted(c[key] for c in calls)
+        return dict(max=v[-1], p99=v[int(.99 * (len(v) - 1))], median=v[len(v) // 2], over_bound=sum(x > 1. for x in v))
+    return dict(calls=len(calls), k1_fp64=stat('k1_fp64'), a1_fp64=stat('a1_fp64'), k1_a1=stat('k1_a1'),
+                k1_closer_to_fp64=sum(c['k1_fp64_abs'] <= c['a1_fp64_abs'] for c in calls),
+                k1_a1_over_bound=over, by_layer_max={l: max(c['k1_a1'] for c in calls if c['layer'] == l)
+                                                     for l in sorted({c['layer'] for c in calls})})
+
+
 def section_cooling(seconds=40):
     curve = []
     start = monotonic()
@@ -346,7 +385,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--sections', default='kernel,k0,micro,decode,cooling')
+    parser.add_argument('--sections', default='kernel,k0,micro,decode,cooling')   # v1diag on request
     parser.add_argument('--budget-s', type=float, default=300.)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
@@ -372,15 +411,19 @@ def main():
             k0_mode = (result['selected'] or '/').split('/')[1] or None
         elif name == 'micro':
             result = section_micro(k0_mode)
-        elif name == 'decode':
+        elif name in ('decode', 'v1diag'):
             if ctx is None:
                 import importlib.util
                 spec = importlib.util.spec_from_file_location('qualify9a', V2 / 'phase9a' / 'qualify.py')
                 q9a = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(q9a)
                 args.bench = args.workload = V2 / 'phase9a' / 'benchmark.json'
-                ctx = q9a.Context(args)
-            result = section_decode(ctx)
+                if name == 'v1diag':
+                    import qualify_chunked as qc
+                    ctx = qc.Context(args)
+                else:
+                    ctx = q9a.Context(args)
+            result = section_decode(ctx) if name == 'decode' else section_v1diag(ctx)
         elif name == 'cooling':
             result = section_cooling()
         report['sections'][name] = dict(result=result, seconds=monotonic() - tick, board_before=before,
