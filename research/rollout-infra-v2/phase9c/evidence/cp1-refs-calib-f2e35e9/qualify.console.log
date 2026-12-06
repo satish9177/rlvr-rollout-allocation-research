@@ -1,0 +1,23 @@
+{"sequence":1,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.list","state":"begin","utc":"2026-12-06T04:31:47.981894+00:00","elapsed_s":2.391562,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":2,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.list","state":"end","utc":"2026-12-06T04:31:47.985090+00:00","elapsed_s":2.394758,"seconds":0.00039,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":3,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T04:31:47.986624+00:00","elapsed_s":2.39629,"file":"config.json"}
+{"sequence":4,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T04:31:47.988223+00:00","elapsed_s":2.397887,"seconds":0.000358,"file":"config.json","bytes":726}
+{"sequence":5,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T04:31:47.989825+00:00","elapsed_s":2.399495,"file":"generation_config.json"}
+{"sequence":6,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T04:31:47.991616+00:00","elapsed_s":2.401283,"seconds":0.000314,"file":"generation_config.json","bytes":239}
+{"sequence":7,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T04:31:47.993005+00:00","elapsed_s":2.40268,"file":"tokenizer.json"}
+{"sequence":8,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T04:31:48.009399+00:00","elapsed_s":2.419075,"seconds":0.01449,"file":"tokenizer.json","bytes":11422654}
+{"sequence":9,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T04:31:48.011697+00:00","elapsed_s":2.421367,"file":"tokenizer_config.json"}
+{"sequence":10,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T04:31:48.013203+00:00","elapsed_s":2.422868,"seconds":0.000377,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":11,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T04:31:48.014202+00:00","elapsed_s":2.42387,"file":"merges.txt"}
+{"sequence":12,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T04:31:48.017889+00:00","elapsed_s":2.427554,"seconds":0.002703,"file":"merges.txt","bytes":1671853}
+{"sequence":13,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T04:31:48.019674+00:00","elapsed_s":2.42934,"file":"vocab.json"}
+{"sequence":14,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T04:31:48.027668+00:00","elapsed_s":2.437341,"seconds":0.006511,"file":"vocab.json","bytes":2776833}
+{"sequence":15,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T04:31:48.029263+00:00","elapsed_s":2.438929,"file":"model.safetensors"}
+{"sequence":16,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T04:31:49.727186+00:00","elapsed_s":4.136864,"seconds":1.696618,"file":"model.safetensors","bytes":1503300328}
+{"sequence":17,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"cuda.initialize","state":"begin","utc":"2026-12-06T04:31:49.737680+00:00","elapsed_s":4.147363}
+{"sequence":18,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"cuda.initialize","state":"end","utc":"2026-12-06T04:31:50.330399+00:00","elapsed_s":4.74008,"seconds":0.591024}
+{"sequence":19,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"hf.load_weights","state":"begin","utc":"2026-12-06T04:31:50.698053+00:00","elapsed_s":5.107727}
+{"sequence":20,"pid":1061,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"hf.load_weights","state":"end","utc":"2026-12-06T04:31:53.327926+00:00","elapsed_s":7.737596,"seconds":2.627263}
+references done in 44.5s
+calibrate done in 9.9s
+validation gates None memory True
