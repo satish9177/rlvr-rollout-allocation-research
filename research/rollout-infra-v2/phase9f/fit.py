@@ -45,7 +45,10 @@ def fit_floor(X, y):
             rows = [(r, v) for r, v, a in zip(X, y, active) if a]
             if len(rows) < 4:
                 break
-            beta = lstsq([r for r, _ in rows], [v for _, v in rows])
+            try:
+                beta = lstsq([r for r, _ in rows], [v for _, v in rows])
+            except ZeroDivisionError:      # rank-deficient active set (e.g. one width only): keep the last estimate
+                break
         sse = sum((max(h, linear(beta, r)) - v) ** 2 for r, v in zip(X, y))
         if best is None or sse < best[0]:
             best = (sse, h, beta)
