@@ -1,0 +1,261 @@
+{
+ "note": "measured components (Phase 9B/9C formal evidence); reported values are quoted, not recomputed",
+ "queue_and_span_9c": {
+  "pressure_sampled/C0": {
+   "queue_ms": 2244.1172135625534,
+   "span_ms": 33.32943337499472,
+   "multi_chunk_span_ms": 0.0
+  },
+  "pressure_sampled/C1": {
+   "queue_ms": 2546.929416624927,
+   "span_ms": 34.37425690623286,
+   "multi_chunk_span_ms": 0.0
+  },
+  "pressure_sampled/C2": {
+   "queue_ms": 2563.638749781333,
+   "span_ms": 34.76922987501041,
+   "multi_chunk_span_ms": 0.0
+  },
+  "pressure_sampled/C3": {
+   "queue_ms": 2544.1952887187326,
+   "span_ms": 34.41527493747998,
+   "multi_chunk_span_ms": 0.0
+  },
+  "sampled_bursty/C0": {
+   "queue_ms": 206.27934347915772,
+   "span_ms": 64.04931656250787,
+   "multi_chunk_span_ms": 0.0
+  },
+  "sampled_bursty/C1": {
+   "queue_ms": 386.15325581249016,
+   "span_ms": 63.91214872916606,
+   "multi_chunk_span_ms": 0.0
+  },
+  "sampled_bursty/C2": {
+   "queue_ms": 543.6838598333485,
+   "span_ms": 134.69156160416773,
+   "multi_chunk_span_ms": 231.3902733750055
+  },
+  "sampled_bursty/C3": {
+   "queue_ms": 704.5828993749884,
+   "span_ms": 205.74562820832654,
+   "multi_chunk_span_ms": 373.3095120416531
+  },
+  "sampled_steady_1/C0": {
+   "queue_ms": 21.04901100000708,
+   "span_ms": 61.38496100000642,
+   "multi_chunk_span_ms": 0.0
+  },
+  "sampled_steady_1/C1": {
+   "queue_ms": 41.63566037500744,
+   "span_ms": 60.32448599999422,
+   "multi_chunk_span_ms": 0.0
+  },
+  "sampled_steady_1/C2": {
+   "queue_ms": 50.81410012497164,
+   "span_ms": 93.94928804166607,
+   "multi_chunk_span_ms": 154.0768265000073
+  },
+  "sampled_steady_1/C3": {
+   "queue_ms": 67.01721691661551,
+   "span_ms": 147.31311737500144,
+   "multi_chunk_span_ms": 258.39325941668295
+  },
+  "sampled_steady_4/C0": {
+   "queue_ms": 250.0805105624974,
+   "span_ms": 63.333969833331366,
+   "multi_chunk_span_ms": 0.0
+  },
+  "sampled_steady_4/C1": {
+   "queue_ms": 331.9709147916751,
+   "span_ms": 64.20483491666693,
+   "multi_chunk_span_ms": 0.0
+  },
+  "sampled_steady_4/C2": {
+   "queue_ms": 503.3451735000105,
+   "span_ms": 136.70965181249647,
+   "multi_chunk_span_ms": 233.29414949999244
+  },
+  "sampled_steady_4/C3": {
+   "queue_ms": 753.805486249979,
+   "span_ms": 215.79862252083376,
+   "multi_chunk_span_ms": 394.56435575000154
+  }
+ },
+ "serialization_vs_chunk_execution": {
+  "cuda_event_attribution": {
+   "C2": {
+    "serialization_ms": 105.77199538548787,
+    "extra_chunk_execution_ms": 38.072810155883076,
+    "serialization_share": 0.7353202292387748
+   },
+   "C3": {
+    "serialization_ms": 208.5651774406433,
+    "extra_chunk_execution_ms": 81.50789879037406,
+    "serialization_share": 0.7190090860916017
+   }
+  },
+  "host_time_bounds": {
+   "C2": {
+    "requests": 48,
+    "interleaved_host_ms": 137.4148544999514,
+    "extra_host_ms": 4.5570942500177125,
+    "span_ms": 230.63280549996534,
+    "serialization_share_upper": 0.9768084507839543
+   },
+   "C3": {
+    "requests": 48,
+    "interleaved_host_ms": 213.2581289999962,
+    "extra_host_ms": 61.46953374998532,
+    "span_ms": 375.67910299998175,
+    "serialization_share_upper": 0.7752259092829525
+   }
+  },
+  "caveat": "CUDA-event chunk times are compared with synchronized C1 host times; attribution, not a causal estimate. Extra chunk execution includes per-forward host dispatch, extra projection/MLP launches, prefix gather and attention over the prefix, and the final sampling, not only kernel-launch overhead."
+ },
+ "padded_attention_c0": {
+  "sampled_bursty": {
+   "steps": 1580,
+   "padded_waste_s": 13.24466415566628,
+   "decode_s": 68.84349589899938,
+   "share": 0.1923880242092527
+  },
+  "sampled_steady_4": {
+   "steps": 1099,
+   "padded_waste_s": 12.645999384234917,
+   "decode_s": 63.005580198000644,
+   "share": 0.20071237094387098
+  },
+  "sampled_steady_1": {
+   "steps": 785,
+   "padded_waste_s": 2.9382025425382534,
+   "decode_s": 25.213224181999976,
+   "share": 0.1165341854468526
+  },
+  "pressure_sampled": {
+   "steps": 254,
+   "padded_waste_s": 0.07042930309367305,
+   "decode_s": 12.101775589999761,
+   "share": 0.0058197495540961725
+  }
+ },
+ "kv_gather_c0_steady_4": {
+  "gather_s": 0.7659150720899924,
+  "decode_s": 15.660783035999884,
+  "share": 0.04890656299428718,
+  "phase9b_reported": "2.7% / 4.0% / 5.3% of the width-8 paged step at windows 64/256/448"
+ },
+ "host_dispatch_reported": {
+  "source": "PHASE_08A_GPU_PROFILING_REPORT.md",
+  "eager_forward_host_ms": "20.6-21.1 (flat in B)",
+  "decode_forward_gpu_kernel_ms": "11.8-12.6 at B = 4",
+  "kernels_per_decode_step": 1764,
+  "gpu_busy_share": "27-50% of a decode step",
+  "cuda_graph_forward_ceiling": "2.35x (B = 1), 2.04x (B = 4), 1.59x (B = 8)",
+  "long_context": "B = 8 x 490 tokens: 44 ms GPU vs 21 ms host (GPU-bound)"
+ },
+ "calibration_padded_window_cp1": {
+  "1x64": 0.02813952400001085,
+  "4x64": 0.02852137099999652,
+  "8x64": 0.02778515100000334,
+  "16x64": 0.04028295000000526,
+  "32x64": 0.04840650100000232,
+  "1x256": 0.026203465999998343,
+  "4x256": 0.02750743599999339,
+  "8x256": 0.0401186960000075,
+  "16x256": 0.06170383100000265,
+  "32x256": 0.09197096199999066,
+  "1x448": 0.027228348000008396,
+  "4x448": 0.03657675600000232,
+  "8x448": 0.05331561900000281,
+  "16x448": 0.08495870000000139,
+  "32x448": 0.1369137149999915
+ },
+ "allocator_memory_9c": {
+  "pressure_sampled/C0": {
+   "workspace_mib": 111.25244140625,
+   "cache_mib": 327.1220703125,
+   "peak_reserved_gib": 3.533203125
+  },
+  "pressure_sampled/C1": {
+   "workspace_mib": 108.97119140625,
+   "cache_mib": 385.4033203125,
+   "peak_reserved_gib": 3.587890625
+  },
+  "pressure_sampled/C2": {
+   "workspace_mib": 108.97119140625,
+   "cache_mib": 385.4033203125,
+   "peak_reserved_gib": 3.587890625
+  },
+  "pressure_sampled/C3": {
+   "workspace_mib": 108.97119140625,
+   "cache_mib": 385.4033203125,
+   "peak_reserved_gib": 3.587890625
+  },
+  "sampled_bursty/C0": {
+   "workspace_mib": 120.85400390625,
+   "cache_mib": 184.5830078125,
+   "peak_reserved_gib": 3.40234375
+  },
+  "sampled_bursty/C1": {
+   "workspace_mib": 120.85400390625,
+   "cache_mib": 409.5205078125,
+   "peak_reserved_gib": 3.623046875
+  },
+  "sampled_bursty/C2": {
+   "workspace_mib": 116.47802734375,
+   "cache_mib": 376.833984375,
+   "peak_reserved_gib": 3.5859375
+  },
+  "sampled_bursty/C3": {
+   "workspace_mib": 114.3212890625,
+   "cache_mib": 351.990234375,
+   "peak_reserved_gib": 3.5615234375
+  },
+  "sampled_steady_1/C0": {
+   "workspace_mib": 90.3173828125,
+   "cache_mib": 222.05712890625,
+   "peak_reserved_gib": 3.41015625
+  },
+  "sampled_steady_1/C1": {
+   "workspace_mib": 90.3173828125,
+   "cache_mib": 170.05712890625,
+   "peak_reserved_gib": 3.359375
+  },
+  "sampled_steady_1/C2": {
+   "workspace_mib": 85.0400390625,
+   "cache_mib": 115.33447265625,
+   "peak_reserved_gib": 3.30078125
+  },
+  "sampled_steady_1/C3": {
+   "workspace_mib": 85.1650390625,
+   "cache_mib": 163.20947265625,
+   "peak_reserved_gib": 3.34765625
+  },
+  "sampled_steady_4/C0": {
+   "workspace_mib": 128.821533203125,
+   "cache_mib": 397.28662109375,
+   "peak_reserved_gib": 3.6181640625
+  },
+  "sampled_steady_4/C1": {
+   "workspace_mib": 128.33837890625,
+   "cache_mib": 528.76953125,
+   "peak_reserved_gib": 3.74609375
+  },
+  "sampled_steady_4/C2": {
+   "workspace_mib": 128.8212890625,
+   "cache_mib": 489.55322265625,
+   "peak_reserved_gib": 3.708984375
+  },
+  "sampled_steady_4/C3": {
+   "workspace_mib": 128.82177734375,
+   "cache_mib": 493.552734375,
+   "peak_reserved_gib": 3.712890625
+  }
+ },
+ "reported_headlines": {
+  "phase9a": "continuous batching numerically GO; P3 p99 ITL 2.19x (bursty) / 2.29x (steady_4) from prefill interleaving",
+  "phase9b": "paged KV capacity GO; reserved memory 1.10-1.13x from gather workspace and allocator cache; 32 x 448 decode step 137 ms vs 47 ms at 32 x 64 (padded window)",
+  "phase9c": "C2 p99 ITL 0.43/0.66, p95 TTFT +1.04/+0.55 s (NO-GO)"
+ }
+}
