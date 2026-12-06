@@ -1,0 +1,2061 @@
+{
+ "namespace": "phase9f-traces",
+ "traces": {
+  "rate_1_5": {
+   "description": "48 sampled-pool requests, Poisson 1.5 req/s",
+   "requests": [
+    {
+     "rid": "r00",
+     "arrival": 0.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r01",
+     "arrival": 0.008257,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r02",
+     "arrival": 0.140775,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r03",
+     "arrival": 2.270148,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r04",
+     "arrival": 2.649432,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r05",
+     "arrival": 5.664753,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r06",
+     "arrival": 6.877481,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "r07",
+     "arrival": 7.462701,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "r08",
+     "arrival": 7.682182,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r09",
+     "arrival": 7.727697,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r10",
+     "arrival": 8.574945,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "r11",
+     "arrival": 8.751872,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r12",
+     "arrival": 9.252029,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r13",
+     "arrival": 11.145912,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r14",
+     "arrival": 11.676945,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "r15",
+     "arrival": 12.09123,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r16",
+     "arrival": 12.361542,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r17",
+     "arrival": 12.635686,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r18",
+     "arrival": 13.691481,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "r19",
+     "arrival": 13.909666,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "r20",
+     "arrival": 13.924376,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r21",
+     "arrival": 14.116456,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r22",
+     "arrival": 14.324793,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r23",
+     "arrival": 14.532077,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    },
+    {
+     "rid": "r24",
+     "arrival": 14.849485,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r25",
+     "arrival": 15.283646,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r26",
+     "arrival": 16.256699,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r27",
+     "arrival": 17.066411,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r28",
+     "arrival": 18.653783,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r29",
+     "arrival": 19.726721,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r30",
+     "arrival": 19.946734,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "r31",
+     "arrival": 20.973423,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "r32",
+     "arrival": 22.01434,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r33",
+     "arrival": 22.866526,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r34",
+     "arrival": 23.068431,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "r35",
+     "arrival": 25.149262,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r36",
+     "arrival": 25.160423,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r37",
+     "arrival": 25.748078,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r38",
+     "arrival": 25.7998,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "r39",
+     "arrival": 26.741675,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r40",
+     "arrival": 27.336878,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r41",
+     "arrival": 27.364302,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r42",
+     "arrival": 27.758325,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "r43",
+     "arrival": 28.428036,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "r44",
+     "arrival": 28.841517,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r45",
+     "arrival": 28.845303,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r46",
+     "arrival": 29.667535,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r47",
+     "arrival": 30.833557,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    }
+   ]
+  },
+  "rate_2_0": {
+   "description": "48 sampled-pool requests, Poisson 2.0 req/s",
+   "requests": [
+    {
+     "rid": "r00",
+     "arrival": 0.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r01",
+     "arrival": 0.580942,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r02",
+     "arrival": 2.133255,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r03",
+     "arrival": 2.703651,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r04",
+     "arrival": 3.622982,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r05",
+     "arrival": 3.779418,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r06",
+     "arrival": 4.64591,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "r07",
+     "arrival": 4.932335,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "r08",
+     "arrival": 5.188009,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r09",
+     "arrival": 5.424457,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r10",
+     "arrival": 6.423486,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "r11",
+     "arrival": 6.6656,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r12",
+     "arrival": 6.884232,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r13",
+     "arrival": 7.22502,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r14",
+     "arrival": 7.452629,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "r15",
+     "arrival": 7.590401,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r16",
+     "arrival": 7.622483,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r17",
+     "arrival": 7.697728,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r18",
+     "arrival": 7.95637,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "r19",
+     "arrival": 8.297176,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "r20",
+     "arrival": 8.662832,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r21",
+     "arrival": 8.793242,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r22",
+     "arrival": 8.972015,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r23",
+     "arrival": 9.691102,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    },
+    {
+     "rid": "r24",
+     "arrival": 10.611114,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r25",
+     "arrival": 10.747891,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r26",
+     "arrival": 11.593724,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r27",
+     "arrival": 11.654155,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r28",
+     "arrival": 12.73983,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r29",
+     "arrival": 14.00357,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r30",
+     "arrival": 14.667729,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "r31",
+     "arrival": 14.730817,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "r32",
+     "arrival": 14.766637,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r33",
+     "arrival": 15.159435,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r34",
+     "arrival": 15.827323,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "r35",
+     "arrival": 17.270135,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r36",
+     "arrival": 17.690644,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r37",
+     "arrival": 18.276116,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r38",
+     "arrival": 18.474401,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "r39",
+     "arrival": 18.48239,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r40",
+     "arrival": 19.770685,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r41",
+     "arrival": 19.913961,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r42",
+     "arrival": 20.347378,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "r43",
+     "arrival": 20.915331,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "r44",
+     "arrival": 21.623815,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r45",
+     "arrival": 21.710536,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r46",
+     "arrival": 22.554683,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r47",
+     "arrival": 22.818003,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    }
+   ]
+  },
+  "rate_2_5": {
+   "description": "48 sampled-pool requests, Poisson 2.5 req/s",
+   "requests": [
+    {
+     "rid": "r00",
+     "arrival": 0.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r01",
+     "arrival": 0.259581,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r02",
+     "arrival": 0.388812,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r03",
+     "arrival": 0.714446,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r04",
+     "arrival": 0.926876,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r05",
+     "arrival": 1.664874,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r06",
+     "arrival": 1.899971,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "r07",
+     "arrival": 2.980767,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "r08",
+     "arrival": 3.158589,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r09",
+     "arrival": 3.622898,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r10",
+     "arrival": 3.985933,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "r11",
+     "arrival": 4.2821,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r12",
+     "arrival": 4.53608,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r13",
+     "arrival": 5.048012,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r14",
+     "arrival": 5.370043,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "r15",
+     "arrival": 5.445236,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r16",
+     "arrival": 5.802152,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r17",
+     "arrival": 5.893764,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r18",
+     "arrival": 6.31144,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "r19",
+     "arrival": 6.785239,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "r20",
+     "arrival": 6.922522,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r21",
+     "arrival": 7.924425,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r22",
+     "arrival": 8.012502,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r23",
+     "arrival": 8.059736,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    },
+    {
+     "rid": "r24",
+     "arrival": 8.608932,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r25",
+     "arrival": 9.23762,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r26",
+     "arrival": 11.309378,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r27",
+     "arrival": 11.329836,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r28",
+     "arrival": 11.524607,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r29",
+     "arrival": 11.552701,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r30",
+     "arrival": 11.603827,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "r31",
+     "arrival": 11.960199,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "r32",
+     "arrival": 12.70755,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r33",
+     "arrival": 12.890911,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r34",
+     "arrival": 13.455276,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "r35",
+     "arrival": 13.741225,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r36",
+     "arrival": 13.775171,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r37",
+     "arrival": 15.269899,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r38",
+     "arrival": 15.515623,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "r39",
+     "arrival": 15.876167,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r40",
+     "arrival": 16.106351,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r41",
+     "arrival": 16.111674,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r42",
+     "arrival": 16.208929,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "r43",
+     "arrival": 16.364609,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "r44",
+     "arrival": 16.720561,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r45",
+     "arrival": 16.905733,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r46",
+     "arrival": 17.831592,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r47",
+     "arrival": 18.136734,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    }
+   ]
+  },
+  "rate_3_0": {
+   "description": "48 sampled-pool requests, Poisson 3.0 req/s",
+   "requests": [
+    {
+     "rid": "r00",
+     "arrival": 0.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r01",
+     "arrival": 1.360129,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r02",
+     "arrival": 1.407209,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r03",
+     "arrival": 1.555674,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r04",
+     "arrival": 1.89565,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r05",
+     "arrival": 2.170571,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r06",
+     "arrival": 2.927199,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "r07",
+     "arrival": 3.20928,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "r08",
+     "arrival": 3.426387,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r09",
+     "arrival": 3.627459,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r10",
+     "arrival": 3.660854,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "r11",
+     "arrival": 4.192955,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r12",
+     "arrival": 4.999735,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r13",
+     "arrival": 5.286281,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r14",
+     "arrival": 6.088731,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "r15",
+     "arrival": 6.171012,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r16",
+     "arrival": 6.700899,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r17",
+     "arrival": 6.712071,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r18",
+     "arrival": 7.076617,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "r19",
+     "arrival": 7.50356,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "r20",
+     "arrival": 7.889741,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r21",
+     "arrival": 8.146334,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r22",
+     "arrival": 8.227746,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r23",
+     "arrival": 8.767864,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    },
+    {
+     "rid": "r24",
+     "arrival": 8.999045,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r25",
+     "arrival": 9.349197,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r26",
+     "arrival": 9.664622,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r27",
+     "arrival": 9.781694,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r28",
+     "arrival": 10.021572,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r29",
+     "arrival": 10.939013,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r30",
+     "arrival": 11.003842,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "r31",
+     "arrival": 11.041321,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "r32",
+     "arrival": 11.279668,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "r33",
+     "arrival": 11.299949,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "r34",
+     "arrival": 11.724259,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "r35",
+     "arrival": 12.744862,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r36",
+     "arrival": 13.132531,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r37",
+     "arrival": 14.762246,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r38",
+     "arrival": 14.844797,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "r39",
+     "arrival": 15.05291,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r40",
+     "arrival": 15.354058,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r41",
+     "arrival": 16.007509,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r42",
+     "arrival": 16.361426,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "r43",
+     "arrival": 16.419746,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "r44",
+     "arrival": 16.698799,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r45",
+     "arrival": 16.869376,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r46",
+     "arrival": 16.976144,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "r47",
+     "arrival": 17.148767,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    }
+   ]
+  },
+  "burst_gap_3": {
+   "description": "sampled_bursty requests, 3 bursts of 8 spaced 3.0 s",
+   "requests": [
+    {
+     "rid": "s00",
+     "arrival": 0.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s01",
+     "arrival": 0.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s02",
+     "arrival": 0.0,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s03",
+     "arrival": 0.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "s04",
+     "arrival": 0.0,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s05",
+     "arrival": 0.0,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s06",
+     "arrival": 0.0,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "s07",
+     "arrival": 0.0,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "s08",
+     "arrival": 3.0,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "s09",
+     "arrival": 3.0,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s10",
+     "arrival": 3.0,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "s11",
+     "arrival": 3.0,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s12",
+     "arrival": 3.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s13",
+     "arrival": 3.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s14",
+     "arrival": 3.0,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "s15",
+     "arrival": 3.0,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s16",
+     "arrival": 6.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s17",
+     "arrival": 6.0,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s18",
+     "arrival": 6.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "s19",
+     "arrival": 6.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "s20",
+     "arrival": 6.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s21",
+     "arrival": 6.0,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s22",
+     "arrival": 6.0,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s23",
+     "arrival": 6.0,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    }
+   ]
+  },
+  "burst_gap_4": {
+   "description": "sampled_bursty requests, 3 bursts of 8 spaced 4.0 s",
+   "requests": [
+    {
+     "rid": "s00",
+     "arrival": 0.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s01",
+     "arrival": 0.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s02",
+     "arrival": 0.0,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s03",
+     "arrival": 0.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "s04",
+     "arrival": 0.0,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s05",
+     "arrival": 0.0,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s06",
+     "arrival": 0.0,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "s07",
+     "arrival": 0.0,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "s08",
+     "arrival": 4.0,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "s09",
+     "arrival": 4.0,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s10",
+     "arrival": 4.0,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "s11",
+     "arrival": 4.0,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s12",
+     "arrival": 4.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s13",
+     "arrival": 4.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s14",
+     "arrival": 4.0,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "s15",
+     "arrival": 4.0,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s16",
+     "arrival": 8.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s17",
+     "arrival": 8.0,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s18",
+     "arrival": 8.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "s19",
+     "arrival": 8.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "s20",
+     "arrival": 8.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s21",
+     "arrival": 8.0,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s22",
+     "arrival": 8.0,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s23",
+     "arrival": 8.0,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    }
+   ]
+  },
+  "burst_gap_6": {
+   "description": "sampled_bursty requests, 3 bursts of 8 spaced 6.0 s",
+   "requests": [
+    {
+     "rid": "s00",
+     "arrival": 0.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s01",
+     "arrival": 0.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s02",
+     "arrival": 0.0,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s03",
+     "arrival": 0.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "s04",
+     "arrival": 0.0,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s05",
+     "arrival": 0.0,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s06",
+     "arrival": 0.0,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "s07",
+     "arrival": 0.0,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "s08",
+     "arrival": 6.0,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "s09",
+     "arrival": 6.0,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s10",
+     "arrival": 6.0,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "s11",
+     "arrival": 6.0,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s12",
+     "arrival": 6.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s13",
+     "arrival": 6.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s14",
+     "arrival": 6.0,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "s15",
+     "arrival": 6.0,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s16",
+     "arrival": 12.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s17",
+     "arrival": 12.0,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s18",
+     "arrival": 12.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "s19",
+     "arrival": 12.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "s20",
+     "arrival": 12.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s21",
+     "arrival": 12.0,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s22",
+     "arrival": 12.0,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s23",
+     "arrival": 12.0,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    }
+   ]
+  },
+  "burst_gap_8": {
+   "description": "sampled_bursty requests, 3 bursts of 8 spaced 8.0 s",
+   "requests": [
+    {
+     "rid": "s00",
+     "arrival": 0.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s01",
+     "arrival": 0.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s02",
+     "arrival": 0.0,
+     "prompt": 269,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s03",
+     "arrival": 0.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "s04",
+     "arrival": 0.0,
+     "prompt": 41,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s05",
+     "arrival": 0.0,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s06",
+     "arrival": 0.0,
+     "prompt": 257,
+     "max_tokens": 32,
+     "output": 21
+    },
+    {
+     "rid": "s07",
+     "arrival": 0.0,
+     "prompt": 260,
+     "max_tokens": 32,
+     "output": 32
+    },
+    {
+     "rid": "s08",
+     "arrival": 8.0,
+     "prompt": 21,
+     "max_tokens": 32,
+     "output": 18
+    },
+    {
+     "rid": "s09",
+     "arrival": 8.0,
+     "prompt": 256,
+     "max_tokens": 32,
+     "output": 19
+    },
+    {
+     "rid": "s10",
+     "arrival": 8.0,
+     "prompt": 254,
+     "max_tokens": 32,
+     "output": 22
+    },
+    {
+     "rid": "s11",
+     "arrival": 8.0,
+     "prompt": 264,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s12",
+     "arrival": 8.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s13",
+     "arrival": 8.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s14",
+     "arrival": 8.0,
+     "prompt": 249,
+     "max_tokens": 32,
+     "output": 17
+    },
+    {
+     "rid": "s15",
+     "arrival": 8.0,
+     "prompt": 278,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s16",
+     "arrival": 16.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s17",
+     "arrival": 16.0,
+     "prompt": 271,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s18",
+     "arrival": 16.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 23
+    },
+    {
+     "rid": "s19",
+     "arrival": 16.0,
+     "prompt": 20,
+     "max_tokens": 32,
+     "output": 20
+    },
+    {
+     "rid": "s20",
+     "arrival": 16.0,
+     "prompt": 40,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s21",
+     "arrival": 16.0,
+     "prompt": 275,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s22",
+     "arrival": 16.0,
+     "prompt": 265,
+     "max_tokens": 160,
+     "output": 160
+    },
+    {
+     "rid": "s23",
+     "arrival": 16.0,
+     "prompt": 251,
+     "max_tokens": 32,
+     "output": 28
+    }
+   ]
+  }
+ }
+}
