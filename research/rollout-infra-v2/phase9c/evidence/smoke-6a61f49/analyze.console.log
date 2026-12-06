@@ -1,0 +1,186 @@
+{
+ "outcome": "INCOMPLETE: 12 mandatory primary runs missing",
+ "numerical": true,
+ "missing_primary": [
+  [
+   "sampled_bursty",
+   "C2",
+   1
+  ],
+  [
+   "sampled_bursty",
+   "C2",
+   2
+  ],
+  [
+   "sampled_bursty",
+   "C2",
+   3
+  ],
+  [
+   "sampled_bursty",
+   "C0",
+   1
+  ],
+  [
+   "sampled_bursty",
+   "C0",
+   2
+  ],
+  [
+   "sampled_bursty",
+   "C0",
+   3
+  ],
+  [
+   "sampled_steady_4",
+   "C2",
+   1
+  ],
+  [
+   "sampled_steady_4",
+   "C2",
+   2
+  ],
+  [
+   "sampled_steady_4",
+   "C2",
+   3
+  ],
+  [
+   "sampled_steady_4",
+   "C0",
+   1
+  ],
+  [
+   "sampled_steady_4",
+   "C0",
+   2
+  ],
+  [
+   "sampled_steady_4",
+   "C0",
+   3
+  ]
+ ],
+ "every_run_under_cap": true,
+ "primary": {
+  "sampled_bursty": {
+   "medians": {
+    "itl_p99": 0.43703932984305904,
+    "throughput": 0.9660136959991564,
+    "ttft_p95": 2.3192400000623254,
+    "ttft_p95_increase_s": 0.5575603759999836,
+    "e2e_p95": 1.0351727953339027,
+    "memory": 0.9993913572732805,
+    "P1": true,
+    "P2": true,
+    "P3": false,
+    "P4": true,
+    "P5_ratio": true
+   },
+   "spread": {
+    "itl_p99": [
+     0.43703932984305904,
+     0.43703932984305904
+    ],
+    "throughput": [
+     0.9660136959991564,
+     0.9660136959991564
+    ],
+    "ttft_p95": [
+     2.3192400000623254,
+     2.3192400000623254
+    ],
+    "ttft_p95_increase_s": [
+     0.5575603759999836,
+     0.5575603759999836
+    ],
+    "e2e_p95": [
+     1.0351727953339027,
+     1.0351727953339027
+    ],
+    "memory": [
+     0.9993913572732805,
+     0.9993913572732805
+    ]
+   },
+   "pairs": [
+    {
+     "rep": 0,
+     "itl_p99": 0.43703932984305904,
+     "throughput": 0.9660136959991564,
+     "ttft_p95": 2.3192400000623254,
+     "ttft_p95_increase_s": 0.5575603759999836,
+     "e2e_p95": 1.0351727953339027,
+     "memory": 0.9993913572732805
+    }
+   ]
+  },
+  "sampled_steady_4": {
+   "medians": {
+    "itl_p99": 0.6859703874865812,
+    "throughput": 0.9858569721723779,
+    "ttft_p95": 2.6035058275663125,
+    "ttft_p95_increase_s": 0.16229136999999128,
+    "e2e_p95": 1.0224552122760349,
+    "memory": 0.9920828258221681,
+    "P1": true,
+    "P2": true,
+    "P3": false,
+    "P4": true,
+    "P5_ratio": true
+   },
+   "spread": {
+    "itl_p99": [
+     0.6859703874865812,
+     0.6859703874865812
+    ],
+    "throughput": [
+     0.9858569721723779,
+     0.9858569721723779
+    ],
+    "ttft_p95": [
+     2.6035058275663125,
+     2.6035058275663125
+    ],
+    "ttft_p95_increase_s": [
+     0.16229136999999128,
+     0.16229136999999128
+    ],
+    "e2e_p95": [
+     1.0224552122760349,
+     1.0224552122760349
+    ],
+    "memory": [
+     0.9920828258221681,
+     0.9920828258221681
+    ]
+   },
+   "pairs": [
+    {
+     "rep": 0,
+     "itl_p99": 0.6859703874865812,
+     "throughput": 0.9858569721723779,
+     "ttft_p95": 2.6035058275663125,
+     "ttft_p95_increase_s": 0.16229136999999128,
+     "e2e_p95": 1.0224552122760349,
+     "memory": 0.9920828258221681
+    }
+   ]
+  }
+ },
+ "frozen": {
+  "itl_p99_max": 0.8,
+  "throughput_min": 0.95,
+  "ttft_p95_max": 1.2,
+  "ttft_increase_max_s": 0.15,
+  "e2e_p95_max": 1.05,
+  "memory_max": 1.05,
+  "primary": [
+   "sampled_bursty",
+   "sampled_steady_4"
+  ],
+  "repetitions": 4
+ }
+}

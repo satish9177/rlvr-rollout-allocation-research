@@ -57,23 +57,40 @@ def decide(pairs):
 
 
 def attribution(run):
-    """Top 1% pooled inter-token gaps: spanning prompt work, a wider-than-median decode step, or other."""
-    iterations = run['iterations']
-    prompt_starts = sorted(i['start'] for i in iterations if i.get('work') or i.get('prefill_tokens'))
+    """Top 1% pooled inter-token gaps (a, b) of each request, attributed in the engine's own iteration order.
+    C0 runs prompt work *before* decode: a gap contains prompt work if an iteration with prefills starts inside
+    (a, b), or if a is a first token emitted inside a prefill loop. C1-C3 run prompt work *after* decode: a gap
+    contains prompt work if the iteration in which a was decoded carried prompt work. Remaining gaps whose
+    interval contains a decode wider than the run's median width are 'wider_decode'; the rest are 'other'."""
+    iterations = sorted(run['iterations'], key=lambda i: i['start'])
+    starts = [i['start'] for i in iterations]
+    ends = starts[1:] + [float('inf')]
+    prompt = [bool(i.get('work') or i.get('prefill_tokens')) for i in iterations]
     widths = sorted(i['width'] for i in iterations if i.get('width'))
     mid = widths[len(widths) // 2] if widths else 0
-    starts = sorted((i['start'], i.get('width', 0)) for i in iterations)
+    control = run['arm'] == 'C0'
+
+    def containing(t):
+        k = max((j for j, s in enumerate(starts) if s <= t), default=None)
+        return k
+
     gaps = []
     for times in run['token_times'].values():
-        for a, b in zip(times, times[1:]):
-            gaps.append((b - a, a, b))
+        for n, (a, b) in enumerate(zip(times, times[1:])):
+            gaps.append((b - a, a, b, n == 0))
     gaps.sort()
     top = gaps[int(.99 * len(gaps)):] if gaps else []
     counts = dict(prompt_work=0, wider_decode=0, other=0)
-    for _, a, b in top:
-        if any(a < s < b for s in prompt_starts):
+    for _, a, b, first in top:
+        k = containing(a)
+        if control:
+            hit = any(prompt[j] and a < starts[j] < b for j in range(len(starts))) or (first and k is not None
+                                                                                       and prompt[k])
+        else:
+            hit = k is not None and prompt[k] and not first
+        if hit:
             counts['prompt_work'] += 1
-        elif any(a <= s < b and w > mid for s, w in starts):
+        elif any(iterations[j].get('width', 0) > mid and starts[j] < b and ends[j] > a for j in range(len(starts))):
             counts['wider_decode'] += 1
         else:
             counts['other'] += 1

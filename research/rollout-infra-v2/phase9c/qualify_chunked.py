@@ -241,7 +241,9 @@ def kv_diagnostics(ctx, items, budget):
                 for layer, own in zip(eng.layers, cache.layers)]
         values = [(layer.flat_values[:len(prompt)] - own.values[0].transpose(0, 1)).abs().max().item()
                   for layer, own in zip(eng.layers, cache.layers)]
+        scale = max(own.keys[0].abs().max().item() for own in cache.layers)
         out[r['rid']] = dict(chunks=-(-len(prompt) // budget), max_key=max(keys), max_value=max(values),
+                             max_key_magnitude=scale, relative_key=max(keys) / scale,
                              per_layer_key=keys, per_layer_value=values)
         del eng
     torch.cuda.empty_cache()

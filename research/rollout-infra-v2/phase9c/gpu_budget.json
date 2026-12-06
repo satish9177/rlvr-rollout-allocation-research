@@ -1,0 +1,12 @@
+{
+ "cap_s": 1800,
+ "processes": [
+  {"run": "cp1-refs-calib-f2e35e9", "purpose": "checkpoint 1: serial references and GPU calibration", "start": "2026-12-06T04:31:45Z", "stop": "2026-12-06T04:32:48Z", "seconds": 63},
+  {"run": "smoke-6a61f49", "purpose": "checkpoint 1: development smoke (reduced validation and performance; not evidence)", "start": "2026-12-06T04:37:42Z", "stop": "2026-12-06T04:40:05Z", "seconds": 143}
+ ],
+ "used_s": 206,
+ "remaining_s": 1594,
+ "proposed_formal_budget_s": 1500,
+ "margin_s": 94,
+ "note": "GPU time is the qualify process wall time from campaign.txt (model load included); CPU tests run before it with no GPU visible."
+}

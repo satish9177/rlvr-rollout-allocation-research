@@ -167,6 +167,83 @@ The cap is **30 GPU minutes in total**, development included.
 
 Excluded: CUDA graphs, native paged attention, FlexAttention, Triton, prefix caching, speculative decoding, package upgrades, paid resources and RL training.
 
-## I. Checkpoint-1 results
+## I. Checkpoint-1 results (development; not decision evidence)
 
-<!-- filled from the checkpoint-1 evidence before the freeze commit -->
+### CPU
+
+`test_phase9c.py` has 15 tests, all passing; the Phase 9B, 9A, 8B and 7A suites also pass.
+
+| Area | What is tested |
+| --- | --- |
+| Chunk sequence | Exact sequence and ledger |
+| Allowance routing | Boundaries of allowance − 1, allowance and allowance + 1 |
+| Allowance | Shrinks with decoding rows; the budget is never exceeded |
+| C1 | One whole prompt per iteration, FIFO |
+| Blocks | Allocation at 15–17 and 31–33 tokens, and growth past the prompt |
+| Cancellation | During partial prefill |
+| Random traces | 30 traces × 3 modes: progress, ownership, release, exact token counts, rejection |
+| Determinism | Repeat runs identical |
+| Config guard | A budget no greater than `max_active` is refused |
+| Tiny Qwen3 engine | C1 matches C0 and serial (first logits bitwise); C2 chunked prompts give the serial tokens with logits within 1e-5; chunked K/V match full prefill; poisoned blocks and future positions bitwise; cancellation mid-prefill; **engine and simulator events identical** for C1 and for budgets 6 and 9 |
+
+### GPU (all on AC at 70 W; 206 s in total, ledger in [`gpu_budget.json`](gpu_budget.json))
+
+**`cp1-refs-calib-f2e35e9` (63 s):**
+- 56 serial references generated in 44.5 s ([`references.json`](references.json)).
+- Calibration took 9.9 s. Fit residuals are within ±5 ms.
+
+| Operation | Cost |
+| --- | --- |
+| Full prefill | 34, 35, 43, 67 ms for 20, 64, 128, 256 tokens |
+| Prompt chunk | **29–42 ms, nearly flat in chunk size (32–128) and prefix (0–256)**: dispatch-bound |
+| Paged decode step | 27–28 ms at widths ≤ 8 and window 64; 53 ms at 8 × 448; 137 ms at 32 × 448 |
+
+**`smoke-6a61f49` (143 s):** 4 + 4 validation requests and one repetition of 8-request subsets.
+- **Every gate passed**: 12 multi-chunk rows, first-token chosen error ≤ 1.9e-6 and TV ≤ 1.8e-6; 48 of 48 rows token-identical to serial; 50 reference cache hits with 0 recomputed; spot check bitwise; 0 audit violations.
+- Chunked-vs-full prompt K/V differ by up to 2.2e-3 absolute. The magnitude scale is recorded in the formal run.
+- The reduced timed runs executed for all four arms. Their analysis correctly returned INCOMPLETE.
+
+**Development changes after the smoke** (no threshold changed):
+1. The slow-gap attribution was corrected to follow each engine's iteration order: C0 runs prompt work before decode, C1–C3 after.
+2. A relative K/V magnitude was added to the diagnostics.
+
+### Simulator predictions ([`predictions.json`](predictions.json); published before the freeze; thresholds unchanged)
+
+**Basis:**
+- the checkpoint-1 calibration;
+- Phase 9B's realized output lengths for the same frozen requests;
+- no host or thermal jitter, so tails are under-predicted.
+
+| Trace | Arm | p99 ITL ratio (P1 ≤ 0.80) | Throughput (P2 ≥ 0.95) | p95 TTFT ratio / increase (P3 ≤ 1.20 or ≤ 150 ms) | p95 e2e (P4 ≤ 1.05) |
+| --- | --- | --- | --- | --- | --- |
+| sampled_bursty | C1 | 0.62 ✓ | 0.99 ✓ | 1.92 / +0.39 s ✗ | 1.02 ✓ |
+| | **C2** | **0.48 ✓** | **0.96 ✓** | **3.27 / +0.97 s ✗** | **1.09 ✗** |
+| | C3 | 0.44 ✓ | 0.94 ✗ | 4.66 / +1.56 s ✗ | 1.18 ✗ |
+| sampled_steady_4 | C1 | 0.84 ✗ | 1.00 ✓ | 1.27 / +0.06 s ✓ | 1.01 ✓ |
+| | **C2** | **0.65 ✓** | **0.96 ✓** | **4.05 / +0.66 s ✗** | **1.05 ✗ (borderline)** |
+| | C3 | 0.61 ✓ | 0.91 ✗ | 9.12 / +1.76 s ✗ | 1.10 ✗ |
+| sampled_steady_1 | C2 | 0.80 | 0.99 | 2.00 / +0.12 s | 1.03 |
+| pressure_sampled | C1–C3 | 1.49 | 0.96 | 1.01 / +0.04 s | 1.04 |
+
+On the pressure trace every prompt fits the allowance, so C1–C3 behave identically there.
+
+**The simulator predicts a C2 NO-GO on P3 and P4.** P1 is satisfied with a wide margin. The mechanism has two parts:
+1. Each chunk costs the dispatch-bound base of about 30 ms, so a 278-token prompt costs 3 × (decode + chunk) instead of one 67 ms prefill.
+2. The single-prefill rule serializes the prompts of a burst.
+
+The 4-request smoke run agreed in direction: TTFT p95 2.3–2.6× and ITL p99 0.44–0.69×.
+
+Under the approved rules, the thresholds are not changed because of these predictions. The formal experiment tests them.
+
+### Proposed formal budget
+
+- Used so far: 206 s. Remaining: 1,594 s.
+- **Proposed formal process:** hard timeout and stop-rule budget of **1,500 s**, leaving a 94 s margin.
+
+| Item | Expected |
+| --- | --- |
+| Validation | About 4 minutes |
+| 32 primary runs | About 9–10 minutes |
+| 3 instrumented runs | About 1 minute |
+| Secondary runs | About 3.5 minutes |
+| **Total** | **About 18 minutes** |

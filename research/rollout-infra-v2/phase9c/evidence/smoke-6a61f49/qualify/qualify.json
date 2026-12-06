@@ -1,0 +1,689 @@
+{
+  "version": "phase9c-chunked-prefill-v1",
+  "smoke": true,
+  "policy": {
+    "version": 24,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "327d4869450b518de39183dbaf776894356244f19cde27100d6c0582ab996211"
+  },
+  "startup_s": 5.346171515000002,
+  "model_memory": {
+    "allocated": 2386035200,
+    "reserved": 2386558976,
+    "peak_allocated": 2386297344,
+    "peak_reserved": 2386558976
+  },
+  "budget_s": 270.0,
+  "sections": {
+    "validate": {
+      "result": {
+        "gates": {
+          "N1_capture": true,
+          "N2_teacher": true,
+          "N3_identical_history": true,
+          "N4_random_stream": true,
+          "N4_first_token_bitwise_full_prefill": true,
+          "N4_first_token_contract_multi_chunk": true,
+          "N5_greedy_near_ties": true,
+          "N6_lifecycle": true,
+          "L_rng_untouched_before_first": true,
+          "B1_B2_ownership_conservation_ledger": true,
+          "B3_stale_and_future_positions": true,
+          "B6_zero_relocation": true,
+          "references_reproduce": true,
+          "chunked_path_exercised": true
+        },
+        "passed": true,
+        "summary": {
+          "rows": {
+            "sampled": 32,
+            "greedy": 16,
+            "multi_chunk": 12,
+            "single": 36
+          },
+          "identical_to_serial": 48,
+          "divergences": 0,
+          "greedy_flips": 0,
+          "max_capture": 1.9073504518019035e-06,
+          "max_teacher": 4.5418739318847656e-05,
+          "max_history_chosen": 1.7755629173832332e-05,
+          "max_history_tv": 4.371230356197747e-06,
+          "max_first_token_chosen_multi": 1.8781399026279733e-06,
+          "max_first_token_tv_multi": 1.840053852087188e-06,
+          "not_applicable": [
+            "B4 (C0 is the Phase 9B engine itself)",
+            "B5 and optimistic-preemption gates"
+          ]
+        },
+        "checks": {
+          "reference_spot_check": [
+            true,
+            true
+          ],
+          "C1/boundary_chunks": {
+            "b64": 1,
+            "b65": 1,
+            "b128": 1,
+            "b129": 1
+          },
+          "C2/boundary_chunks": {
+            "b64": 1,
+            "b65": 1,
+            "b128": 1,
+            "b129": 2
+          },
+          "C2/replay_bitwise": true,
+          "C2/poisoned_bitwise": true,
+          "C2/kv": {
+            "b129": {
+              "chunks": 2,
+              "max_key": 0.0011444091796875,
+              "max_value": 0.0003345012664794922,
+              "per_layer_key": [
+                9.1552734375e-05,
+                0.000152587890625,
+                0.0001373291015625,
+                7.62939453125e-05,
+                0.00011444091796875,
+                0.00012969970703125,
+                0.00020599365234375,
+                7.2479248046875e-05,
+                0.000102996826171875,
+                0.000148773193359375,
+                0.0003814697265625,
+                0.00013780593872070312,
+                0.0011444091796875,
+                0.0003584623336791992,
+                0.000347137451171875,
+                0.000118255615234375,
+                0.00010104477405548096,
+                7.62939453125e-05,
+                0.000102996826171875,
+                6.586313247680664e-05,
+                6.0558319091796875e-05,
+                6.818771362304688e-05,
+                4.673004150390625e-05,
+                8.96453857421875e-05,
+                0.00011420249938964844,
+                9.799003601074219e-05,
+                6.103515625e-05,
+                5.53131103515625e-05
+              ],
+              "per_layer_value": [
+                3.5762786865234375e-07,
+                1.6391277313232422e-06,
+                1.6987323760986328e-06,
+                7.18235969543457e-06,
+                6.645917892456055e-06,
+                8.881092071533203e-06,
+                4.708766937255859e-06,
+                7.875263690948486e-06,
+                9.679794311523438e-05,
+                2.7894973754882812e-05,
+                7.891654968261719e-05,
+                0.00010037422180175781,
+                0.0003345012664794922,
+                0.0001214742660522461,
+                9.971857070922852e-05,
+                4.3511390686035156e-05,
+                3.790855407714844e-05,
+                0.00010776519775390625,
+                5.2928924560546875e-05,
+                5.245208740234375e-05,
+                6.866455078125e-05,
+                9.369850158691406e-05,
+                9.250640869140625e-05,
+                9.989738464355469e-05,
+                0.00010395050048828125,
+                0.00013899803161621094,
+                0.00013017654418945312,
+                0.000141143798828125
+              ]
+            }
+          },
+          "C3/boundary_chunks": {
+            "b64": 1,
+            "b65": 2,
+            "b128": 2,
+            "b129": 3
+          },
+          "C3/replay_bitwise": true,
+          "C3/poisoned_bitwise": true,
+          "C3/kv": {
+            "b65": {
+              "chunks": 2,
+              "max_key": 0.00030517578125,
+              "max_value": 0.000164031982421875,
+              "per_layer_key": [
+                0.00030517578125,
+                0.0002288818359375,
+                0.0001373291015625,
+                8.392333984375e-05,
+                9.1552734375e-05,
+                0.0001220703125,
+                0.0001392364501953125,
+                7.62939453125e-05,
+                5.054473876953125e-05,
+                9.822845458984375e-05,
+                9.1552734375e-05,
+                5.7697296142578125e-05,
+                0.0001926422119140625,
+                5.5283308029174805e-05,
+                6.4849853515625e-05,
+                0.000156402587890625,
+                5.53131103515625e-05,
+                5.7220458984375e-05,
+                4.5180320739746094e-05,
+                3.1948089599609375e-05,
+                4.9591064453125e-05,
+                4.38690185546875e-05,
+                3.719329833984375e-05,
+                6.103515625e-05,
+                5.91278076171875e-05,
+                5.364418029785156e-05,
+                3.981590270996094e-05,
+                7.295608520507812e-05
+              ],
+              "per_layer_value": [
+                1.3113021850585938e-06,
+                2.3692846298217773e-06,
+                2.0116567611694336e-06,
+                6.22868537902832e-06,
+                5.647540092468262e-06,
+                7.212162017822266e-06,
+                5.766749382019043e-06,
+                8.761882781982422e-06,
+                0.00011348724365234375,
+                3.075599670410156e-05,
+                7.343292236328125e-05,
+                8.96453857421875e-05,
+                8.0108642578125e-05,
+                8.392333984375e-05,
+                0.000110626220703125,
+                2.574920654296875e-05,
+                2.2172927856445312e-05,
+                4.291534423828125e-05,
+                4.38690185546875e-05,
+                4.6193599700927734e-05,
+                4.6253204345703125e-05,
+                9.822845458984375e-05,
+                6.29425048828125e-05,
+                7.092952728271484e-05,
+                0.000164031982421875,
+                0.0001392364501953125,
+                0.00012683868408203125,
+                0.00016021728515625
+              ]
+            },
+            "b128": {
+              "chunks": 2,
+              "max_key": 0.00030517578125,
+              "max_value": 0.0001392364501953125,
+              "per_layer_key": [
+                0.00030517578125,
+                0.0002288818359375,
+                0.000152587890625,
+                8.392333984375e-05,
+                0.000102996826171875,
+                0.00012969970703125,
+                0.0001468658447265625,
+                8.7738037109375e-05,
+                5.53131103515625e-05,
+                9.822845458984375e-05,
+                9.1552734375e-05,
+                8.130073547363281e-05,
+                0.0001926422119140625,
+                5.888938903808594e-05,
+                6.866455078125e-05,
+                0.000156402587890625,
+                0.0001049041748046875,
+                7.82012939453125e-05,
+                9.1552734375e-05,
+                6.471574306488037e-05,
+                6.008148193359375e-05,
+                4.9591064453125e-05,
+                4.029273986816406e-05,
+                6.4849853515625e-05,
+                9.036064147949219e-05,
+                8.106231689453125e-05,
+                5.328655242919922e-05,
+                4.0531158447265625e-05
+              ],
+              "per_layer_value": [
+                1.3113021850585938e-06,
+                2.3692846298217773e-06,
+                2.0116567611694336e-06,
+                6.22868537902832e-06,
+                5.647540092468262e-06,
+                7.212162017822266e-06,
+                5.766749382019043e-06,
+                8.761882781982422e-06,
+                0.00011348724365234375,
+                3.075599670410156e-05,
+                7.343292236328125e-05,
+                8.96453857421875e-05,
+                8.0108642578125e-05,
+                8.392333984375e-05,
+                0.000110626220703125,
+                3.445148468017578e-05,
+                3.6597251892089844e-05,
+                5.996227264404297e-05,
+                4.76837158203125e-05,
+                4.00543212890625e-05,
+                4.6253204345703125e-05,
+                9.822845458984375e-05,
+                6.29425048828125e-05,
+                7.092952728271484e-05,
+                9.655952453613281e-05,
+                0.0001392364501953125,
+                0.0001220703125,
+                0.00012922286987304688
+              ]
+            },
+            "b129": {
+              "chunks": 3,
+              "max_key": 0.002178192138671875,
+              "max_value": 0.0006303787231445312,
+              "per_layer_key": [
+                0.00030517578125,
+                0.000244140625,
+                0.00016021728515625,
+                0.0001068115234375,
+                0.0001220703125,
+                0.00012540817260742188,
+                0.000217437744140625,
+                9.5367431640625e-05,
+                0.00018024444580078125,
+                0.0002574920654296875,
+                0.0007171630859375,
+                0.00019407272338867188,
+                0.002178192138671875,
+                0.0006722211837768555,
+                0.000682830810546875,
+                0.000217437744140625,
+                0.00010418891906738281,
+                9.918212890625e-05,
+                0.0001277923583984375,
+                7.748603820800781e-05,
+                6.771087646484375e-05,
+                6.866455078125e-05,
+                4.649162292480469e-05,
+                0.00010395050048828125,
+                0.00011087954044342041,
+                9.822845458984375e-05,
+                8.331239223480225e-05,
+                5.316734313964844e-05
+              ],
+              "per_layer_value": [
+                1.3113021850585938e-06,
+                2.4437904357910156e-06,
+                2.000480890274048e-06,
+                8.07642936706543e-06,
+                6.67572021484375e-06,
+                8.106231689453125e-06,
+                6.020069122314453e-06,
+                9.655952453613281e-06,
+                0.00017070770263671875,
+                4.971027374267578e-05,
+                0.0001437664031982422,
+                0.00018978118896484375,
+                0.0006303787231445312,
+                0.00022721290588378906,
+                0.00018829107284545898,
+                6.29425048828125e-05,
+                6.461143493652344e-05,
+                9.202957153320312e-05,
+                6.747245788574219e-05,
+                6.008148193359375e-05,
+                6.151199340820312e-05,
+                0.00012636184692382812,
+                7.343292236328125e-05,
+                0.00010704994201660156,
+                0.000118255615234375,
+                0.0001373291015625,
+                0.00013256072998046875,
+                0.000164031982421875
+              ]
+            }
+          },
+          "cancellation": {
+            "statuses": {
+              "b129": "cancelled",
+              "v03": "cancelled",
+              "v00": "cancelled"
+            },
+            "tokens": {
+              "b129": 0,
+              "v03": 0,
+              "v00": 5
+            },
+            "long_started_prefill": true,
+            "long_emitted": 0,
+            "prefixes": true,
+            "others_finished": true
+          },
+          "capacity": {
+            "rejected": true,
+            "duplicate_refused": true
+          },
+          "lifecycle": {
+            "C0/boundary": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C0/staggered": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C0/greedy": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C1/boundary": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C1/staggered": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C1/greedy": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C2/boundary": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C2/staggered": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C2/greedy": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C2/replay": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C2/poison": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C3/boundary": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C3/staggered": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C3/greedy": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C3/replay": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C3/poison": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "C3/cancel": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "capacity": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            }
+          },
+          "policy_unchanged": true,
+          "references": {
+            "cached_hits": 50,
+            "computed": 0,
+            "replays": 12
+          }
+        }
+      },
+      "seconds": 61.796704104999996,
+      "finished": "2026-12-06T04:38:51.608621+00:00",
+      "peak_reserved": 3510632448
+    },
+    "perf": {
+      "result": {
+        "runs": [
+          {
+            "trace": "sampled_bursty",
+            "arm": "C0",
+            "rep": 0,
+            "kind": "primary",
+            "file": "perf/sampled_bursty.C0.0.json",
+            "started": "2026-12-06T04:38:54.383988+00:00",
+            "stopped": "2026-12-06T04:39:00.054000+00:00",
+            "wall_s": 5.669926887000003
+          },
+          {
+            "trace": "sampled_bursty",
+            "arm": "C1",
+            "rep": 0,
+            "kind": "primary",
+            "file": "perf/sampled_bursty.C1.0.json",
+            "started": "2026-12-06T04:39:00.087199+00:00",
+            "stopped": "2026-12-06T04:39:05.829991+00:00",
+            "wall_s": 5.742741052999989
+          },
+          {
+            "trace": "sampled_bursty",
+            "arm": "C3",
+            "rep": 0,
+            "kind": "primary",
+            "file": "perf/sampled_bursty.C3.0.json",
+            "started": "2026-12-06T04:39:05.862708+00:00",
+            "stopped": "2026-12-06T04:39:11.924015+00:00",
+            "wall_s": 6.061248651000014
+          },
+          {
+            "trace": "sampled_bursty",
+            "arm": "C2",
+            "rep": 0,
+            "kind": "primary",
+            "file": "perf/sampled_bursty.C2.0.json",
+            "started": "2026-12-06T04:39:11.956427+00:00",
+            "stopped": "2026-12-06T04:39:17.829681+00:00",
+            "wall_s": 5.873171799999994
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C0",
+            "rep": 0,
+            "kind": "primary",
+            "file": "perf/sampled_steady_4.C0.0.json",
+            "started": "2026-12-06T04:39:17.864278+00:00",
+            "stopped": "2026-12-06T04:39:24.399550+00:00",
+            "wall_s": 6.535214687000007
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C1",
+            "rep": 0,
+            "kind": "primary",
+            "file": "perf/sampled_steady_4.C1.0.json",
+            "started": "2026-12-06T04:39:24.428933+00:00",
+            "stopped": "2026-12-06T04:39:31.020722+00:00",
+            "wall_s": 6.591709176000023
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C3",
+            "rep": 0,
+            "kind": "primary",
+            "file": "perf/sampled_steady_4.C3.0.json",
+            "started": "2026-12-06T04:39:31.051929+00:00",
+            "stopped": "2026-12-06T04:39:37.908473+00:00",
+            "wall_s": 6.856456673999986
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C2",
+            "rep": 0,
+            "kind": "primary",
+            "file": "perf/sampled_steady_4.C2.0.json",
+            "started": "2026-12-06T04:39:37.942857+00:00",
+            "stopped": "2026-12-06T04:39:44.568370+00:00",
+            "wall_s": 6.625431034999991
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C0",
+            "rep": "instrumented",
+            "kind": "instrumented",
+            "file": "perf/sampled_steady_4.C0.instrumented.json",
+            "started": "2026-12-06T04:39:44.601129+00:00",
+            "stopped": "2026-12-06T04:39:51.286736+00:00",
+            "wall_s": 6.685541051999991
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C2",
+            "rep": "instrumented",
+            "kind": "instrumented",
+            "file": "perf/sampled_steady_4.C2.instrumented.json",
+            "started": "2026-12-06T04:39:51.330000+00:00",
+            "stopped": "2026-12-06T04:39:58.016012+00:00",
+            "wall_s": 6.685979427000007
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C3",
+            "rep": "instrumented",
+            "kind": "instrumented",
+            "file": "perf/sampled_steady_4.C3.instrumented.json",
+            "started": "2026-12-06T04:39:58.053026+00:00",
+            "stopped": "2026-12-06T04:40:04.896830+00:00",
+            "wall_s": 6.843767653000015
+          }
+        ],
+        "skipped": [],
+        "stop": null,
+        "plan": [
+          {
+            "trace": "sampled_bursty",
+            "arm": "C0",
+            "rep": 0,
+            "kind": "primary"
+          },
+          {
+            "trace": "sampled_bursty",
+            "arm": "C1",
+            "rep": 0,
+            "kind": "primary"
+          },
+          {
+            "trace": "sampled_bursty",
+            "arm": "C3",
+            "rep": 0,
+            "kind": "primary"
+          },
+          {
+            "trace": "sampled_bursty",
+            "arm": "C2",
+            "rep": 0,
+            "kind": "primary"
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C0",
+            "rep": 0,
+            "kind": "primary"
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C1",
+            "rep": 0,
+            "kind": "primary"
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C3",
+            "rep": 0,
+            "kind": "primary"
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C2",
+            "rep": 0,
+            "kind": "primary"
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C0",
+            "rep": "instrumented",
+            "kind": "instrumented"
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C2",
+            "rep": "instrumented",
+            "kind": "instrumented"
+          },
+          {
+            "trace": "sampled_steady_4",
+            "arm": "C3",
+            "rep": "instrumented",
+            "kind": "instrumented"
+          }
+        ],
+        "budget_s": 270.0
+      },
+      "seconds": 73.320828371,
+      "finished": "2026-12-06T04:40:04.934386+00:00",
+      "peak_reserved": 3422552064
+    }
+  },
+  "elapsed_s": 140.47515546,
+  "memory_gate": {
+    "cap_bytes": 5555214745.6,
+    "peak_reserved_bytes": 3510632448,
+    "passed": true
+  },
+  "policy_unchanged": true
+}
