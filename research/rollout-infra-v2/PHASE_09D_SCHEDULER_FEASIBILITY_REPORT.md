@@ -13,7 +13,7 @@
 | 1 | Can scheduler-only changes resolve the TTFT/ITL conflict? | **No. Close scheduler-only optimization.** None of D1–D3 meets P1–P4 on both primary traces under any of 13 cost conditions. The best gain is D1's −160 ms of p95 TTFT on bursty, against C2's +965 ms excess, and D1 is *worse* than C2 on steady_4. Even with prompt work made free (κ = 0 below), the bursty P3 still fails by +268 ms: the frozen 128-token budget, not execution speed, limits a burst |
 | 2 | Does packing separate prompt forwards recreate stalls? | **Yes.** D1 runs up to 4 prompt forwards in one iteration. Max ITL on bursty rises from 100 to 177 ms; p99 ITL rises from 103 to 121 ms on steady_4 and from 99 to 162 ms on pressure_sampled (2.46× C0). Under a mixed forward the same packing is harmless (ITL p99 flat at 63–65 ms) |
 | 3 | How much does bounded short-prompt bypass help? | **Little, and it costs ITL.** Against D1: bursty p95 TTFT +43 ms *worse* and p99 ITL +17 ms, with 8 first-token inversions. On `hol_long_first` it fails P1 (1.23×). It only shortens the *maximum* queue wait at light load (load_1_0: 267 → 156 ms) |
-| 4 | How much acceleration does a mixed forward need? | **Near-total.** With padded attention (the C0 kernel), no κ ≥ 0 passes bursty P3. Against a fair baseline with the same varlen attention, only the optimistic ceiling (M-opt, effective κ −0.15 to +0.05, i.e. a 128-token chunk almost hidden inside the decode step) meets P1–P4 on both primary traces. Its bursty margin is 17–40 ms, and it fails at the slower machine states in 3 of 11 sensitivity variants. The intermediate scenario (κ ≈ 0.12–0.32) does not pass. The ceiling is a bound, not a prediction |
+| 4 | How much acceleration does a mixed forward need? | **Near-total.** With padded attention (the C0 kernel), no κ ≥ 0 passes bursty P3. Against a fair baseline with the same varlen attention, only the optimistic ceiling (M-opt, effective κ −0.15 to +0.05, i.e. a 128-token chunk almost hidden inside the decode step) meets P1–P4 on both primary traces. Its bursty margin is 17–40 ms. Against padded C0 it fails at the slower machine states in 3 of 11 sensitivity variants; against the varlen baseline it was evaluated under CP1 and FIT9C only (see the correction below). The intermediate scenario (κ ≈ 0.12–0.32) does not pass. The ceiling is a bound, not a prediction |
 | 5 | Would one native varlen kernel address both the Phase 9B padded window and the Phase 9C mixed-execution need? | **Yes for 9B, and as a prerequisite for 9C.** Padded-window attention is about 19–20% of *measured* C0 decode time on the primary traces (a model estimate on measured schedules). Varlen decode alone on the unchanged C0 scheduler is predicted at **+9–22% throughput and 0.69–0.80× p95 e2e**, the largest effect in this study. The same kernel extended to query length > 1 is required for a mixed forward; without it (M-pad) mixing is weaker and fails bursty P3. It is not sufficient for the Phase 9C criteria, because bursty TTFT is bounded by the token budget |
 | 6 | Smallest meaningful GPU experiment? | **Decode-only varlen, block-table-aware attention on the unchanged Phase 9B scheduler.** A no-custom-kernel jagged-SDPA arm and a Triton kernel arm, against A1 gather. It tests the largest predicted effect and the largest modelling uncertainty (host-bound overlap). Protocol proposed in [`phase9d/VARLEN_ATTENTION_PROTOCOL_PROPOSAL.md`](phase9d/VARLEN_ATTENTION_PROTOCOL_PROPOSAL.md); not implemented, not approved |
 
@@ -143,6 +143,13 @@ Bold marks a failed criterion. Throughput is 0.96–0.97 in all cases (P2 passes
 - This is the ITL/TTFT conflict itself, set by the budget. Changing the budget would be a tuning campaign and is not proposed.
 
 ### Sensitivity (FIT9C: uniform ×0.90/×1.15, fixed ×0.85/×1.15, variable ×0.85/×1.15, five jitter seeds with σ 0.10)
+
+> **Correction (added in Phase 9E, Stage 1; no result changed).** Every count in this table compares an arm with the
+> **padded** C0 (`results.json` → `sensitivity`, summarized by `analysis.py::robustness`). The stricter post-hoc
+> C0-varlen comparison (section 4) was evaluated under **CP1 and FIT9C only**, never under the 11 sensitivity
+> variants. The 8/11 for D1 + M-opt therefore does **not** establish robustness against the varlen baseline: against
+> it, M-opt's ceiling was shown to pass in 2 of 2 evaluated cost conditions, with P3 margins of 16–40 ms, and its
+> behaviour under the sensitivity variants is unknown.
 
 | Arm | Both primary traces pass | bursty | steady_4 |
 | --- | --- | --- | --- |

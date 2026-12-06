@@ -9,7 +9,9 @@ None of it changes a frozen arm, threshold or trace; it adds controls and summar
 2. Effective kappa of each mixed scenario: (mixed forward - the decode step it replaces) / sum of the separate
    prompt-item costs, over every mixed iteration of the primary runs (median, p10, p90).
 3. Stalls from packing separate forwards, head-of-line measures, bypass effects, per trace.
-4. Sensitivity robustness (verdict counts).
+4. Sensitivity robustness (verdict counts) against the PADDED C0 only: results['sensitivity'] was produced by
+   evaluate.py against padded C0. The C0-varlen control (1.) is evaluated under CP1 and FIT9C only, so these
+   counts say nothing about robustness against the varlen baseline (clarified in Phase 9E, Stage 1).
 
 Usage: python analysis.py --results results.json --out analysis.json
 """
@@ -176,6 +178,7 @@ def packing_and_bypass(results):
 
 
 def robustness(results):
+    """Verdict counts over the 11 FIT9C sensitivity variants, each against the padded C0 of that variant."""
     s = results['sensitivity']['criteria']
     out = {}
     for arm in evaluate.SENS_ARMS:
