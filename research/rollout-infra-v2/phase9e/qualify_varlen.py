@@ -32,7 +32,7 @@ import qualify_chunked as qc  # noqa: E402  (Phase 9C machinery: references, num
 q9a = qc.q9a
 from common import write_json  # noqa: E402
 from hf_batched import history_metrics  # noqa: E402
-from reference import MAX_ERROR  # noqa: E402
+from reference import CAPTURE_ERROR, MAX_ERROR  # noqa: E402
 import blocks as B  # noqa: E402
 import engine as engine9a  # noqa: E402
 import paged_engine  # noqa: E402
@@ -245,6 +245,29 @@ def trace_jobs(ctx, item, realized):
     return qc.trace_jobs(ctx, item['trace'])
 
 
+def memory_cap():
+    return q9a.MEMORY_FRACTION * torch.cuda.get_device_properties(0).total_memory
+
+
+def integrity(item, jobs, results, log, summary, mem, capture_max, mode, cap):
+    """Timed-run correctness (PROTOCOL.md section F): every check must hold for a mandatory run to count."""
+    spec = {j.rid: j for j in jobs}
+    lengths = {k: len(r.generated_ids) for k, r in results.items()}
+    checks = dict(
+        all_requests_present=set(results) == set(spec) and len(spec) > 0,
+        all_finished=all(r.status == 'finished' for r in results.values()),
+        token_accounting=all(len(r.generated_ids) == len(r.token_times) and 1 <= len(r.generated_ids)
+                             <= spec[k].max_tokens for k, r in results.items())
+        and summary['output_tokens'] == sum(lengths.values()),
+        forced_tokens_replayed=mode != 'forced' or all(results[k].generated_ids == spec[k].forced for k in spec),
+        lifecycle=len(log.get('violations', [])) == 0 and all((log.get('final_check') or {'missing': False}).values()),
+        blocks_released=log.get('free_at_end') == TOTAL_BLOCKS,
+        capture=capture_max <= CAPTURE_ERROR,
+        no_gather_in_k1=item['arm'] != 'K1' or log.get('gather_bytes', 0) == 0,
+        memory_under_cap=mem['peak_reserved'] <= cap)
+    return dict(checks, passed=all(checks.values()))
+
+
 def serve(ctx, item, jobs, k0_mode):
     arm = item['arm']
     mode = 'forced' if item['kind'] == 'forced' else 'sample'
@@ -263,8 +286,16 @@ def serve(ctx, item, jobs, k0_mode):
     iterations = log.pop('iterations')
     summary = sim9a.summarize(engine9a.to_records(results), log['makespan'])
     steps = [i for i in iterations if i.get('width')]
+    capture_max = max((abs(x - y) for r in results.values() for x, y in zip(r.behavior_logp, r.phase1_logp)),
+                      default=0.)
+    decode = sorted(i['decode_s'] for i in steps if i.get('decode_s') is not None)
     return dict(trace=item['trace'], arm=arm, rep=item['rep'], kind=item['kind'], mode=mode, started=started,
                 stopped=q9a.utc(), wall_s=wall, summary=summary, memory=mem,
+                integrity=integrity(item, jobs, results, log, summary, mem, capture_max, mode, memory_cap()),
+                forwards=dict(decode=len(steps), prefill=sum(len(i.get('admitted', [])) for i in iterations)),
+                decode_step=dict(median_s=decode[len(decode) // 2] if decode else None,
+                                 p95_s=decode[int(.95 * (len(decode) - 1))] if decode else None,
+                                 mean_s=sum(decode) / len(decode) if decode else None),
                 capacity=dict(mean_live=sum(i['width'] for i in steps) / len(steps) if steps else 0.,
                               max_decoding=max((i['width'] for i in steps), default=0), decode_steps=len(steps)),
                 timing=dict(decode_s=sum(i.get('decode_s', 0.) for i in iterations),
@@ -276,8 +307,7 @@ def serve(ctx, item, jobs, k0_mode):
                 tokens={k: r.generated_ids for k, r in results.items()},
                 token_times={k: r.token_times for k, r in results.items()},
                 arrivals={k: r.arrival for k, r in results.items()},
-                capture_max=max((abs(x - y) for r in results.values() for x, y in zip(r.behavior_logp, r.phase1_logp)),
-                                default=0.),
+                capture_max=capture_max,
                 iterations=[{k: v for k, v in i.items() if k not in ('admitted', 'resumed')} for i in iterations])
 
 
@@ -331,6 +361,10 @@ def perf(ctx, out_dir, budget_s, started, k0_mode, refs=None):
             stop = f'AC power lost before {item["trace"]}/{item["arm"]}'
             skipped.append(dict(item, reason=stop))
             continue
+        if board.stop_requested():
+            stop = f'watchdog: {board.stop_requested()} (before {item["trace"]}/{item["arm"]})'
+            skipped.append(dict(item, reason=stop))
+            continue
         if item['kind'] == 'forced' and item['trace'] not in realized:
             skipped.append(dict(item, reason='no A1 rep-0 tokens to replay'))
             continue
@@ -347,9 +381,10 @@ def perf(ctx, out_dir, budget_s, started, k0_mode, refs=None):
             skipped.append(dict(item, reason='K0 not validated'))
             continue
         cooling = board.cool(COOL_C, COOL_MAX_S)
-        if (cooling['after'].get('temp_c') or 0) >= board.STOP_C:
-            stop = f'thermal stop before {item["trace"]}/{item["arm"]}'
-            skipped.append(dict(item, reason=stop))
+        if not cooling['reached']:
+            stop = (f'cooling target {COOL_C} C not reached in {COOL_MAX_S} s before {item["trace"]}/{item["arm"]} '
+                    f'(last reading {cooling["after"].get("temp_c")}; telemetry {cooling["telemetry"]})')
+            skipped.append(dict(item, reason=stop, cooling=cooling))
             continue
         result = serve(ctx, item, trace_jobs(ctx, item, realized), k0_mode)
         result['cooling'] = cooling
@@ -358,13 +393,15 @@ def perf(ctx, out_dir, budget_s, started, k0_mode, refs=None):
             realized[item['trace']] = result['tokens']
         file = f'perf/{item["trace"]}.{item["arm"]}.{item["rep"]}.json'
         write_json(out_dir / file, result)
-        runs.append(dict(item, file=file, wall_s=result['wall_s'], cooling_s=cooling['waited_s']))
+        runs.append(dict(item, file=file, wall_s=result['wall_s'], cooling_s=cooling['waited_s'],
+                         integrity=result['integrity']['passed']))
         print(f'{item["trace"]} {item["arm"]} {item["rep"]} {result["wall_s"]:.1f}s cool {cooling["waited_s"]:.0f}s '
               f'({cooling["before"].get("temp_c")}->{cooling["after"].get("temp_c")} C) '
               f'tok/s {result["summary"]["output_tokens_per_s"]:.1f} itl99 {result["summary"]["itl"]["p99"]:.3f}',
               flush=True)
-        if result['lifecycle']['violations']:
-            stop = f'lifecycle violation in {item["trace"]}/{item["arm"]}'
+        if not result['integrity']['passed']:
+            stop = f'integrity failure in {item["trace"]}/{item["arm"]}/{item["rep"]}: ' + ', '.join(
+                k for k, v in result['integrity'].items() if v is False)
     return dict(runs=runs, skipped=skipped, stop=stop, plan=plan(bool(k0_mode)), budget_s=budget_s,
                 warmup_s=warmups, k0_validation=k0_result,
                 cooling_rule=dict(target_c=COOL_C, max_wait_s=COOL_MAX_S, stop_c=board.STOP_C))
@@ -399,11 +436,16 @@ def main():
         if name == 'validate':
             result, receipts = validate(ctx, refs, arms, args.k0)
             write_json(args.out / 'validation_receipts.json', receipts)
-            if not result['passed']:
+            result['kernel_identity'] = varlen.kernel_identity(varlen.k1_attention.last)
+            peak = torch.cuda.max_memory_reserved()
+            result['memory'] = dict(peak_reserved_bytes=peak, cap_bytes=memory_cap(), passed=peak <= memory_cap())
+            result['policy_unchanged'] = q9a.checksum(ctx.parameters) == ctx.checksum
+            if not (result['passed'] and result['memory']['passed'] and result['policy_unchanged']):
                 status = EXIT_FAILED
         elif name == 'perf':
             if status:
-                result = dict(skipped='numerical or lifecycle qualification failed: no timed runs (BLOCKED)')
+                result = dict(skipped='numerical, lifecycle, memory or adapter qualification failed: no timed runs '
+                                      '(BLOCKED)')
             else:
                 result = perf(ctx, args.out, args.budget_s, started, args.k0, refs)
         report['sections'][name] = dict(result=result, seconds=monotonic() - tick, finished=q9a.utc(),
@@ -411,7 +453,8 @@ def main():
         write_json(args.out / 'qualify.json', report)
         print(f'{name} done in {monotonic() - tick:.1f}s', flush=True)
     report['elapsed_s'] = monotonic() - started
-    cap = q9a.MEMORY_FRACTION * torch.cuda.get_device_properties(0).total_memory
+    report['watchdog_stop'] = board.stop_requested()
+    cap = memory_cap()
     peak = max(v['peak_reserved'] for v in report['sections'].values())
     report['memory_gate'] = dict(cap_bytes=cap, peak_reserved_bytes=peak, passed=peak <= cap)
     report['policy_unchanged'] = q9a.checksum(ctx.parameters) == ctx.checksum

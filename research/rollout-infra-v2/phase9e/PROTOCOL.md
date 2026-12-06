@@ -1,13 +1,20 @@
 # Phase 9E protocol — native varlen, block-table-aware decode attention (K1 vs A1)
 
-**Status: PROPOSED FREEZE — awaiting approval checkpoint 2. No formal validation or timed comparison has run.**
+**Status: FROZEN for formal execution (checkpoint 2 approved by Satish).** This file and the code of the commit that
+adds this version are the formal source; the archive is verified against that commit's Git blobs.
 
 **History:**
 - **Base:** `75e95ff`; Phase 9D closed.
 - **Checkpoint 1:** approved and completed. It covered the architecture review, the K1 kernel, the FP64 oracle, CPU tests, development GPU work (325 s) and this protocol.
-- **Checkpoint 2:** formal qualification and timed comparison. Needs separate explicit approval.
+- **Checkpoint 2:** approved, with three decisions:
+  1. **V1 Option A**: the independent FP64 oracle is the gated reference.
+  2. **K0 omitted** from the formal GPU campaign. Its implementation, CPU tests and development evidence are kept.
+  3. **Enforcement corrections** to the harness before the freeze (section J). No numerical or performance tolerance changed.
 
-**One open decision for checkpoint 2:** the V1 gate (section E). Everything else below is frozen as written once approved.
+**Reference-contract change, stated explicitly:**
+- The development V1 gate was first defined as K1 vs A1, and the first smoke was **BLOCKED** by it.
+- After the attribution evidence (A1's own FP32 error; `CHECKPOINT_1.md` section 4), the gated reference was changed to the FP64 oracle, **before any formal execution**.
+- The development history is not an uninterrupted pass. The BLOCKED smoke, the attribution run and the later smoke are all preserved in `evidence/`.
 
 ## A. Fixed substrate (all arms)
 
@@ -31,7 +38,7 @@
 | --- | --- | --- |
 | **A1** | Phase 9B `PagedEngine` unchanged: gather into a padded window, `repeat_kv`, masked SDPA | Control |
 | **K1** | `phase9e/varlen_engine.VarlenEngine(kernel='k1')`: the same engine with the same cache write; the decode attention call routed to `varlen.k1_attention` | **Primary candidate** |
-| **K0** | Same engine, decode attention as unpadded gather + PyTorch jagged SDPA (FP32), with physical KV-head repetition: `enable_gqa` is unsupported for nested tensors on this torch | Diagnostic only; after all mandatory and diagnostic runs, budget permitting |
+| **K0** | Unpadded gather + PyTorch jagged SDPA (FP32) with physical KV-head repetition (`enable_gqa` unsupported for nested tensors on this torch) | **Omitted from the formal campaign** (checkpoint-2 decision). Implementation, CPU tests and development evidence are kept; the harness runs it only with `--k0`, which the formal run does not pass |
 
 **Only K1 vs A1 is confirmatory.**
 
@@ -80,7 +87,7 @@
 | K1 path | 0 gather bytes in every K1 run |
 | N7 | Peak reserved under the 5.17 GiB cap |
 
-## E. V1 — per-layer attention-output gate (decision required at checkpoint 2)
+## E. V1 — per-layer attention-output gate (**Option A approved**)
 
 **Rule** (as suggested; applied per (row, query head), never pooled across rows or heads):
 
@@ -90,13 +97,11 @@ max_abs_error(row, head) <= 1e-6 + 1e-5 * max_abs_reference(row, head)
 
 **Reported alongside:** maximum absolute, relative and RMS errors, and per-head maxima.
 
-**Proposed (recommended), Option A:**
-- **Gated:** K1 against the independent FP64 oracle (`phase9e/oracle.py`) on every 4th decode step of every one of the 28 layers in the staggered validation run.
-- **Reported, not gated:** K1 vs A1 on every decode attention call; A1 vs FP64 on the oracle calls; the count of calls where K1 is closer to FP64 than A1.
+**Approved, Option A:**
+- **Gated:** K1 against the independent FP64 oracle (`phase9e/oracle.py`) on every 4th decode step (steps 0, 4, 8, …) of every one of the 28 layers in the staggered validation run, with at least one oracle call.
+- **Reported, not gated:** K1 vs A1 on every decode attention call; A1 vs FP64 on the oracle calls; the count of calls where K1 is closer to FP64 than A1; per-head maxima.
 
-**Option B:** additionally gate K1 vs A1 under the same rule.
-
-**Why A — development evidence, all preserved:**
+**Option B** (also gating K1 vs A1) was not chosen. **Development evidence for the choice, all preserved:**
 - The first smoke defined V1 as K1 vs A1 and was **BLOCKED** by it: 2 of 1,400 calls over the bound, worst 1.042, both in layer 26.
 - The attribution run checked every call three ways:
 
@@ -109,7 +114,7 @@ max_abs_error(row, head) <= 1e-6 + 1e-5 * max_abs_reference(row, head)
 - In both K1-vs-A1 exceedances, A1's FP64 error (2.8–3.3e-5) is 3–4× K1's (8.7e-6).
 - A K1-vs-A1 gate at the FP64 tolerance therefore charges A1's own FP32 error to K1, and would likely block a correct kernel.
 
-Choosing B keeps that risk knowingly. The synthetic suite (section I) and the full-model gates N1–N5 apply in both options.
+The full-model gates N1–N7 are unchanged. FP32 execution is never described as bitwise mathematically equivalent to FP64 or to A1.
 
 ## F. Performance plan (formal)
 
@@ -130,7 +135,7 @@ Choosing B keeps that risk knowingly. The synthetic suite (section I) and the fu
 1. **Identical-history forced replay:** both arms replay A1 rep 0's realized tokens per primary trace (bursty A1 first, steady_4 K1 first), with the original caps. This isolates the kernel when sampled trajectories differ.
 2. `pressure_sampled` (K1, A1).
 3. `forced_uniform`, uniform-length (A1, K1).
-4. K0: its reduced validation (staggered sampled set: V1 vs FP64, N1–N4, ledger, replay, poisoning), then one run per primary trace if it passes.
+K0 is not run.
 
 **Measurement rules:**
 - **Timed runs are uninstrumented:** no probes, no CUDA events.
@@ -142,10 +147,12 @@ Choosing B keeps that risk knowingly. The synthetic suite (section I) and the fu
 - per pair, the fraction of requests with identical generated tokens and the output-token ratio;
 - if trajectories diverge, performance differences are not attributed solely to the kernel, and the forced replay is the kernel-isolating diagnostic.
 
-**Cooling and thermal safeguards** (symmetric):
-- Before every timed run of every arm, wait until the GPU is ≤ **70 °C**, at most **60 s**.
-- Before each GPU process (outside it), the runner cools to ≤ 60 °C, at most 180 s.
-- Thermal stop at **88 °C**; AC checked before every run.
+**Cooling and thermal safeguards** (symmetric; enforced):
+- **Before every timed run** of every arm, wait until a *valid* reading is ≤ **70 °C**, at most **60 s**. If it is not reached, or telemetry is unavailable, the campaign stops; missing primary pairs make it INCOMPLETE.
+- **Before the GPU process** (outside it), the runner requires ≤ 60 °C within 180 s; otherwise the process is not started.
+- **Unavailable telemetry is never read as 0 °C.**
+- **External watchdog** (`run_local.sh`, a separate process polling once a second; it never instruments a model forward). On **≥ 88 °C**, AC loss, or 3 consecutive telemetry failures it writes the stop file and sends SIGTERM to the GPU process. The harness also checks the stop file and AC before every run.
+- Completed runs are written as each ends, so evidence survives a stop.
 - Temperature, power, SM clock and clocks-event reasons are recorded before and after every run, plus a 200 ms `board.csv`.
 - Development cooling curve: 82 → 66 °C in 4 s, 60 °C in about 30 s.
 - No power or temperature limit is changed.
@@ -158,11 +165,24 @@ Choosing B keeps that risk knowingly. The synthetic suite (section I) and the fu
 | Forced | 25 s |
 | Pressure | 20 s |
 | Uniform | 20 s |
-| K0 validation | 120 s (no cooling allowance) |
-| K0 run | 75 s |
 
 - Primary runs go first. Skipped runs are recorded.
 - A missing primary pair means INCOMPLETE.
+
+**Timed-run integrity** (every run; a failure in a mandatory run stops the campaign and makes it BLOCKED):
+- every expected request present and finished;
+- token accounting: tokens equal timestamps, 1 ≤ tokens ≤ cap, and the totals agree; forced replays reproduce the forced tokens;
+- 0 ownership, conservation or ledger violations; all 256 blocks free at the end;
+- capture error ≤ 1e-5;
+- 0 gather bytes for K1;
+- peak reserved ≤ the 5.17 GiB cap.
+
+**Before perf:** validation must pass with its own peak reserved under the cap and the adapter checksum unchanged.
+
+**At the end:** campaign memory gate and adapter checksum.
+
+**Also recorded per run:** decode-step latency (median, p95, mean), prefill and decode time, forward counts (decode steps, prefills), mean live concurrency, gather bytes.
+- Attention-only time is not measured in timed runs (they are uninstrumented). Its scale comes from the development microbenchmarks.
 
 ## G. Decision (K1 vs A1, both primary traces; median of the 4 paired ratios, rep k vs rep k)
 
@@ -176,14 +196,16 @@ Choosing B keeps that risk knowingly. The synthetic suite (section I) and the fu
 
 E3 and E4 **permit small ITL and TTFT regressions**; they are not zero-regression criteria.
 
-**Outcomes:**
+**Outcomes** (precedence BLOCKED > INCOMPLETE > NO-GO > GO; `analyze_varlen.evaluate`):
 
 | Outcome | Condition |
 | --- | --- |
-| **GO** | All gates and all criteria pass on both traces |
-| **NO-GO** | Any criterion fails |
-| **BLOCKED** | Any gate fails |
-| **INCOMPLETE** | A primary pair is missing |
+| **BLOCKED** | A validation gate, the validation memory or adapter check, the campaign memory gate or adapter check, or any mandatory run's integrity fails or is missing |
+| **INCOMPLETE** | Validation not completed, the final verifications missing (process stopped), or a primary pair missing |
+| **NO-GO** | Any E1–E5 criterion fails on either trace |
+| **GO** | Only when all of the above hold and every criterion passes on both traces |
+
+Diagnostic runs never change the outcome; their integrity is reported.
 
 The analysis is `phase9e/analyze_varlen.py` (exit 0 GO, 54 NO-GO, 55 INCOMPLETE, 53 BLOCKED). Nothing changes after formal results are seen.
 
@@ -191,14 +213,15 @@ The analysis is `phase9e/analyze_varlen.py` (exit 0 GO, 54 NO-GO, 55 INCOMPLETE,
 
 The Phase 9E cap is 30 GPU minutes in total.
 - Development used **325 s** (ledger: `gpu_budget.json`); remaining 1,475 s.
-- **Proposed formal process:** hard timeout and stop-rule budget **1,400 s** (75 s margin).
+- **Formal process:** hard wall limit **1,400 s** including the 10 s kill grace (`timeout 1390 --kill-after=10`). The in-process stop-rule budget is 1,375 s.
+- In-process cooling waits count against it; the pre-launch cooldown happens with no GPU process alive and is reported separately.
+- Worst case total: 325 + 1,400 = 1,725 s ≤ 1,800 s.
 
 | Item | Expected |
 | --- | --- |
 | Validation | About 3–4 min |
 | 16 primary runs plus cooling | About 6–7 min |
 | Diagnostics | About 2–3 min |
-| K0 | About 3–4 min |
 
 Local RTX 5050 on AC only, one GPU process.
 
@@ -207,3 +230,19 @@ Excluded: query length > 1, mixed prefill/decode, scheduler changes, CUDA graphs
 ## I. Checkpoint-1 evidence
 
 See [`CHECKPOINT_1.md`](CHECKPOINT_1.md): development only, never decision evidence.
+
+## J. Enforcement corrections made before the freeze (checkpoint 2; no tolerance changed)
+
+| Area | Before | Now |
+| --- | --- | --- |
+| Pre-run cooling | Waited up to 60 s, then ran regardless | Must reach ≤ 70 °C on a valid reading, else stop |
+| Telemetry | A missing reading could count as 0 °C | Missing is None; never counts as cool; fails safe |
+| 88 °C stop | Checked only between runs | External watchdog terminates the process at any time; stop file checked between runs |
+| AC | Checked before each run | Also monitored continuously by the watchdog |
+| Pre-process cooling | Waited, then launched regardless | Launch refused unless ≤ 60 °C within 180 s |
+| Timed-run correctness | Lifecycle violations only | Full integrity record (section F); a failure stops the campaign as BLOCKED |
+| Validation memory and adapter | Checked only at the end | Required before perf |
+| Analyzer | Could report GO on ratios alone | GO only if every integrity condition holds; strict precedence |
+| Timeout grace | 10 s kill grace outside the budget | Inside the 1,400 s limit |
+
+`test_phase9e.py` covers cooling, telemetry loss, the stop file, every integrity failure, failed receipts, missing pairs, memory and adapter failures, unfinished campaigns, outcome precedence and diagnostic isolation (27 CPU tests).

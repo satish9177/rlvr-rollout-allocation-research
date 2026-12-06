@@ -115,6 +115,21 @@ def ptx_report(handle):
                 ex2=sum('ex2.approx' in x for x in lines), target=next((x for x in lines if '.target' in x), None))
 
 
+def kernel_identity(handle):
+    """Identity of the compiled K1 actually executed: PTX and cubin SHA-256, kernel name, launch parameters, and
+    the FP32 instruction evidence of ptx_report."""
+    import hashlib
+    if handle is None or not hasattr(handle, 'asm'):
+        return dict(available=False)
+    asm = handle.asm
+    digest = {k: hashlib.sha256(v if isinstance(v, bytes) else str(v).encode()).hexdigest()
+              for k, v in asm.items() if k in ('ptx', 'cubin', 'ttir', 'ttgir', 'llir')}
+    meta = getattr(handle, 'metadata', None)
+    return dict(available=True, sha256=digest, name=getattr(meta, 'name', None),
+                num_warps=getattr(meta, 'num_warps', None), num_stages=getattr(meta, 'num_stages', None),
+                target=str(getattr(meta, 'target', None)), ptx=ptx_report(handle))
+
+
 # ------------------------------------------------------------------------------------------------ K0
 
 def flat_slots(tables, lens):

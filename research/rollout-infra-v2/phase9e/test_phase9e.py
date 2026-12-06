@@ -232,5 +232,180 @@ class Engine(unittest.TestCase):
         self.assertTrue(seen and all(seen), (len(seen), seen.count(False)))
 
 
+# ------------------------------------------------------------------------------------------------ safeguards
+
+import board  # noqa: E402
+import analyze_varlen as av  # noqa: E402
+import qualify_varlen as qv  # noqa: E402
+
+
+class FakeClock:
+    def __init__(self):
+        self.t = 0.
+
+    def __call__(self):
+        return self.t
+
+    def sleep(self, s):
+        self.t += s
+
+
+class Thermal(unittest.TestCase):
+    def cool(self, temps, target=70, wait=60):
+        clock = FakeClock()
+        seq = iter(temps)
+        last = [None]
+
+        def reader():
+            last[0] = next(seq, last[0])
+            return dict(temp_c=last[0])
+        return board.cool(target, wait, reader=reader, sleep=clock.sleep, clock=clock)
+
+    def test_cooling_reached_only_with_valid_reading(self):
+        self.assertTrue(self.cool([75, 72, 69])['reached'])
+        self.assertFalse(self.cool([75] * 100)['reached'])                    # never cools: not reached
+        r = self.cool([None] * 100)                                           # telemetry unavailable
+        self.assertFalse(r['reached'])
+        self.assertFalse(r['telemetry'])
+        self.assertTrue(self.cool([None, None, 65])['reached'])              # telemetry recovers, GPU is cool
+
+    def test_unavailable_telemetry_is_never_zero(self):
+        def broken():
+            raise RuntimeError('nvidia-smi missing')
+        self.assertIsNone(board.read(broken)['temp_c'])
+        self.assertIsNone(board.read(lambda: ['[N/A]', '[N/A]', '[N/A]', 'P0', '0x0', '70'])['temp_c'])
+        self.assertTrue(board.too_hot(lambda: dict(temp_c=None)))
+        self.assertTrue(board.too_hot(lambda: dict(temp_c=88.)))
+        self.assertFalse(board.too_hot(lambda: dict(temp_c=87.)))
+
+    def test_stop_file(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            os.environ['PHASE9E_STOP_FILE'] = str(Path(d) / 'STOP')
+            self.assertIsNone(board.stop_requested())
+            (Path(d) / 'STOP').write_text('thermal stop: 88 C', encoding='utf-8')
+            self.assertEqual(board.stop_requested(), 'thermal stop: 88 C')
+            del os.environ['PHASE9E_STOP_FILE']
+
+
+class RunIntegrity(unittest.TestCase):
+    class R:
+        def __init__(self, n, status='finished'):
+            self.generated_ids, self.token_times, self.status = [5] * n, [0.1 * i for i in range(n)], status
+
+    def check(self, **change):
+        jobs = [engine9a.Job('a', [1, 2], 8, seed=1), engine9a.Job('b', [1, 2, 3], 8, seed=2)]
+        results = dict(a=self.R(3), b=self.R(8))
+        log = dict(violations=[], final_check=dict(ownership=True, conservation=True), free_at_end=256,
+                   gather_bytes=0)
+        summary = dict(output_tokens=11)
+        mem = dict(peak_reserved=3 * 2 ** 30)
+        args = dict(item=dict(arm='K1'), jobs=jobs, results=results, log=log, summary=summary, mem=mem,
+                    capture_max=2e-6, mode='sample', cap=5.17 * 2 ** 30)
+        for k, v in change.items():
+            if callable(v):
+                v(args)
+            else:
+                args[k] = v
+        return qv.integrity(**args)
+
+    def test_clean_run_passes(self):
+        self.assertTrue(self.check()['passed'])
+
+    def test_each_failure_is_caught(self):
+        cases = dict(
+            all_requests_present=lambda a: a['results'].pop('b'),
+            all_finished=lambda a: setattr(a['results']['a'], 'status', 'cancelled'),
+            token_accounting=lambda a: a['summary'].update(output_tokens=12),
+            lifecycle=lambda a: a['log'].update(violations=[dict(iteration=3)]),
+            blocks_released=lambda a: a['log'].update(free_at_end=255),
+            capture=lambda a: a.update(capture_max=2e-5),
+            no_gather_in_k1=lambda a: a['log'].update(gather_bytes=4096),
+            memory_under_cap=lambda a: a.update(mem=dict(peak_reserved=6 * 2 ** 30)))
+        for name, change in cases.items():
+            with self.subTest(check=name):
+                r = self.check(_=change)
+                self.assertFalse(r['passed'])
+                self.assertFalse(r[name])
+        too_many = self.check(_=lambda a: a['results']['a'].generated_ids.extend([5] * 10))   # beyond its cap
+        self.assertFalse(too_many['token_accounting'])
+
+
+def fake_run(trace, arm, rep, tput, *, e2e=10., itl=.1, ttft=.5, mem=3e9, ok=True, kind='primary', tokens=None):
+    return dict(trace=trace, arm=arm, rep=rep, kind=kind, integrity=dict(passed=ok),
+                summary=dict(output_tokens_per_s=tput, output_tokens=1000, e2e=dict(p95=e2e), itl=dict(p99=itl),
+                             ttft=dict(p95=ttft)),
+                memory=dict(peak_reserved=mem), tokens=tokens or dict(r0=[1, 2]),
+                capacity=dict(decode_steps=100, mean_live=5.), decode_step=dict(median_s=.05))
+
+
+def campaign(k1_tput=130., *, drop=None, bad_run=None, no_integrity=None, k1_e2e=8.):
+    runs = {}
+    for trace in av.PRIMARY:
+        for rep in range(4):
+            runs[(trace, 'A1', str(rep))] = fake_run(trace, 'A1', rep, 100.)
+            runs[(trace, 'K1', str(rep))] = fake_run(trace, 'K1', rep, k1_tput, e2e=k1_e2e)
+    if drop:
+        runs.pop(drop)
+    if bad_run:
+        runs[bad_run]['integrity']['passed'] = False
+    if no_integrity:
+        runs[no_integrity].pop('integrity')
+    return runs
+
+
+def qualify(passed=True, mem=True, policy=True, final_mem=True, final_policy=True, validation=True):
+    q = dict(sections={}, memory_gate=dict(passed=final_mem), policy_unchanged=final_policy)
+    if validation:
+        q['sections']['validate'] = dict(result=dict(passed=passed, memory=dict(passed=mem), policy_unchanged=policy))
+    return q
+
+
+class Analyzer(unittest.TestCase):
+    def code(self, q, runs):
+        return av.evaluate(q, runs)['code']
+
+    def test_go_only_when_everything_holds(self):
+        self.assertEqual(self.code(qualify(), campaign()), 'GO')
+
+    def test_failed_validation_receipts_block(self):
+        self.assertEqual(self.code(qualify(passed=False), campaign()), 'BLOCKED')
+        self.assertEqual(self.code(qualify(mem=False), campaign()), 'BLOCKED')
+        self.assertEqual(self.code(qualify(policy=False), campaign()), 'BLOCKED')
+
+    def test_failed_memory_or_adapter_at_the_end_blocks(self):
+        self.assertEqual(self.code(qualify(final_mem=False), campaign()), 'BLOCKED')
+        self.assertEqual(self.code(qualify(final_policy=False), campaign()), 'BLOCKED')
+
+    def test_invalid_run_integrity_blocks_even_with_good_ratios(self):
+        self.assertEqual(self.code(qualify(), campaign(bad_run=('sampled_steady_4', 'K1', '2'))), 'BLOCKED')
+        self.assertEqual(self.code(qualify(), campaign(no_integrity=('sampled_bursty', 'A1', '0'))), 'BLOCKED')
+
+    def test_missing_pair_is_incomplete(self):
+        self.assertEqual(self.code(qualify(), campaign(drop=('sampled_bursty', 'K1', '3'))), 'INCOMPLETE')
+
+    def test_unfinished_campaign_is_incomplete_not_go(self):
+        q = qualify()
+        q.pop('memory_gate')
+        q.pop('policy_unchanged')
+        self.assertEqual(self.code(q, campaign()), 'INCOMPLETE')
+        self.assertEqual(self.code(qualify(validation=False), {}), 'INCOMPLETE')
+
+    def test_blocked_takes_precedence_over_incomplete(self):
+        self.assertEqual(self.code(qualify(passed=False), campaign(drop=('sampled_bursty', 'K1', '3'))), 'BLOCKED')
+
+    def test_failing_criterion_is_no_go(self):
+        self.assertEqual(self.code(qualify(), campaign(k1_tput=103.)), 'NO_GO')        # E1
+        self.assertEqual(self.code(qualify(), campaign(k1_e2e=9.8)), 'NO_GO')          # E2
+
+    def test_diagnostic_integrity_does_not_change_decision(self):
+        runs = campaign()
+        runs[('pressure_sampled', 'K1', '0')] = fake_run('pressure_sampled', 'K1', 0, 120., kind='pressure', ok=False)
+        runs[('pressure_sampled', 'A1', '0')] = fake_run('pressure_sampled', 'A1', 0, 100., kind='pressure')
+        out = av.evaluate(qualify(), runs)
+        self.assertEqual(out['code'], 'GO')
+        self.assertFalse(out['diagnostics']['pressure/pressure_sampled']['integrity']['K1'])
+
+
 if __name__ == '__main__':
     unittest.main()
