@@ -1,0 +1,67 @@
+{
+ "source": "phase9c/evidence/phase9c-local-001 (formal, 60e25c5)",
+ "note": "Reported separately from the checkpoint-1 calibration (CP1), which stays the basis of the controls' reproduction.\nOnly synchronized or device-timed quantities are used:\n  decode     host decode_s of every decode step in the C0 and C1 primary and secondary runs. Both arms synchronize\n             before a decode step: C0's prefills and C1's full prefills end by sampling a token. C2/C3 decode steps\n             are excluded, because a non-final chunk's GPU work spills into the next decode's host time.\n             Model: a + b*w + c*w*T  ->  step_base = a, step_per_row = b - sample, step_per_row_token = c.\n  full       host prompt_s of the full-prefill items in the C1 primary and secondary runs (synchronized).\n             Model: a + b*P  ->  prefill_base = a - sample, prefill_per_token = b.\n  chunk      CUDA-event times of every chunk item in the instrumented C2 and C3 runs.\n             Model: base + t*c + w*(s + c) + q*c*(s + c), with negative coefficients dropped and the rest refit.\n  sample     sample_per_row is kept from CP1 (not separable from these data).\n  sigma      standard deviation of log(observed / fitted) over the decode steps: the jitter sensitivity scale.",
+ "cost": {
+  "prefill_base": 0.030577231685561743,
+  "prefill_per_token": 0.0002215605413943229,
+  "step_base": 0.019761801219644628,
+  "step_per_row": 0.0005202559912160208,
+  "step_per_row_token": 1.0463423427971001e-05,
+  "sample_per_row": 0.0001896028571439144,
+  "copy_per_row": 0.0,
+  "gather_per_row_token": 0.0,
+  "chunk_base": 0.02115590705467503,
+  "chunk_per_token": 0.0001709188847660705,
+  "chunk_per_window": 2.3830243766884344e-05,
+  "chunk_per_pair": 0.0
+ },
+ "cp1": {
+  "prefill_base": 0.027757015548795633,
+  "prefill_per_token": 0.00014760201576121553,
+  "step_base": 0.024345547411776094,
+  "step_per_row": 0.0003189336448171359,
+  "step_per_row_token": 7.2377023558037855e-06,
+  "sample_per_row": 0.0001896028571439144,
+  "copy_per_row": 0.0,
+  "gather_per_row_token": 0.0,
+  "chunk_base": 0.024886475281153914,
+  "chunk_per_token": 0.00010650568119853876,
+  "chunk_per_window": 3.504561541329371e-07,
+  "chunk_per_pair": 8.720598055085132e-08
+ },
+ "fit": {
+  "decode": {
+   "n": 7473,
+   "rmse_ms": 3.674575700986934,
+   "median_abs_ms": 2.407452894448381,
+   "log_sigma": 0.10170398276257876
+  },
+  "full": {
+   "n": 248,
+   "rmse_ms": 6.228626002722808,
+   "median_abs_ms": 4.375838325737895,
+   "log_sigma": 0.10917451413976088
+  },
+  "chunk": {
+   "n": 98,
+   "rmse_ms": 2.853871661640351,
+   "median_abs_ms": 2.1287628324197088,
+   "log_sigma": 0.07723787579571424
+  }
+ },
+ "jitter_sigma": 0.10170398276257876,
+ "ratio_to_cp1": {
+  "prefill_base": 1.1016037236355,
+  "prefill_per_token": 1.5010671788707441,
+  "step_base": 0.8117213749765889,
+  "step_per_row": 1.631235837518225,
+  "step_per_row_token": 1.4456830239199554,
+  "sample_per_row": 1.0,
+  "copy_per_row": null,
+  "gather_per_row_token": null,
+  "chunk_base": 0.8500965611106858,
+  "chunk_per_token": 1.6047865507517687,
+  "chunk_per_window": 67.99778941203844,
+  "chunk_per_pair": 0.0
+ }
+}
