@@ -65,7 +65,7 @@ gpu() {   # name budget command...
 }
 status=0
 if [[ $mode == dev ]]; then
-    gpu dev "$b1" "$py" -u -B "$src/phase9e/dev_gpu.py" --model "$model" --out "$runs/dev" --budget-s "$((b1 - 15))" \
+    (( b1 > 0 )) && gpu dev "$b1" "$py" -u -B "$src/phase9e/dev_gpu.py" --model "$model" --out "$runs/dev" --budget-s "$((b1 - 15))" \
         --sections "${DEV_SECTIONS:-kernel,k0,micro,decode,cooling}" \
         || status=$?
     if (( b2 > 0 )); then

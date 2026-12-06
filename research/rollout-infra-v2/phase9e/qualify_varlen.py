@@ -1,13 +1,16 @@
 """Phase 9E formal GPU stages on the local RTX 5050 (inference only): K1 (and K0 when feasible) vs A1.
 
-validate  numerical and lifecycle qualification of each K arm against the historical serial references
+validate  numerical and lifecycle qualification of K1 against the historical serial references
           (phase9c/references.json, reused by identity), plus the per-layer attention gate V1 on real decode
-          states (every decode attention call vs A1 on the same inputs; layers 0/13/27 of every third decode step
-          vs the FP64 oracle). Any failure: BLOCKED, no timed run.
+          states: every 4th decode step of every layer vs the independent FP64 oracle under the per-(row, head)
+          bound (gated). K1 vs A1 on every call, and A1's own FP64 error on the oracle calls, are reported, not
+          gated (A1 is itself an FP32 approximation that exceeded the bound once in development). Any failure:
+          BLOCKED, no timed run.
 perf      the frozen plan (PROTOCOL.md): one unmeasured warmup per arm; 4 counterbalanced A1/K1 pairs on each primary
           trace; then diagnostics (identical-history forced replay of A1's realized tokens, pressure_sampled,
-          forced_uniform) and K0 (if enabled), each only while the budget stop rule allows. Before every timed run
-          the same cooling rule (board.cool) is applied; readings are recorded.
+          forced_uniform), then K0 (if enabled: its own reduced validation first, then one timed run per primary
+          trace), each only while the budget stop rule allows. Before every timed run the same cooling rule
+          (board.cool) is applied; readings are recorded.
 PHASE9E_SMOKE=1 runs reduced sets (development only, never decision evidence).
 
 Usage: python qualify_varlen.py --model MODEL --out OUT --sections validate,perf [--budget-s S] [--k0 MODE]
@@ -48,9 +51,9 @@ qc.SMOKE = SMOKE
 TOTAL_BLOCKS, MAX_ACTIVE, VALIDATION_ROWS = 256, 32, 4
 PRIMARY = ('sampled_bursty', 'sampled_steady_4')
 REPS = 1 if SMOKE else 4
-ORACLE_LAYERS, ORACLE_EVERY = (0, 13, 27), 3
+ORACLE_EVERY = 4                                  # V1: every layer, every 4th decode step
 COOL_C, COOL_MAX_S = (70, 15) if SMOKE else (70, 60)   # cooling rule (PROTOCOL.md section F; smoke: shorter)
-ESTIMATE_S = dict(primary=25., forced=25., pressure=20., uniform=20., k0=25.)
+ESTIMATE_S = dict(primary=25., forced=25., pressure=20., uniform=20., k0=45., k0_validation=120.)
 EXIT_FAILED = 57
 
 
@@ -66,8 +69,8 @@ def config(rows=MAX_ACTIVE, total=TOTAL_BLOCKS):
 
 
 class Probe:
-    """V1: every decode attention call of a K arm compared with A1 on identical inputs (GPU); a fixed subset
-    (layers 0/13/27, every third decode step per layer) also with the FP64 oracle (CPU)."""
+    """V1: every 4th decode step of every layer compared with the FP64 oracle (CPU; gated), and with A1 on the
+    same inputs; every call compared with A1 (GPU; reported)."""
 
     def __init__(self):
         self.calls = {}
@@ -81,18 +84,27 @@ class Probe:
         e = oracle.errors(out, a1)
         self.vs_a1.append(dict(layer=layer, step=step, passed=e['passed'], worst=e['worst_fraction_of_bound'],
                                max_abs=e['max_abs']))
-        if layer in ORACLE_LAYERS and step % ORACLE_EVERY == 0:
-            e = oracle.errors(out, oracle.oracle(q, keys, values, tables, lens, scale))
+        if step % ORACLE_EVERY == 0:
+            truth = oracle.oracle(q, keys, values, tables, lens, scale)
+            e = oracle.errors(out, truth)
+            ea = oracle.errors(a1, truth)
             self.vs_fp64.append(dict(layer=layer, step=step, passed=e['passed'], worst=e['worst_fraction_of_bound'],
                                      max_abs=e['max_abs'], max_rel=e['max_rel'], max_rms=e['max_rms'],
-                                     per_head_max_abs=e['per_head_max_abs']))
+                                     per_head_max_abs=e['per_head_max_abs'], a1_passed=ea['passed'],
+                                     a1_worst=ea['worst_fraction_of_bound'], a1_max_abs=ea['max_abs'],
+                                     k1_closer=e['max_abs'] <= ea['max_abs']))
 
     def summary(self):
         def s(rows):
             return dict(calls=len(rows), passed=bool(rows) and all(r['passed'] for r in rows),
                         worst_fraction_of_bound=max((r['worst'] for r in rows), default=None),
                         max_abs=max((r['max_abs'] for r in rows), default=None))
-        return dict(vs_a1=s(self.vs_a1), vs_fp64=s(self.vs_fp64))
+        fp = self.vs_fp64
+        return dict(vs_a1=s(self.vs_a1), vs_fp64=s(fp),
+                    a1_vs_fp64=dict(calls=len(fp), passed=all(r['a1_passed'] for r in fp),
+                                    over_bound=sum(not r['a1_passed'] for r in fp),
+                                    worst_fraction_of_bound=max((r['a1_worst'] for r in fp), default=None)),
+                    k1_closer_to_fp64=sum(r['k1_closer'] for r in fp))
 
 
 def serve_iter(ctx, arm, jobs, *, mode='sample', fill=0., poison=False, observe=True, rows=VALIDATION_ROWS,
@@ -171,8 +183,8 @@ def gate(receipts, checks, arms):
     canc = [checks[f'{a}/cancellation'] for a in arms]
     cap = [checks[f'{a}/capacity'] for a in arms]
     gates = dict(
-        V1_attention_vs_a1=all(checks[f'{a}/V1']['vs_a1']['passed'] for a in arms),
-        V1_attention_vs_fp64=all(checks[f'{a}/V1']['vs_fp64']['passed'] for a in arms),
+        V1_attention_vs_fp64=all(checks[f'{a}/V1']['vs_fp64']['passed'] and checks[f'{a}/V1']['vs_fp64']['calls']
+                                 for a in arms),
         N1_capture=all(r['capture']['passed'] for r in sampled),
         N2_teacher=all(r['teacher']['passed'] for r in sampled),
         N3_identical_history=all(r['history']['max_chosen_logp'] <= MAX_ERROR and r['history']['max_tv'] <= MAX_ERROR
@@ -219,6 +231,7 @@ def plan(k0):
         out += [dict(trace='pressure_sampled', arm=a, rep=0, kind='pressure') for a in ('K1', 'A1')]
         out += [dict(trace='forced_uniform', arm=a, rep=0, kind='uniform') for a in ('A1', 'K1')]
     if k0:
+        out += [dict(trace='validation', arm='K0', rep='validation', kind='k0_validation')]
         out += [dict(trace=t, arm='K0', rep=0, kind='k0') for t in PRIMARY]
     return out
 
@@ -268,20 +281,47 @@ def serve(ctx, item, jobs, k0_mode):
                 iterations=[{k: v for k, v in i.items() if k not in ('admitted', 'resumed')} for i in iterations])
 
 
-def perf(ctx, out_dir, budget_s, started, k0_mode):
+def validate_k0(ctx, refs, k0_mode):
+    """K0's reduced qualification (only after every mandatory and diagnostic run): staggered sampled set against
+    the serial references, V1 vs FP64, ledger, replay and poisoning. K0 is timed only if all pass."""
+    nine_a, _ = qc.validation_requests(ctx)
+    probe = Probe()
+    base, log, rec = serve_iter(ctx, 'K0', qc.jobs_of(nine_a), probe=probe, k0_mode=k0_mode)
+    rows = qc.numerics(ctx, refs, 'K0', base, rec, nine_a, 'K0-staggered')
+    del rec
+    again, log_a, _ = serve_iter(ctx, 'K0', qc.jobs_of(nine_a), observe=False, k0_mode=k0_mode)
+    dirty, log_d, _ = serve_iter(ctx, 'K0', qc.jobs_of(nine_a), observe=False, fill=1e3, poison=True,
+                                 k0_mode=k0_mode)
+    logs = [qc.lifecycle(x) for x in (log, log_a, log_d)]
+    diverged = [r['divergence'] for r in rows if r['divergence']]
+    gates = dict(V1_attention_vs_fp64=probe.summary()['vs_fp64']['passed'],
+                 N1_capture=all(r['capture']['passed'] for r in rows),
+                 N2_teacher=all(r['teacher']['passed'] for r in rows),
+                 N3_identical_history=all(r['history']['max_chosen_logp'] <= MAX_ERROR
+                                          and r['history']['max_tv'] <= MAX_ERROR for r in rows),
+                 N4_random_stream=all(d['reconstructed_serial'] and d['reconstructed_batched'] for d in diverged),
+                 N4_first_token_bitwise=all(r['first_token_bitwise'] for r in rows),
+                 B1_B2_B6=all(l['violations'] == 0 and l['final_check'] and l['all_free'] and l['relocations'] == 0
+                              for l in logs),
+                 B3_replay_and_poison_bitwise=q9a.bitwise(base, again) and q9a.bitwise(base, dirty))
+    return dict(passed=all(gates.values()), gates=gates, V1=probe.summary(),
+                identical_to_serial=sum(r['identical_to_serial'] for r in rows), rows=len(rows)), rows
+
+
+def perf(ctx, out_dir, budget_s, started, k0_mode, refs=None):
     sink = out_dir / 'perf'
     sink.mkdir()
     warm = engine9a.Job('w0', ctx.bench['forced'][0]['prompt_ids'], 16, seed=1, ignore_eos=True)
     long = engine9a.Job('w1', ctx.bench['forced'][1]['prompt_ids'] * 2, 8, seed=2, ignore_eos=True)
     warmups = {}
-    for arm in ('A1', 'K1') + (('K0',) if k0_mode else ()):
+    for arm in ('A1', 'K1'):
         tick = perf_counter()
         engine_for(ctx, arm, k0_mode=k0_mode).run([warm, long], config(), clock='wall')
         torch.cuda.empty_cache()
         warmups[arm] = perf_counter() - tick
-    runs, skipped, stop, realized = [], [], None, {}
+    runs, skipped, stop, realized, k0_result = [], [], None, {}, None
     for item in plan(bool(k0_mode)):
-        estimate = ESTIMATE_S[item['kind']] + COOL_MAX_S
+        estimate = ESTIMATE_S[item['kind']] + (COOL_MAX_S if item['kind'] != 'k0_validation' else 0.)
         remaining = budget_s - (monotonic() - started)
         if stop or remaining < estimate:
             stop = stop or f'budget: {remaining:.0f} s left before {item["trace"]}/{item["arm"]} (needs {estimate:.0f} s)'
@@ -293,6 +333,18 @@ def perf(ctx, out_dir, budget_s, started, k0_mode):
             continue
         if item['kind'] == 'forced' and item['trace'] not in realized:
             skipped.append(dict(item, reason='no A1 rep-0 tokens to replay'))
+            continue
+        if item['kind'] == 'k0_validation':
+            k0_result, k0_rows = validate_k0(ctx, refs, k0_mode)
+            write_json(out_dir / 'k0_validation_receipts.json', k0_rows)
+            if k0_result['passed']:
+                tick = perf_counter()
+                engine_for(ctx, 'K0', k0_mode=k0_mode).run([warm, long], config(), clock='wall')
+                torch.cuda.empty_cache()
+                warmups['K0'] = perf_counter() - tick
+            continue
+        if item['kind'] == 'k0' and not (k0_result and k0_result['passed']):
+            skipped.append(dict(item, reason='K0 not validated'))
             continue
         cooling = board.cool(COOL_C, COOL_MAX_S)
         if (cooling['after'].get('temp_c') or 0) >= board.STOP_C:
@@ -314,7 +366,8 @@ def perf(ctx, out_dir, budget_s, started, k0_mode):
         if result['lifecycle']['violations']:
             stop = f'lifecycle violation in {item["trace"]}/{item["arm"]}'
     return dict(runs=runs, skipped=skipped, stop=stop, plan=plan(bool(k0_mode)), budget_s=budget_s,
-                warmup_s=warmups, cooling_rule=dict(target_c=COOL_C, max_wait_s=COOL_MAX_S, stop_c=board.STOP_C))
+                warmup_s=warmups, k0_validation=k0_result,
+                cooling_rule=dict(target_c=COOL_C, max_wait_s=COOL_MAX_S, stop_c=board.STOP_C))
 
 
 def main():
@@ -332,7 +385,7 @@ def main():
     torch.backends.cudnn.allow_tf32 = False
     started = monotonic()
     ctx = qc.Context(args)
-    arms = ['K1'] + (['K0'] if args.k0 else [])
+    arms = ['K1']                                       # K0 (if enabled) is validated and timed at the end of perf
     report = dict(version=VERSION, smoke=SMOKE, policy=ctx.policy.receipt(), startup_s=monotonic() - started,
                   model_memory=q9a.memory(), budget_s=args.budget_s, arms=arms, k0_mode=args.k0,
                   launch=dict(num_warps=varlen.NUM_WARPS, num_stages=varlen.NUM_STAGES, block=varlen.BLOCK),
@@ -352,7 +405,7 @@ def main():
             if status:
                 result = dict(skipped='numerical or lifecycle qualification failed: no timed runs (BLOCKED)')
             else:
-                result = perf(ctx, args.out, args.budget_s, started, args.k0)
+                result = perf(ctx, args.out, args.budget_s, started, args.k0, refs)
         report['sections'][name] = dict(result=result, seconds=monotonic() - tick, finished=q9a.utc(),
                                         peak_reserved=torch.cuda.max_memory_reserved(), board=board.read())
         write_json(args.out / 'qualify.json', report)
