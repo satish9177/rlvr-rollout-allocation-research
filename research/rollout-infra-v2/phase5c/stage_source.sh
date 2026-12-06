@@ -104,6 +104,9 @@ inputs=(
     "$v2/phase9b/blocks.py" "$v2/phase9b/paged_sim.py" "$v2/phase9b/paged_engine.py" "$v2/phase9b/test_phase9b.py"
     "$v2/phase9b/freeze.py" "$v2/phase9b/pressure.json" "$v2/phase9b/qualify_paged.py" "$v2/phase9b/analyze_paged.py"
     "$v2/phase9b/run_local.sh"
+    "$v2/phase9c/chunked.py" "$v2/phase9c/chunked_sim.py" "$v2/phase9c/chunked_engine.py" "$v2/phase9c/test_phase9c.py"
+    "$v2/phase9c/freeze.py" "$v2/phase9c/validation.json" "$v2/phase9c/qualify_chunked.py" "$v2/phase9c/analyze_chunked.py"
+    "$v2/phase9c/predict.py" "$v2/phase9c/run_local.sh"
 )
 # Phases 8C/8D: the archived Phase 7C batched receipts, reproduction references of the fresh batched arms.
 while IFS= read -r path; do inputs+=("$path"); done < <(git -C "$repo" ls-files "$v2/phase7c/evidence/phase7c-local-001/batched-*")
