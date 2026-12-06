@@ -1,0 +1,4 @@
+cooldown 0 s, 55 C 2026-12-06T08:58:00Z
+qualify start 2026-12-06T08:58:00Z
+qualify exit=0 2026-12-06T09:06:53Z
+analyze exit=0 2026-12-06T09:06:53Z
