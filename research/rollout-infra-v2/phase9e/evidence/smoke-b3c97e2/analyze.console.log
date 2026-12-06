@@ -1,0 +1,47 @@
+{
+ "outcome": "INCOMPLETE: 6 mandatory primary pairs missing",
+ "primary": {
+  "sampled_bursty": {
+   "rep": 0,
+   "throughput": 1.3745972947858993,
+   "e2e_p95": 0.7274857365238964,
+   "itl_p99": 0.8548748734558224,
+   "ttft_p95": 0.8517600854035459,
+   "ttft_increase_s": -0.07033679700001016,
+   "memory": 1.0,
+   "identical_requests": 1.0,
+   "output_token_ratio": 1.0,
+   "E1": true,
+   "E2": true,
+   "E3": true,
+   "E4": true,
+   "E5_ratio": true
+  },
+  "sampled_steady_4": {
+   "rep": 0,
+   "throughput": 1.071222626265562,
+   "e2e_p95": 0.9200540546548593,
+   "itl_p99": 0.9792099070251106,
+   "ttft_p95": 0.8981666943877168,
+   "ttft_increase_s": -0.010796397000007119,
+   "memory": 1.0,
+   "identical_requests": 1.0,
+   "output_token_ratio": 1.0,
+   "E1": true,
+   "E2": true,
+   "E3": true,
+   "E4": true,
+   "E5_ratio": true
+  }
+ },
+ "diagnostics": {
+  "K0/sampled_bursty": {
+   "throughput_vs_median_A1": 0.29970177019858274,
+   "e2e_p95_vs_median_A1": 3.336651643052468
+  },
+  "K0/sampled_steady_4": {
+   "throughput_vs_median_A1": 0.3323690619928024,
+   "e2e_p95_vs_median_A1": 3.473792453409185
+  }
+ }
+}

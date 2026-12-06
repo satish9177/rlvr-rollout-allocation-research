@@ -1,0 +1,220 @@
+{
+  "version": "phase9e-varlen-decode-v1",
+  "smoke": true,
+  "policy": {
+    "version": 24,
+    "base": "50d32e27aabbcac3c3dfeca9507c9d994713bdae06c23064c831b0351072e935",
+    "adapter": "327d4869450b518de39183dbaf776894356244f19cde27100d6c0582ab996211"
+  },
+  "startup_s": 5.0585683700000175,
+  "model_memory": {
+    "allocated": 2386035200,
+    "reserved": 2386558976,
+    "peak_allocated": 2386297344,
+    "peak_reserved": 2386558976
+  },
+  "budget_s": 195.0,
+  "arms": [
+    "K1"
+  ],
+  "k0_mode": null,
+  "launch": {
+    "num_warps": 4,
+    "num_stages": 1,
+    "block": 16
+  },
+  "tf32": {
+    "matmul": false,
+    "cudnn": false
+  },
+  "board_start": {
+    "temp_c": 61.0,
+    "power_w": 20.88,
+    "sm_mhz": 2197.0,
+    "pstate": "P0",
+    "event_reasons": "0x0000000000000000",
+    "power_limit_w": 65.93,
+    "utc": "2026-12-06T07:50:20Z"
+  },
+  "sections": {
+    "validate": {
+      "result": {
+        "gates": {
+          "V1_attention_vs_a1": false,
+          "V1_attention_vs_fp64": true,
+          "N1_capture": true,
+          "N2_teacher": true,
+          "N3_identical_history": true,
+          "N4_random_stream": true,
+          "N4_first_token_bitwise": true,
+          "N5_greedy_near_ties": true,
+          "N6_lifecycle": true,
+          "B1_B2_ownership_conservation_ledger": true,
+          "B3_replay_and_poison_bitwise": true,
+          "B6_zero_relocation": true,
+          "references_reproduce": true,
+          "no_gather_in_k1": true
+        },
+        "passed": false,
+        "summary": {
+          "rows": {
+            "sampled": 8,
+            "greedy": 4
+          },
+          "identical_to_serial": 12,
+          "divergences": 0,
+          "greedy_flips": 0,
+          "max_capture": 1.9073504518019035e-06,
+          "max_teacher": 4.2438507080078125e-05,
+          "max_history_chosen": 8.191152492509346e-06,
+          "max_history_tv": 2.8712667331445714e-06,
+          "V1": {
+            "K1": {
+              "vs_a1": {
+                "calls": 1400,
+                "passed": false,
+                "worst_fraction_of_bound": 1.04216022267919,
+                "max_abs": 6.866455078125e-05
+              },
+              "vs_fp64": {
+                "calls": 51,
+                "passed": true,
+                "worst_fraction_of_bound": 0.20453278325795765,
+                "max_abs": 1.2555988170959154e-05
+              }
+            }
+          },
+          "not_applicable": [
+            "B4 (A1 is the qualified Phase 9B engine)",
+            "B5 (reservation admission: no preemption)"
+          ]
+        },
+        "checks": {
+          "reference_spot_check": [
+            true,
+            true
+          ],
+          "K1/gather_bytes": 0,
+          "K1/V1": {
+            "vs_a1": {
+              "calls": 1400,
+              "passed": false,
+              "worst_fraction_of_bound": 1.04216022267919,
+              "max_abs": 6.866455078125e-05
+            },
+            "vs_fp64": {
+              "calls": 51,
+              "passed": true,
+              "worst_fraction_of_bound": 0.20453278325795765,
+              "max_abs": 1.2555988170959154e-05
+            }
+          },
+          "K1/replay_bitwise": true,
+          "K1/poisoned_bitwise": true,
+          "K1/cancellation": {
+            "statuses": {
+              "v03": "cancelled",
+              "v00": "cancelled"
+            },
+            "tokens": {
+              "v03": 0,
+              "v00": 7
+            },
+            "prefixes": true,
+            "others_finished": true
+          },
+          "K1/capacity": {
+            "rejected": true,
+            "duplicate_refused": true
+          },
+          "lifecycle": {
+            "K1/boundary": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "K1/staggered": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "K1/greedy": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "K1/replay": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "K1/poison": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "K1/cancel": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            },
+            "K1/capacity": {
+              "violations": 0,
+              "final_check": true,
+              "all_free": true,
+              "relocations": 0
+            }
+          },
+          "policy_unchanged": true,
+          "references": {
+            "cached_hits": 14,
+            "computed": 0,
+            "replays": 12
+          }
+        }
+      },
+      "seconds": 26.924995172999985,
+      "finished": "2026-12-06T07:50:47.840266+00:00",
+      "peak_reserved": 3516923904,
+      "board": {
+        "temp_c": 74.0,
+        "power_w": 46.8,
+        "sm_mhz": 2760.0,
+        "pstate": "P2",
+        "event_reasons": "0x0000000000000004",
+        "power_limit_w": 66.27,
+        "utc": "2026-12-06T07:50:47Z"
+      }
+    },
+    "perf": {
+      "result": {
+        "skipped": "numerical or lifecycle qualification failed: no timed runs (BLOCKED)"
+      },
+      "seconds": 4.687699998839889e-05,
+      "finished": "2026-12-06T07:50:47.885752+00:00",
+      "peak_reserved": 2407530496,
+      "board": {
+        "temp_c": 74.0,
+        "power_w": 46.8,
+        "sm_mhz": 2760.0,
+        "pstate": "P2",
+        "event_reasons": "0x0000000000000004",
+        "power_limit_w": 66.27,
+        "utc": "2026-12-06T07:50:47Z"
+      }
+    }
+  },
+  "elapsed_s": 32.111948692,
+  "memory_gate": {
+    "cap_bytes": 5555214745.6,
+    "peak_reserved_bytes": 3516923904,
+    "passed": true
+  },
+  "policy_unchanged": true
+}

@@ -1,0 +1,53 @@
+{"sequence":1,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.list","state":"begin","utc":"2026-12-06T08:07:22.575528+00:00","elapsed_s":3.027174,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":2,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.list","state":"end","utc":"2026-12-06T08:07:22.581755+00:00","elapsed_s":3.033336,"seconds":0.000415,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":3,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T08:07:22.583352+00:00","elapsed_s":3.034931,"file":"config.json"}
+{"sequence":4,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T08:07:22.585375+00:00","elapsed_s":3.036951,"seconds":0.000417,"file":"config.json","bytes":726}
+{"sequence":5,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T08:07:22.586728+00:00","elapsed_s":3.038305,"file":"generation_config.json"}
+{"sequence":6,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T08:07:22.588344+00:00","elapsed_s":3.03992,"seconds":0.000339,"file":"generation_config.json","bytes":239}
+{"sequence":7,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T08:07:22.589464+00:00","elapsed_s":3.041044,"file":"tokenizer.json"}
+{"sequence":8,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T08:07:22.603242+00:00","elapsed_s":3.054835,"seconds":0.012672,"file":"tokenizer.json","bytes":11422654}
+{"sequence":9,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T08:07:22.605845+00:00","elapsed_s":3.057438,"file":"tokenizer_config.json"}
+{"sequence":10,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T08:07:22.608021+00:00","elapsed_s":3.059597,"seconds":0.000445,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":11,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T08:07:22.610577+00:00","elapsed_s":3.062159,"file":"merges.txt"}
+{"sequence":12,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T08:07:22.614792+00:00","elapsed_s":3.066373,"seconds":0.002951,"file":"merges.txt","bytes":1671853}
+{"sequence":13,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T08:07:22.616462+00:00","elapsed_s":3.068043,"file":"vocab.json"}
+{"sequence":14,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T08:07:22.622571+00:00","elapsed_s":3.074154,"seconds":0.004835,"file":"vocab.json","bytes":2776833}
+{"sequence":15,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T08:07:22.624587+00:00","elapsed_s":3.076175,"file":"model.safetensors"}
+{"sequence":16,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T08:07:24.131182+00:00","elapsed_s":4.582765,"seconds":1.50493,"file":"model.safetensors","bytes":1503300328}
+{"sequence":17,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"cuda.initialize","state":"begin","utc":"2026-12-06T08:07:24.137584+00:00","elapsed_s":4.589167}
+{"sequence":18,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"cuda.initialize","state":"end","utc":"2026-12-06T08:07:24.538027+00:00","elapsed_s":4.989616,"seconds":0.398743}
+{"sequence":19,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"hf.load_weights","state":"begin","utc":"2026-12-06T08:07:24.903787+00:00","elapsed_s":5.355381}
+{"sequence":20,"pid":517,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"hf.load_weights","state":"end","utc":"2026-12-06T08:07:27.218590+00:00","elapsed_s":7.670171,"seconds":2.312112}
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmp_oz835cw/cuda_utils.c:5:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmp_oz835cw/cuda_utils.c:1:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmppyzsi4of/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmppyzsi4of/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+validate done in 35.5s
+sampled_bursty A1 0 6.1s cool 1s (71.0->63.0 C) tok/s 96.8 itl99 0.207
+sampled_bursty K1 0 4.4s cool 1s (76.0->65.0 C) tok/s 133.0 itl99 0.177
+sampled_steady_4 K1 0 6.0s cool 1s (74.0->66.0 C) tok/s 98.4 itl99 0.102
+sampled_steady_4 A1 0 6.4s cool 1s (74.0->66.0 C) tok/s 91.8 itl99 0.104
+sampled_bursty K0 0 20.3s cool 0s (70.0->70.0 C) tok/s 29.0 itl99 0.265
+sampled_steady_4 K0 0 19.3s cool 1s (72.0->67.0 C) tok/s 30.5 itl99 0.194
+perf done in 104.6s
+validation gates {'V1_attention_vs_fp64': True, 'N1_capture': True, 'N2_teacher': True, 'N3_identical_history': True, 'N4_random_stream': True, 'N4_first_token_bitwise': True, 'N5_greedy_near_ties': True, 'N6_lifecycle': True, 'B1_B2_ownership_conservation_ledger': True, 'B3_replay_and_poison_bitwise': True, 'B6_zero_relocation': True, 'references_reproduce': True, 'no_gather_in_k1': True} memory True

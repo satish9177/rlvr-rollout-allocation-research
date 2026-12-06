@@ -65,9 +65,10 @@ gpu() {   # name budget command...
 }
 status=0
 if [[ $mode == dev ]]; then
-    (( b1 > 0 )) && gpu dev "$b1" "$py" -u -B "$src/phase9e/dev_gpu.py" --model "$model" --out "$runs/dev" --budget-s "$((b1 - 15))" \
-        --sections "${DEV_SECTIONS:-kernel,k0,micro,decode,cooling}" \
-        || status=$?
+    if (( b1 > 0 )); then
+        gpu dev "$b1" "$py" -u -B "$src/phase9e/dev_gpu.py" --model "$model" --out "$runs/dev" --budget-s "$((b1 - 15))" \
+            --sections "${DEV_SECTIONS:-kernel,k0,micro,decode,cooling}" || status=$?
+    fi
     if (( b2 > 0 )); then
         (export PHASE9E_SMOKE=1 PHASE9A_SMOKE=1
          gpu smoke "$b2" "$py" -u -B "$src/phase9e/qualify_varlen.py" --model "$model" \

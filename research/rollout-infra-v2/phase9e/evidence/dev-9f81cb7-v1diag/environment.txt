@@ -1,0 +1,8 @@
+kernel 6.18.58.1-microsoft-standard-WSL2
+NVIDIA GeForce RTX 5050 Laptop GPU, 610.91, 12.0, 8151 MiB, 60.00 W, 70.00 W, P4, 57, 0 MHz, 0 %, 0 MiB
+gpu processes: 0
+power online: 1 
+load: 0.15 0.03 0.01 1/295 466
+torch 2.8.0+cu128 transformers 4.57.1 triton 3.4.0
+cc: /home/hp/phase3-local-vllm-0110-cu128/bin/gcc
+power online after: 1 

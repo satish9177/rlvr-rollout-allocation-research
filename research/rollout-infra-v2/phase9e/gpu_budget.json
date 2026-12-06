@@ -1,0 +1,16 @@
+{
+ "cap_s": 1800,
+ "development_cap_s": 480,
+ "processes": [
+  {"run": "dev-0ede8e5/dev", "purpose": "checkpoint 1: compile, PTX, synthetic GPU correctness, K0 feasibility, attention microbenchmark, decode-step calibration, cooling curve", "start": "2026-12-06T07:48:50Z", "stop": "2026-12-06T07:50:12Z", "seconds": 82},
+  {"run": "dev-0ede8e5/smoke", "purpose": "checkpoint 1: reduced validation (BLOCKED on the then-defined K1-vs-A1 V1 gate; perf not reached)", "start": "2026-12-06T07:50:12Z", "stop": "2026-12-06T07:50:48Z", "seconds": 36},
+  {"run": "dev-9f81cb7-v1diag", "purpose": "checkpoint 1: attribution of the V1 failure (K1/FP64, A1/FP64, K1/A1 on every decode attention call)", "start": "2026-12-06T07:58:15Z", "stop": "2026-12-06T07:59:13Z", "seconds": 58},
+  {"run": "smoke-b3c97e2", "purpose": "checkpoint 1: reduced validation with the FP64 V1 gate, reduced perf (1 pair per primary trace), K0 reduced validation and timing", "start": "2026-12-06T08:07:19Z", "stop": "2026-12-06T08:09:48Z", "seconds": 149}
+ ],
+ "used_s": 325,
+ "development_used_s": 325,
+ "remaining_s": 1475,
+ "proposed_formal_budget_s": 1400,
+ "margin_s": 75,
+ "note": "GPU time is each GPU process's wall time from campaign.txt (model load and Triton compile included). CPU tests and the pre-launch cooldown run before each process with no GPU process alive and are not counted."
+}

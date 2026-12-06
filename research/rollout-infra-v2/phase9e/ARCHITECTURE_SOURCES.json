@@ -1,0 +1,46 @@
+{
+ "vllm": {
+  "version": "0.11.0",
+  "origin": "local wheel site-packages (WSL venv)",
+  "files": {
+   "vllm/attention/ops/triton_decode_attention.py": "8bc1fe6d8ef29e34c0bf833373dc309c705872b4b24d9239952284d10a5d208a",
+   "vllm/attention/ops/triton_unified_attention.py": "d1657e34edb03884223ad7a631b026300652ef17c41c26e81d595832f50cf28f",
+   "vllm/attention/ops/paged_attn.py": "3f4e2e81869a997268c88bb2a188478b4ad9c268cea82f5adeda00521cf7e94c",
+   "vllm/v1/attention/backends/triton_attn.py": "c58ace793082f4bdbbd806fb0fef12c5b329ffdfa52095503993cc33be3d515d",
+   "vllm/attention/ops/triton_reshape_and_cache_flash.py": "e6c3c509520ff986610801cd62ec06f5595b956a0f51dd47ca4507a5b9b9a087"
+  }
+ },
+ "sglang": {
+  "commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+  "origin": "raw.githubusercontent.com (read-only)",
+  "files": {
+   "python/sglang/kernels/ops/attention/decode_attention.py": "b089fe6947e9d2c9265476af52ba8c8830b44ffc9f764f83f2cf43d35347a368",
+   "python/sglang/srt/layers/attention/triton_backend.py": "ad74ac83377ad8e875b5dff526e0da013e40e71e015be05971ce45a8dc3a5f4d"
+  }
+ },
+ "triton": {
+  "tag": "v3.4.0",
+  "commit": "c817b9b63d40ead1ed023b7663f5ea14f676f4bc",
+  "installed": "3.4.0",
+  "files": {
+   "python/tutorials/06-fused-attention.py": "5f312a051cf0f1b55d0aa64d04e76c74d7aa8622096ad77b75f5d444fd91b6a7"
+  }
+ },
+ "transformers": {
+  "version": "4.57.1",
+  "origin": "installed",
+  "files": {
+   "transformers/integrations/sdpa_attention.py": "dc5abe49a98dec3b9026739dfbf2e9a8f3e5272b2916b3c2d404727ac931a013",
+   "transformers/models/qwen3/modeling_qwen3.py": "4b95c371fd26d40c69083dab36ac1eafd8cf82b415a0bb827275097c5ad2305b",
+   "transformers/masking_utils.py": "7a963feed8173b8265298dd24350c166222ce6b4719442fce48ab414d0478a6a"
+  }
+ },
+ "torch": {
+  "version": "2.8.0+cu128",
+  "origin": "installed",
+  "files": {
+   "torch/nested/_internal/sdpa.py": "e6545f4a41626bfc41037d82b0f160a55439117f76f7192e89d43103d3ba0e53"
+  }
+ },
+ "note": "Read for design only; no source copied into this repository."
+}

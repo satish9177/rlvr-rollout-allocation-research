@@ -1,0 +1,7 @@
+cooldown 0 s, 59 C 2026-12-06T07:48:50Z
+dev start 2026-12-06T07:48:50Z
+dev exit=0 2026-12-06T07:50:12Z
+cooldown 0 s, 59 C 2026-12-06T07:50:12Z
+smoke start 2026-12-06T07:50:12Z
+smoke exit=57 2026-12-06T07:50:48Z
+analyze exit=53 2026-12-06T07:50:48Z

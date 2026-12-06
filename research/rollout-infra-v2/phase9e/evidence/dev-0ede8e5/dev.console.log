@@ -1,0 +1,97 @@
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmprkxk898o/cuda_utils.c:5:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmprkxk898o/cuda_utils.c:1:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmp_z0twoa0/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmp_z0twoa0/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmp1qabanf2/__triton_launcher.c:4:
+/home/hp/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/stdlib.h:26,
+                 from /home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmp1qabanf2/__triton_launcher.c:2:
+/home/hp/phase3-local-vllm-0110-cu128/toolchain/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+kernel done in 5.5s
+/home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/torch/nested/__init__.py:117: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  return torch._nested_tensor_from_tensor_list(ts, dtype, None, device, None)
+W1206 07:48:58.113000 525 torch/nested/_internal/sdpa.py:327] Memory efficient kernel not used because:
+W1206 07:48:58.114000 525 torch/nested/_internal/sdpa.py:176] Both fused kernels require query, key and value to have broadcastable num heads, got Query num heads 16, Key num heads 8, Value num heads 8 instead.
+W1206 07:48:58.115000 525 torch/nested/_internal/sdpa.py:330] Flash attention kernel not used because:
+W1206 07:48:58.115000 525 torch/nested/_internal/sdpa.py:176] Both fused kernels require query, key and value to have broadcastable num heads, got Query num heads 16, Key num heads 8, Value num heads 8 instead.
+W1206 07:48:58.116000 525 torch/nested/_internal/sdpa.py:333] Math attention kernel not used because:
+W1206 07:48:58.117000 525 torch/nested/_internal/sdpa.py:335] cuDNN attention kernel not used because:
+/home/hp/phase3-local-vllm-0110-cu128/phase9e-runs/dev-0ede8e5/src/research/rollout-infra-v2/phase9e/varlen.py:147: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:540.)
+  out = torch.nn.functional.scaled_dot_product_attention(nq, nk, nv, scale=scale, **kwargs)
+/home/hp/phase3-local-vllm-0110-cu128/phase9e-runs/dev-0ede8e5/src/research/rollout-infra-v2/phase9e/varlen.py:147: UserWarning: CuDNN attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:592.)
+  out = torch.nn.functional.scaled_dot_product_attention(nq, nk, nv, scale=scale, **kwargs)
+W1206 07:48:58.123000 525 torch/nested/_internal/sdpa.py:327] Memory efficient kernel not used because:
+W1206 07:48:58.125000 525 torch/nested/_internal/sdpa.py:176] Both fused kernels require query, key and value to have broadcastable num heads, got Query num heads 16, Key num heads 8, Value num heads 8 instead.
+W1206 07:48:58.125000 525 torch/nested/_internal/sdpa.py:330] Flash attention kernel not used because:
+W1206 07:48:58.126000 525 torch/nested/_internal/sdpa.py:176] Both fused kernels require query, key and value to have broadcastable num heads, got Query num heads 16, Key num heads 8, Value num heads 8 instead.
+W1206 07:48:58.126000 525 torch/nested/_internal/sdpa.py:333] Math attention kernel not used because:
+W1206 07:48:58.128000 525 torch/nested/_internal/sdpa.py:335] cuDNN attention kernel not used because:
+/home/hp/phase3-local-vllm-0110-cu128/phase9e-runs/dev-0ede8e5/src/research/rollout-infra-v2/phase9e/varlen.py:147: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  out = torch.nn.functional.scaled_dot_product_attention(nq, nk, nv, scale=scale, **kwargs)
+/home/hp/phase3-local-vllm-0110-cu128/phase9e-runs/dev-0ede8e5/src/research/rollout-infra-v2/phase9e/varlen.py:147: UserWarning: Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:91.)
+  out = torch.nn.functional.scaled_dot_product_attention(nq, nk, nv, scale=scale, **kwargs)
+W1206 07:48:58.130000 525 torch/nested/_internal/sdpa.py:327] Memory efficient kernel not used because:
+W1206 07:48:58.131000 525 torch/nested/_internal/sdpa.py:330] Flash attention kernel not used because:
+W1206 07:48:58.132000 525 torch/nested/_internal/sdpa.py:333] Math attention kernel not used because:
+W1206 07:48:58.133000 525 torch/nested/_internal/sdpa.py:335] cuDNN attention kernel not used because:
+W1206 07:48:58.135000 525 torch/nested/_internal/sdpa.py:327] Memory efficient kernel not used because:
+W1206 07:48:58.137000 525 torch/nested/_internal/sdpa.py:176] Both fused kernels require query, key and value to have broadcastable num heads, got Query num heads 16, Key num heads 8, Value num heads 8 instead.
+W1206 07:48:58.137000 525 torch/nested/_internal/sdpa.py:330] Flash attention kernel not used because:
+W1206 07:48:58.138000 525 torch/nested/_internal/sdpa.py:176] Both fused kernels require query, key and value to have broadcastable num heads, got Query num heads 16, Key num heads 8, Value num heads 8 instead.
+W1206 07:48:58.139000 525 torch/nested/_internal/sdpa.py:333] Math attention kernel not used because:
+W1206 07:48:58.140000 525 torch/nested/_internal/sdpa.py:335] cuDNN attention kernel not used because:
+W1206 07:48:58.142000 525 torch/nested/_internal/sdpa.py:327] Memory efficient kernel not used because:
+W1206 07:48:58.144000 525 torch/nested/_internal/sdpa.py:330] Flash attention kernel not used because:
+W1206 07:48:58.145000 525 torch/nested/_internal/sdpa.py:333] Math attention kernel not used because:
+W1206 07:48:58.146000 525 torch/nested/_internal/sdpa.py:335] cuDNN attention kernel not used because:
+k0 done in 0.9s
+micro done in 7.9s
+{"sequence":1,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.list","state":"begin","utc":"2026-12-06T07:49:06.568987+00:00","elapsed_s":0.296012,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":2,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.list","state":"end","utc":"2026-12-06T07:49:06.572147+00:00","elapsed_s":0.299171,"seconds":0.000369,"directory":"/home/hp/phase3-local-vllm-0110-cu128/qwen3-0.6b"}
+{"sequence":3,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T07:49:06.573701+00:00","elapsed_s":0.300729,"file":"config.json"}
+{"sequence":4,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T07:49:06.575414+00:00","elapsed_s":0.302436,"seconds":0.000403,"file":"config.json","bytes":726}
+{"sequence":5,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T07:49:06.577033+00:00","elapsed_s":0.304058,"file":"generation_config.json"}
+{"sequence":6,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T07:49:06.578534+00:00","elapsed_s":0.305556,"seconds":0.000325,"file":"generation_config.json","bytes":239}
+{"sequence":7,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T07:49:06.579513+00:00","elapsed_s":0.306535,"file":"tokenizer.json"}
+{"sequence":8,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T07:49:06.587939+00:00","elapsed_s":0.314967,"seconds":0.007126,"file":"tokenizer.json","bytes":11422654}
+{"sequence":9,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T07:49:06.590091+00:00","elapsed_s":0.317121,"file":"tokenizer_config.json"}
+{"sequence":10,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T07:49:06.591800+00:00","elapsed_s":0.318823,"seconds":0.000403,"file":"tokenizer_config.json","bytes":9732}
+{"sequence":11,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T07:49:06.592835+00:00","elapsed_s":0.319857,"file":"merges.txt"}
+{"sequence":12,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T07:49:06.595535+00:00","elapsed_s":0.322557,"seconds":0.001693,"file":"merges.txt","bytes":1671853}
+{"sequence":13,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T07:49:06.596897+00:00","elapsed_s":0.323923,"file":"vocab.json"}
+{"sequence":14,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T07:49:06.601867+00:00","elapsed_s":0.32889,"seconds":0.003089,"file":"vocab.json","bytes":2776833}
+{"sequence":15,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"begin","utc":"2026-12-06T07:49:06.603285+00:00","elapsed_s":0.330312,"file":"model.safetensors"}
+{"sequence":16,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"snapshot.hash_file","state":"end","utc":"2026-12-06T07:49:07.924048+00:00","elapsed_s":1.651077,"seconds":1.319245,"file":"model.safetensors","bytes":1503300328}
+{"sequence":17,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"cuda.initialize","state":"begin","utc":"2026-12-06T07:49:07.930911+00:00","elapsed_s":1.65794}
+{"sequence":18,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"cuda.initialize","state":"end","utc":"2026-12-06T07:49:07.958967+00:00","elapsed_s":1.685997,"seconds":0.026229}
+{"sequence":19,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"hf.load_weights","state":"begin","utc":"2026-12-06T07:49:08.326125+00:00","elapsed_s":2.053157}
+{"sequence":20,"pid":525,"scope":"phase5c-hf-fp32-recovered-learning-v1","stage":"hf.load_weights","state":"end","utc":"2026-12-06T07:49:11.270143+00:00","elapsed_s":4.997169,"seconds":2.940529}
+decode done in 24.8s
+cooling done in 40.6s

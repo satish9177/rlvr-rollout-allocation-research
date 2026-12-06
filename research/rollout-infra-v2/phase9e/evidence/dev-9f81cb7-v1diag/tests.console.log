@@ -1,0 +1,38 @@
+/home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/triton/runtime/interpreter.py:810: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  tensor.__index__ = lambda self: int(self.handle.data)
+....../home/hp/phase3-local-vllm-0110-cu128/venv/lib/python3.12/site-packages/torch/nested/__init__.py:117: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  return torch._nested_tensor_from_tensor_list(ts, dtype, None, device, None)
+.......
+----------------------------------------------------------------------
+Ran 13 tests in 59.515s
+
+OK
+
+[diagnostic] extreme_logits: K1 worst/bound 0.867, A1 worst/bound 0.331
+
+[diagnostic] K0 on CPU: {'enable': 'RuntimeError: matmul: For nested tensors, batch dimensions must have the same sizes, no broadcasting is currently performed. Got batch shapes for self  16\n 16\n 16\n[ torch.Lon', 'repeat': True}
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.866s
+
+OK
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.612s
+
+OK
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.891s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.561s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.944s
+
+OK

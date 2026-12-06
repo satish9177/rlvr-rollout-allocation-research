@@ -53,7 +53,7 @@ PRIMARY = ('sampled_bursty', 'sampled_steady_4')
 REPS = 1 if SMOKE else 4
 ORACLE_EVERY = 4                                  # V1: every layer, every 4th decode step
 COOL_C, COOL_MAX_S = (70, 15) if SMOKE else (70, 60)   # cooling rule (PROTOCOL.md section F; smoke: shorter)
-ESTIMATE_S = dict(primary=25., forced=25., pressure=20., uniform=20., k0=45., k0_validation=120.)
+ESTIMATE_S = dict(primary=25., forced=25., pressure=20., uniform=20., k0=75., k0_validation=120.)
 EXIT_FAILED = 57
 
 

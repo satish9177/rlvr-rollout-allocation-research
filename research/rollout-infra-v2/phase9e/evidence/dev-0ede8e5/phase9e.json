@@ -1,0 +1,100 @@
+{
+ "version": "phase9e-analysis-v1",
+ "outcome": "BLOCKED: numerical or lifecycle gate failed",
+ "numerical": false,
+ "missing_primary": [
+  [
+   "sampled_bursty",
+   0
+  ],
+  [
+   "sampled_bursty",
+   1
+  ],
+  [
+   "sampled_bursty",
+   2
+  ],
+  [
+   "sampled_bursty",
+   3
+  ],
+  [
+   "sampled_steady_4",
+   0
+  ],
+  [
+   "sampled_steady_4",
+   1
+  ],
+  [
+   "sampled_steady_4",
+   2
+  ],
+  [
+   "sampled_steady_4",
+   3
+  ]
+ ],
+ "every_run_under_cap": true,
+ "thresholds": {
+  "throughput": 1.05,
+  "e2e_p95": 0.95,
+  "itl_p99": 1.05,
+  "ttft_p95": 1.05,
+  "ttft_increase_s": 0.05,
+  "memory": 1.05
+ },
+ "primary": {},
+ "diagnostics": {},
+ "board": {},
+ "validation_summary": {
+  "rows": {
+   "sampled": 8,
+   "greedy": 4
+  },
+  "identical_to_serial": 12,
+  "divergences": 0,
+  "greedy_flips": 0,
+  "max_capture": 1.9073504518019035e-06,
+  "max_teacher": 4.2438507080078125e-05,
+  "max_history_chosen": 8.191152492509346e-06,
+  "max_history_tv": 2.8712667331445714e-06,
+  "V1": {
+   "K1": {
+    "vs_a1": {
+     "calls": 1400,
+     "passed": false,
+     "worst_fraction_of_bound": 1.04216022267919,
+     "max_abs": 6.866455078125e-05
+    },
+    "vs_fp64": {
+     "calls": 51,
+     "passed": true,
+     "worst_fraction_of_bound": 0.20453278325795765,
+     "max_abs": 1.2555988170959154e-05
+    }
+   }
+  },
+  "not_applicable": [
+   "B4 (A1 is the qualified Phase 9B engine)",
+   "B5 (reservation admission: no preemption)"
+  ]
+ },
+ "gates": {
+  "V1_attention_vs_a1": false,
+  "V1_attention_vs_fp64": true,
+  "N1_capture": true,
+  "N2_teacher": true,
+  "N3_identical_history": true,
+  "N4_random_stream": true,
+  "N4_first_token_bitwise": true,
+  "N5_greedy_near_ties": true,
+  "N6_lifecycle": true,
+  "B1_B2_ownership_conservation_ledger": true,
+  "B3_replay_and_poison_bitwise": true,
+  "B6_zero_relocation": true,
+  "references_reproduce": true,
+  "no_gather_in_k1": true
+ }
+}

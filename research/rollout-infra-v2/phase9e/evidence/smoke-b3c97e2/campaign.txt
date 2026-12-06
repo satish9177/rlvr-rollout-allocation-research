@@ -1,0 +1,4 @@
+cooldown 0 s, 58 C 2026-12-06T08:07:19Z
+smoke start 2026-12-06T08:07:19Z
+smoke exit=0 2026-12-06T08:09:48Z
+analyze exit=55 2026-12-06T08:09:48Z
