@@ -1,5 +1,16 @@
 # RLVR Rollout Allocation Research
 
+**Result so far (one seed, exploratory):** with the same ~360k generated-token budget, adaptive rollout allocation raised sampled accuracy a little on `Qwen/Qwen3-1.7B` (LoRA, MATH Levels 3–5), but greedy accuracy fell 1–2 pp for every arm, and sequential probing needed 50% more A100 training time than fixed GRPO. The accuracy differences are within the noise of a 100-prompt evaluation; more seeds are planned.
+
+| Arm | Charged tokens | Train time (A100) | Greedy | avg@2 | pass@2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Base model (step 0) | – | – | 63.0% | 61.5% | 68.0% |
+| Fixed GRPO | 369,546 | 49.0 min | 62.0% | 62.5% | 69.0% |
+| DAPO dynamic sampling | 363,088 | 48.7 min | 62.0% | 64.0% | 71.0% |
+| Sequential probing (SARA-style, n=2→3) | 381,017 | 73.4 min | 61.0% | 66.0% | 71.0% |
+
+Source: [`research/sara-grpo-training/sara-grpo-report.md`](research/sara-grpo-training/sara-grpo-report.md). An earlier frozen-policy screen of cost-aware ranking missed its preregistered gate (+3.4% informative groups per 1,000 tokens, against the +10% required); see [`research/rlvr-research-report.md`](research/rlvr-research-report.md).
+
 Empirical investigation of cost-aware versus cost-blind adaptive rollout allocation for group-relative reinforcement learning with verifiable rewards (RLVR), using frozen `Qwen/Qwen3-1.7B` response banks on GSM8K and MATH Levels 3–5.
 
 ## Key Documents
